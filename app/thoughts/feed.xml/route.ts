@@ -1,4 +1,4 @@
-import { getThoughts, titleOf } from "@/lib/thoughts";
+import { getThoughts, publishedAt, titleOf } from "@/lib/thoughts";
 import { SEO, SITE_URL } from "@/lib/site";
 import { ME } from "@/content/profile";
 
@@ -16,7 +16,7 @@ export function GET() {
       <title>${esc(titleOf(t))}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <pubDate>${new Date(`${t.date}T09:00:00Z`).toUTCString()}</pubDate>
+      <pubDate>${publishedAt(t).toUTCString()}</pubDate>
 ${t.tags.map((g) => `      <category>${esc(g)}</category>`).join("\n")}
       <description>${cdata(t.html)}</description>
     </item>`;
@@ -29,7 +29,7 @@ ${t.tags.map((g) => `      <category>${esc(g)}</category>`).join("\n")}
     <atom:link href="${SITE_URL}/thoughts/feed.xml" rel="self" type="application/rss+xml" />
     <description>${esc(`Daily notes from ${ME.name}: building, learning and noticing.`)}</description>
     <language>en</language>
-${posts[0] ? `    <lastBuildDate>${new Date(`${posts[0].date}T09:00:00Z`).toUTCString()}</lastBuildDate>\n` : ""}${items}
+${posts[0] ? `    <lastBuildDate>${publishedAt(posts[0]).toUTCString()}</lastBuildDate>\n` : ""}${items}
   </channel>
 </rss>
 `;

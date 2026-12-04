@@ -19,6 +19,9 @@ export const longDate = (iso: string) => fmt(iso, { weekday: "long", day: "numer
 /** "december 2026", for grouping the log by month. */
 export const monthLabel = (iso: string) => fmt(iso, { month: "long", year: "numeric" }).toLowerCase();
 
+/** When a post went up: its date and `time` in Istanbul (midday if no time is given). */
+export const publishedAt = (t: Thought) => new Date(`${t.date}T${t.time ?? "12:00"}:00+03:00`);
+
 export const readTime = (words: number) => `${Math.max(1, Math.round(words / 220))} min read`;
 
 /** What to call a post when it has no title: its date. */

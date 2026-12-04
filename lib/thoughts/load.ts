@@ -7,6 +7,7 @@ import { frontMatter, toHtml, toPlainText } from "./markdown";
 export type Thought = {
   slug: string;
   date: string; // YYYY-MM-DD
+  time: string | null; // HH:MM, Istanbul time; orders posts written on the same day
   title: string | null;
   tags: string[];
   html: string;
@@ -18,6 +19,7 @@ export type Thought = {
 const DIR = path.join(process.cwd(), "content", "thoughts");
 const SHORT_WORDS = 140;
 const FILE = /^(\d{4}-\d{2}-\d{2})-?(.*)\.md$/;
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 /** Files that live in the folder but aren't posts: the template, drafts kept aside, the folder's README. */
 const isPost = (file: string) => file.endsWith(".md") && !file.startsWith("_") && file.toLowerCase() !== "readme.md";
@@ -27,11 +29,13 @@ function parse(file: string): Thought | null {
   if (!m) throw new Error(`content/thoughts/${file}: name it YYYY-MM-DD-some-slug.md`);
   const { data, body } = frontMatter(fs.readFileSync(path.join(DIR, file), "utf8"));
   if (data.draft === "true") return null;
+  if (data.time && !TIME.test(data.time)) throw new Error(`content/thoughts/${file}: write time as HH:MM, like 18:30`);
   const text = toPlainText(body);
   const words = text ? text.split(" ").length : 0;
   return {
     slug: file.replace(/\.md$/, ""),
     date: data.date || m[1],
+    time: data.time || null,
     title: data.title || null,
     tags: (data.tags || "").replace(/^\[|\]$/g, "").split(",").map((t) => t.trim().replace(/^#/, "")).filter(Boolean),
     html: toHtml(body),
@@ -48,7 +52,8 @@ export function getThoughts(): Thought[] {
   if (cache) return cache;
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(isPost) : [];
   cache = files.map(parse).filter((t): t is Thought => t !== null);
-  cache.sort((a, b) => (a.date === b.date ? b.slug.localeCompare(a.slug) : b.date.localeCompare(a.date)));
+  const key = (t: Thought) => `${t.date} ${t.time ?? "12:00"} ${t.slug}`;
+  cache.sort((a, b) => key(b).localeCompare(key(a)));
   return cache;
 }
 

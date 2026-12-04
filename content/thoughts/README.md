@@ -17,6 +17,7 @@ Short notes, posted most days, on what I'm building, learning and noticing. Each
 
    - `title`: leave it out for a quick untitled note; it shows by date.
    - `tags`: a few lowercase words.
+   - `time: 18:30`: optional, Istanbul time. Only needed when you post more than once a day, so the newest shows first.
    - `draft: true` keeps it off the site.
 3. **Commit to `main`.** Vercel publishes it in about a minute. It also goes into the RSS feed (`/thoughts/feed.xml`), the sitemap and the home page's "daily log" section.
 
