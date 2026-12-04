@@ -1,34 +1,88 @@
-# Abdul's notebook (personal site)
+<p align="center">
+  <img src="app/opengraph-image.jpg" alt="Hi, I'm Abdul. Engineer. Marketer. Curious about everything." width="100%">
+</p>
 
-Next.js 16 + Motion. A personal site styled as a lined journal: notebook cover that swings open, spiral binding, index tabs, Permanent Marker titles with a yellow highlighter, Kalam handwriting, and SVG doodles that draw themselves as you scroll.
+<h3 align="center">Engineer. Marketer. Curious about everything.</h3>
 
-## Run it
-```
+<p align="center">
+  Co-founder &amp; CTO at <a href="https://bigosoft.us"><b>Big O Soft</b></a> · building for the web since 2014 · based in Istanbul
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/abwhb/"><img src="https://img.shields.io/badge/LinkedIn-abwhb-0A66C2?style=flat-square" alt="LinkedIn"></a>
+  <a href="https://instagram.com/ab_whb"><img src="https://img.shields.io/badge/Instagram-@ab__whb-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="https://bigosoft.us"><img src="https://img.shields.io/badge/Big_O_Soft-bigosoft.us-222222?style=flat-square" alt="Big O Soft"></a>
+</p>
+
+---
+
+### 👋 Hi, I'm Abdul
+
+I write code for a living, but I've never stayed in my lane. I love marketing, I love building new tools, and honestly, I'm curious about everything.
+
+I'm the co-founder and CTO of **Big O Soft**, where I lead a team of 20+ engineers. Over the years I've worked with 300+ engineers, marketers and brands, and learned how every part fits: the UI, the backend, the ads, the content, and the messy handoffs in between. That bird's-eye view is my unfair advantage, especially now, with AI.
+
+### 🛠️ What I help with
+
+- **Messy problem → production software.** Ecommerce platforms, CRMs, ERPs and custom systems that stay stable under real traffic.
+- **Tools & internal systems.** Dashboards, automations and internal tools that save a team hours every week.
+- **Skills for AI agents.** I turn how a team actually works into skills AI agents can use: running ads, reporting, content, ops.
+- **Engineering ↔ marketing.** I speak both languages, so product, growth and content stop getting lost in the handoff.
+- **UI, motion & 3D.** Interfaces, animations and 3D work that make people stop scrolling.
+
+### 🧭 How I work
+
+1. **Understand the real issue.** Not the symptom. I ask annoying questions until the actual problem shows up.
+2. **Design for scale.** Sketch the system so it still works at 10× the users, data and team.
+3. **Pick the starting point.** The smallest piece that proves it works, so we learn fast.
+4. **Ship production-ready.** Tested, monitored, documented. Software people rely on, not a prototype.
+
+### 🏆 Little wins
+
+| | |
+|---|---|
+| **100+** | businesses use a point-of-sale system I led |
+| **70%** | faster deploys after setting up CI/CD |
+| **95%+** | engineer retention on my team |
+
+### 📓 Where I've been
+
+| When | Role | Where |
+|---|---|---|
+| 2021 → now | Co-founder & CTO | Big O Soft |
+| 2025 | Senior Technical Team Lead | OYA Play · Dubai |
+| 2021 | Senior Software Engineer | Passes · USA |
+| 2020 | Software Engineer | MK Analytics · USA |
+| 2020 | Software Engineer | Whoglo · Istanbul |
+| 2014 → 2019 | Web developer | Freelance · London |
+
+### 🧰 Tools I reach for
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&logo=neo4j&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
+![Claude](https://img.shields.io/badge/AI_agents-D97757?style=flat-square&logo=claude&logoColor=white)
+
+### ✏️ Got a messy problem?
+
+Send it my way: [Instagram](https://instagram.com/ab_whb) · [LinkedIn](https://www.linkedin.com/in/abwhb/) · [bigosoft.us](https://bigosoft.us)
+
+---
+
+<details>
+<summary><b>About this repo</b>: it's also the source of my personal site</summary>
+
+<br>
+
+This repo holds my personal site, a Next.js notebook with a cover that swings open, a spiral binding, index tabs and doodles that draw themselves as you scroll.
+
+```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # static export into out/ (upload anywhere: Vercel, Netlify, Cloudflare Pages)
+npm run dev   # http://localhost:3000
 ```
 
-## Edit the words
-Almost all copy is in `content.ts` (name, positioning line, services, process steps, work cards).
-Section titles and paragraphs are in `app/page.tsx`.
+How it's built, where the words live, SEO and deploy notes: [docs/SITE.md](docs/SITE.md).
 
-## Swap in real stuff
-- `public/me.jpg`: profile photo (currently a frame from the 4 Dec selfie video; replace with a proper photo, 4:5).
-- 3D work: add renders to `public/work/` and replace the spinning wireframe card in `app/page.tsx`.
-
-## Where things live
-- `lib/sketch.ts`: hand-drawn path generator (wobbly lines, loops, arrows, clouds), seeded so it renders the same every time.
-- `components/Draw.tsx`: `<Sketch>`/`<Stroke>`/`<Word>`, an SVG that draws itself when scrolled into view.
-- `components/Doodles.tsx`: the doodles (bulb, process flow, AI skills diagram, icons, ticks).
-- `components/Marks.tsx`: highlighter, pen circles/underlines, and write-in text.
-- `components/Toys.tsx`: notebook cover, draggable 3D wireframe, doodle pad.
-- `components/Tabs.tsx`: index tabs (side on desktop, bottom bar on phones).
-
-Respects "reduce motion" (everything shows instantly, cover skipped).
-
-## SEO & share image
-- Title, description and share text: `lib/site.ts`. Page metadata: `app/layout.tsx`. Structured data (Person/WebSite): `components/JsonLd.tsx`.
-- `robots.txt`, `sitemap.xml` and the web manifest are generated from `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts`.
-- The site address comes from `NEXT_PUBLIC_SITE_URL`; on Vercel it defaults to the production domain. Set it when you add a custom domain.
-- Share image (1200×630) and icons are made from `og/cover.html` and `og/icon.html`. After editing those, run `node og/render.mjs && python3 og/icons.py`.
+</details>
