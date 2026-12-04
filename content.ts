@@ -3,6 +3,7 @@
 export const ME = {
   name: "Abdul",
   handle: "@ab_whb",
+  email: "init@abwhb.com",
   instagram: "https://instagram.com/ab_whb",
   linkedin: "https://www.linkedin.com/in/abwhb/",
   site: "https://bigosoft.us",

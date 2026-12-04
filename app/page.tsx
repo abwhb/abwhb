@@ -214,7 +214,8 @@ export default function Home() {
           <h2 className="title">GOT A <Mark kind="scribble" color="var(--red)">MESSY</Mark> PROBLEM? <Hl>SEND IT MY WAY.</Hl></h2>
           <div className="contact">
             <div className="links">
-              <a className="link-big" href={ME.instagram} target="_blank" rel="noreferrer"><Hl>{ME.handle}</Hl> <span className="hand muted">on Instagram</span></a>
+              <a className="link-big" href={`mailto:${ME.email}`}><Hl>{ME.email}</Hl> <span className="hand muted">as in git init</span></a>
+              <a className="link-big" href={ME.instagram} target="_blank" rel="noreferrer"><Mark kind="underline" color="var(--green)">{ME.handle}</Mark> <span className="hand muted">on Instagram</span></a>
               <a className="link-big" href={ME.linkedin} target="_blank" rel="noreferrer"><Mark kind="circle" color="var(--blue)">LinkedIn</Mark> <span className="hand muted">/in/abwhb</span></a>
               <a className="link-big" href={ME.site} target="_blank" rel="noreferrer"><Mark kind="underline" color="var(--red)">{ME.siteLabel}</Mark></a>
               <p className="hand muted">Or leave me a doodle →</p>

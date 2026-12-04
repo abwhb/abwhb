@@ -14,6 +14,7 @@ export function JsonLd() {
     description: SEO.description,
     worksFor: { "@type": "Organization", name: "Big O Soft", alternateName: "Bigosoft", url: ME.site },
     address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" },
+    email: `mailto:${ME.email}`,
     sameAs: [ME.instagram, ME.linkedin],
     knowsAbout: [...HELP.map((h) => h.title), "Software engineering", "Marketing", "Next.js", "React", "AI agents"],
   };
