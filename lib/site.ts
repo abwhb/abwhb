@@ -29,3 +29,11 @@ export const SEO = {
     "Next.js", "React", "ecommerce development", "CRM", "ERP", "AI agents", "AI agent skills", "marketing", "Istanbul",
   ],
 };
+
+/** The notebook cover (app/opengraph-image.jpg), for pages that set their own share text. */
+export const SHARE_IMAGE = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Abdul's notebook: Hi, I'm Abdul. Engineer. Marketer. Curious about everything.",
+};

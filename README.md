@@ -146,6 +146,10 @@ I'm the co-founder and CTO of **Big O Soft**, where I lead a team of 20+ enginee
 ![Linear](https://img.shields.io/badge/Linear-5E6AD2?style=flat-square&logo=linear&logoColor=FFFFFF)
 ![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=FFFFFF)
 
+### 📝 The daily log
+
+Short notes, posted most days, on what I'm building, learning and noticing in code, marketing and AI. Read them in [`thoughts/`](thoughts/).
+
 ### ✏️ Got a messy problem?
 
 Send it my way: **[init@abwhb.com](mailto:init@abwhb.com)** (as in `git init`: every good project starts with one)

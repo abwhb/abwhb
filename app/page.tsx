@@ -2,44 +2,16 @@ import { ME, HELP, STEPS, WORK, TIMELINE, WINS } from "@/content";
 import { Hl, Mark, Write } from "@/components/Marks";
 import { BulbDoodle, ProcessDoodle, SkillsDoodle, Icon, Tick, MarginArrow, Squiggle, Star, WorkDoodle } from "@/components/Doodles";
 import { DoodlePad, Cover } from "@/components/Toys";
-import { Tabs, type Tab } from "@/components/Tabs";
+import { Book, NoteHead } from "@/components/Notebook";
+import { getThoughts } from "@/lib/thoughts";
+import { Entry } from "@/components/Thoughts";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 
-const TABS: Tab[] = [
-  { id: "hi", label: "hi", color: "#ffde3c" },
-  { id: "me", label: "who", color: "#f7a8a0" },
-  { id: "help", label: "help", color: "#9fd3a8" },
-  { id: "how", label: "how", color: "#a9c1f2" },
-  { id: "ai", label: "ai", color: "#f9c98a" },
-  { id: "work", label: "work", color: "#d6b4ef" },
-  { id: "say-hi", label: "say hi", color: "#ffde3c" },
-];
-
-function NoteHead({ n, label }: { n: string; label: string }) {
-  return (
-    <div className="note-head">
-      <span className="note-n">note {n}</span>
-      <span className="note-label">{label}</span>
-    </div>
-  );
-}
-
-function Rings() {
-  return (
-    <div className="rings" aria-hidden>
-      {Array.from({ length: 40 }, (_, i) => <span key={i} className="ring" />)}
-    </div>
-  );
-}
-
 export default function Home() {
+  const latest = getThoughts().slice(0, 3);
   return (
-    <main className="desk">
-      <JsonLd />
-      <Cover name={ME.name} />
-      <div className="book">
-        <Rings />
-        <Tabs tabs={TABS} />
+    <Book before={<><JsonLd /><Cover name={ME.name} /></>}>
 
         {/* ---------------- 00 · hi ---------------- */}
         <section id="hi" className="note hero">
@@ -208,9 +180,25 @@ export default function Home() {
           <p className="hand muted">Studied Computer Science at Özyeğin University, Istanbul.</p>
         </section>
 
-        {/* ---------------- 06 · say hi ---------------- */}
+        {/* ---------------- 06 · thoughts ---------------- */}
+        <section id="thoughts" className="note">
+          <NoteHead n="06" label="the daily log" />
+          <h2 className="title">STUFF ON MY MIND, <Hl>ONE DAY AT A TIME</Hl></h2>
+          {latest.length ? (
+            <ol className="log">
+              {latest.map((t) => <Entry key={t.slug} t={t} compact />)}
+            </ol>
+          ) : (
+            <p className="hand muted">first entry coming soon.</p>
+          )}
+          <Link href="/thoughts" className="link-big log-more">
+            <Mark kind="underline" color="var(--blue)">read the whole log</Mark> <span className="hand muted">→</span>
+          </Link>
+        </section>
+
+        {/* ---------------- 07 · say hi ---------------- */}
         <section id="say-hi" className="note last">
-          <NoteHead n="06" label="say hi" />
+          <NoteHead n="07" label="say hi" />
           <h2 className="title">GOT A <Mark kind="scribble" color="var(--red)">MESSY</Mark> PROBLEM? <Hl>SEND IT MY WAY.</Hl></h2>
           <div className="contact">
             <div className="links">
@@ -227,7 +215,6 @@ export default function Home() {
             <span className="hand red">{ME.siteLabel}</span>
           </footer>
         </section>
-      </div>
-    </main>
+    </Book>
   );
 }
