@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/opengraph-image.jpg" alt="Hi, I'm Abdul. Engineer. Marketer. Curious about everything." width="100%">
+  <a href="https://www.abwhb.com"><img src="app/opengraph-image.jpg" alt="Hi, I'm Abdul. Engineer. Marketer. Curious about everything." width="100%"></a>
 </p>
 
 <h3 align="center">Engineer. Marketer. Curious about everything.</h3>
@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.abwhb.com"><img src="https://img.shields.io/badge/Notebook-abwhb.com-FFDE3C?style=flat-square" alt="My notebook: abwhb.com"></a>
   <a href="mailto:init@abwhb.com"><img src="https://img.shields.io/badge/Email-init%40abwhb.com-D63C34?style=flat-square" alt="Email init@abwhb.com"></a>
   <a href="https://www.linkedin.com/in/abwhb/"><img src="https://img.shields.io/badge/LinkedIn-abwhb-0A66C2?style=flat-square" alt="LinkedIn"></a>
   <a href="https://instagram.com/ab_whb"><img src="https://img.shields.io/badge/Instagram-@ab__whb-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
@@ -148,7 +149,7 @@ I'm the co-founder and CTO of **Big O Soft**, where I lead a team of 20+ enginee
 
 ### 📝 The daily log
 
-Short notes, posted most days, on what I'm building, learning and noticing in code, marketing and AI. Read them in [`content/thoughts/`](content/thoughts/).
+Short notes, posted most days, on what I'm building, learning and noticing in code, marketing and AI. Read them at [abwhb.com/thoughts](https://www.abwhb.com/thoughts) or follow the [RSS feed](https://www.abwhb.com/thoughts/feed.xml).
 
 ### ✏️ Got a messy problem?
 

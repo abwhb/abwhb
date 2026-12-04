@@ -2,8 +2,8 @@ import { ME } from "@/content/profile";
 
 /**
  * The site's public address, used for canonical links, the sitemap and absolute share-image URLs.
- * Set NEXT_PUBLIC_SITE_URL once you have a custom domain (e.g. https://abwhb.com).
- * On Vercel it falls back to the project's production domain automatically.
+ * Comes from NEXT_PUBLIC_SITE_URL if set; otherwise, on Vercel, the project's primary domain
+ * (https://www.abwhb.com). It must be the address that loads without a redirect.
  */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||

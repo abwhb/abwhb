@@ -53,7 +53,7 @@ node og/render.mjs && python3 og/icons.py
 
 - Title, description and share text: `lib/site.ts`.
 - `robots.txt`, `sitemap.xml`, the RSS feed and the manifest are generated on build.
-- The site address comes from `NEXT_PUBLIC_SITE_URL`; on Vercel it defaults to the production domain. Set it once abwhb.com is connected.
+- The site lives at **https://www.abwhb.com** (the primary domain in Vercel; `abwhb.com` redirects there). Canonical links, the sitemap and share images use Vercel's primary domain automatically. `NEXT_PUBLIC_SITE_URL` overrides it; if you set it, it must be `https://www.abwhb.com`, the address that loads without a redirect.
 
 ## Analytics
 
