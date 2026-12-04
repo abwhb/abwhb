@@ -198,7 +198,7 @@ img { max-width: 100%; height: auto; display: block; }
 .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
 .links { display: flex; flex-direction: column; gap: 18px; }
 .link-big { font-family: var(--font-marker); font-size: clamp(26px, 3vw, 36px); text-decoration: none; width: fit-content; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
-.link-big .hand { font-size: 18px; }
+.link-big .hand { font-size: 18px; white-space: nowrap; }
 .link-big:hover { transform: rotate(-2deg) scale(1.04); }
 .pad { position: relative; background: #fffdf6; border: 2.5px dashed #b9b2a2; border-radius: 6px; height: 280px; }
 .pad canvas { width: 100%; height: 100%; display: block; touch-action: none; }
