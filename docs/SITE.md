@@ -1,50 +1,64 @@
-# Abdul's notebook: how the site works
+# Abdul's notebook: editing the site
 
-[← back to the profile](../README.md) · conventions and style guide: [CLAUDE.md](../CLAUDE.md)
+[← back to the profile](../README.md) · brand: [BRAND_IDENTITY.md](../BRAND_IDENTITY.md) · code structure and rules: [CLAUDE.md](../CLAUDE.md)
 
-Next.js 16 + Motion. A personal site styled as a lined journal: notebook cover that swings open, spiral binding, index tabs, Permanent Marker titles with a yellow highlighter, Kalam handwriting, and SVG doodles that draw themselves as you scroll.
+A personal site styled as a lined journal: a cover that swings open, spiral binding, index tabs, marker titles with a yellow highlighter, handwriting, and doodles that draw themselves as you scroll. Built with Next.js 16 and Motion, exported as static files and hosted on Vercel.
 
 ## Run it
-```
+
+```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # static export into out/ (upload anywhere: Vercel, Netlify, Cloudflare Pages)
+npm run dev     # http://localhost:3000
+npm run build   # checks everything and writes the site to out/
 ```
 
-## Edit the words
-Almost all copy is in `content.ts` (name, positioning line, services, process steps, work cards, timeline, wins).
-Section titles and paragraphs are in `app/page.tsx`.
+## Change the words
 
-## Post a thought (the daily log)
-1. Copy `thoughts/_template.md` to `thoughts/YYYY-MM-DD-short-slug.md` (on GitHub: open the `thoughts` folder, then **Add file → Create new file**).
-2. Optional front matter: `title`, `tags: [a, b]`, `draft: true`.
-3. Write Markdown. `==text==` draws the highlighter; images go in `public/media/thoughts/`.
-4. Commit to `main`. Vercel publishes it at `/thoughts/<file-name>` and adds it to the RSS feed (`/thoughts/feed.xml`) and sitemap.
+Everything you'd normally edit is in [`content/`](../content):
+
+| File | What's in it |
+|---|---|
+| `content/profile.ts` | Name, handle, email, links, tagline, intro line, the sticky-note facts |
+| `content/home.ts` | "What I help with", the four steps, work cards, timeline, wins |
+| `content/sections.ts` | The sections in order, their note labels and tab colours |
+| `content/thoughts/` | Daily posts (see its [README](../content/thoughts/README.md)) |
+
+Section titles and paragraphs are in `components/sections/`, one file per section (`Hero.tsx`, `Who.tsx`, …).
+
+## Post a thought
+
+Add a Markdown file to `content/thoughts/` and commit to `main`. The full guide is in [content/thoughts/README.md](../content/thoughts/README.md).
 
 ## Swap in real stuff
-- `public/me.jpg`: profile photo (currently a frame from the 4 Dec selfie video; replace with a proper photo, 4:5).
-- 3D work: add renders to `public/work/` and replace the spinning wireframe card in `app/page.tsx`.
 
-## Where things live
-- `lib/sketch.ts`: hand-drawn path generator (wobbly lines, loops, arrows, clouds), seeded so it renders the same every time.
-- `components/Draw.tsx`: `<Sketch>`/`<Stroke>`/`<Word>`, an SVG that draws itself when scrolled into view.
-- `components/Doodles.tsx`: the doodles (bulb, process flow, AI skills diagram, icons, ticks).
-- `components/Marks.tsx`: highlighter, pen circles/underlines, and write-in text.
-- `components/Toys.tsx`: notebook cover, draggable 3D wireframe, doodle pad.
-- `components/Tabs.tsx`: index tabs (side on desktop, bottom bar on phones). The tab list is `TABS` in `components/Notebook.tsx`.
-- `components/Notebook.tsx`: `Book` (desk, paper, rings, tabs) and `NoteHead`, shared by every page.
-- `app/thoughts/`, `lib/thoughts.ts`, `components/Thoughts.tsx`: the daily log.
+- **Your photo:** replace `public/me.jpg` (4:5). Re-render the share image afterwards (below).
+- **Work cards:** edit `WORK` in `content/home.ts`. Images go in `public/work/`.
 
-Respects "reduce motion" (everything shows instantly, cover skipped).
+## Add a section to the home page
 
-## SEO & share image
-- Title, description and share text: `lib/site.ts`. Page metadata: `app/layout.tsx`. Structured data (Person/WebSite): `components/JsonLd.tsx`.
-- `robots.txt`, `sitemap.xml` and the web manifest are generated from `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts`.
-- The site address comes from `NEXT_PUBLIC_SITE_URL`; on Vercel it defaults to the production domain. Set it when you add a custom domain.
-- Share image (1200×630) and icons are made from `og/cover.html` and `og/icon.html`. After editing those, run `node og/render.mjs && python3 og/icons.py`.
+1. Add it to `SECTIONS` in `content/sections.ts` where it should appear. Its note number and tab come from its position.
+2. Create `components/sections/YourSection.tsx`, starting with `<section id="…" className="note">` and `<NoteHead {...note("…")} />`.
+3. Export it from `components/sections/index.ts` and place it in `app/page.tsx`.
+4. Add its styles in `styles/sections/your-section.css` and import that in `app/globals.css`.
+
+## Share image and icons
+
+The link preview (1200×630) and the icons are drawn from HTML in `og/`. After editing `og/cover.html` or `og/icon.html`, or replacing your photo, run:
+
+```bash
+node og/render.mjs && python3 og/icons.py
+```
+
+## SEO
+
+- Title, description and share text: `lib/site.ts`.
+- `robots.txt`, `sitemap.xml`, the RSS feed and the manifest are generated on build.
+- The site address comes from `NEXT_PUBLIC_SITE_URL`; on Vercel it defaults to the production domain. Set it once abwhb.com is connected.
 
 ## Analytics
+
 Google Tag Manager is loaded in `app/layout.tsx`. The container ID (`GTM_ID`) is in `lib/site.ts`; set it to `""` to turn tracking off.
 
 ## Deploy
-Import the repo at vercel.com/new and click Deploy (Next.js is detected automatically). Every push then goes live.
+
+Import the repo at vercel.com/new and click Deploy (Next.js is detected automatically). Every push to `main` then goes live.

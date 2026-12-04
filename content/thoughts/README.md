@@ -1,0 +1,48 @@
+# Thoughts: the daily log
+
+Short notes, posted most days, on what I'm building, learning and noticing. Each file in this folder is one post on the site's `/thoughts` page.
+
+## Post one
+
+1. **Create a file** here named `YYYY-MM-DD-short-slug.md`, using today's date and a few lowercase words with dashes, like `2026-12-05-agents-that-run-ads.md`. On GitHub: **Add file → Create new file**. Copying [`_template.md`](_template.md) is the easiest start.
+2. **Write.** Front matter at the top is optional:
+
+   ```markdown
+   ---
+   title: Agents that run ads
+   tags: [ai, marketing]
+   ---
+   Your post here.
+   ```
+
+   - `title`: leave it out for a quick untitled note; it shows by date.
+   - `tags`: a few lowercase words.
+   - `draft: true` keeps it off the site.
+3. **Commit to `main`.** Vercel publishes it in about a minute. It also goes into the RSS feed (`/thoughts/feed.xml`), the sitemap and the home page's "daily log" section.
+
+## Writing
+
+Markdown works, with a notebook look:
+
+| You write | It shows as |
+|---|---|
+| `**bold**`, `*italic*` | bold, italic handwriting |
+| `==text==` | the yellow highlighter |
+| `[text](https://…)` | a blue link (other sites open in a new tab) |
+| `> a line` | a tilted sticky note |
+| `` `code` `` and ```` ``` ```` blocks | code on an index card |
+| `- item` | a list with red dashes |
+| `---` | a blue squiggle divider |
+| `![what it shows](/media/thoughts/photo.jpg "caption")` | a taped-in polaroid with a handwritten caption |
+
+Put images in `public/media/thoughts/`, named with the post's date so they're easy to find.
+
+Posts of 140 words or fewer show in full on the log; longer ones show an excerpt and a "keep reading" link.
+
+Keep it in my voice: short, direct, concrete, no buzzwords, no em dashes. See [BRAND_IDENTITY.md](../../BRAND_IDENTITY.md#4-voice).
+
+## Rules
+
+- **Don't rename a published post.** The file name is its web address (`/thoughts/2026-12-04-init`).
+- Files starting with `_` (like the template) and this README are never published.
+- A file without a date at the start of its name stops the build, so mistakes are caught before they go live.

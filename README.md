@@ -148,7 +148,7 @@ I'm the co-founder and CTO of **Big O Soft**, where I lead a team of 20+ enginee
 
 ### 📝 The daily log
 
-Short notes, posted most days, on what I'm building, learning and noticing in code, marketing and AI. Read them in [`thoughts/`](thoughts/).
+Short notes, posted most days, on what I'm building, learning and noticing in code, marketing and AI. Read them in [`content/thoughts/`](content/thoughts/).
 
 ### ✏️ Got a messy problem?
 
@@ -170,6 +170,6 @@ npm install
 npm run dev   # http://localhost:3000
 ```
 
-How it's built, where the words live, SEO and deploy notes: [docs/SITE.md](docs/SITE.md).
+Editing the site: [docs/SITE.md](docs/SITE.md) · brand: [BRAND_IDENTITY.md](BRAND_IDENTITY.md) · code structure and conventions: [CLAUDE.md](CLAUDE.md).
 
 </details>
