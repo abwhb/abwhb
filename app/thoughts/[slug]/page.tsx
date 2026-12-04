@@ -56,8 +56,8 @@ export default async function ThoughtPage({ params }: Props) {
 
       <Squiggle className="divider" />
       <nav className="pager" aria-label="More thoughts">
-        {older ? <Link href={`/thoughts/${older.slug}`} className="pager-link"><span className="hand muted">← the day before</span><b className="marker-sm">{titleOf(older)}</b></Link> : <span />}
-        {newer ? <Link href={`/thoughts/${newer.slug}`} className="pager-link next"><span className="hand muted">the next day →</span><b className="marker-sm">{titleOf(newer)}</b></Link> : <span />}
+        {older ? <Link href={`/thoughts/${older.slug}`} className="pager-link"><span className="hand muted">{older.date === post.date ? "← earlier that day" : "← the day before"}</span><b className="marker-sm">{titleOf(older)}</b></Link> : <span />}
+        {newer ? <Link href={`/thoughts/${newer.slug}`} className="pager-link next"><span className="hand muted">{newer.date === post.date ? "later that day →" : "the next day →"}</span><b className="marker-sm">{titleOf(newer)}</b></Link> : <span />}
       </nav>
       <p className="hand muted log-end">
         reply? <a href={`mailto:${ME.email}?subject=${encodeURIComponent(`Re: ${titleOf(post)}`)}`}>{ME.email}</a>
