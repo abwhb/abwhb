@@ -10,6 +10,9 @@ export const SITE_URL = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
 ).replace(/\/$/, "");
 
+/** Google Tag Manager container. Set to "" to turn tracking off. */
+export const GTM_ID = "GTM-MPZ87NRL";
+
 export const SEO = {
   siteName: "Abdul's notebook",
   // ~60 characters: what shows as the blue link in Google and the browser tab.

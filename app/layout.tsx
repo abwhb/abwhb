@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Permanent_Marker, Kalam } from "next/font/google";
 import { ME } from "@/content";
-import { SEO, SITE_URL } from "@/lib/site";
+import { GTM_ID, SEO, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const marker = Permanent_Marker({ weight: "400", subsets: ["latin"], variable: "--font-marker", display: "swap" });
@@ -47,7 +48,23 @@ export const viewport: Viewport = { themeColor: "#2e2823", colorScheme: "light" 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${marker.variable} ${hand.variable}`}>
-      <body>{children}</body>
+      <body>
+        {GTM_ID && (
+          <>
+            {/* Google Tag Manager */}
+            <Script id="gtm-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+            </Script>
+            <Script id="gtm" strategy="afterInteractive" src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+            <noscript>
+              <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" />
+            </noscript>
+          </>
+        )}
+        {children}
+      </body>
     </html>
   );
 }
