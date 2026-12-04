@@ -11,6 +11,8 @@
   border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 44%; transform: rotate(-6deg);
 }
 .steps p { font-size: 19px; line-height: 28px; margin-top: 4px; }
+/* "swipe →" hint under the wide diagrams; only shown on small screens, where they scroll sideways */
+.swipe { display: none; font-family: var(--font-hand); color: var(--muted); font-size: 16px; text-align: right; margin-top: 4px; }
 @media (max-width: 900px) {
   .process { min-width: 640px; }
   .swipe { display: block; }
@@ -19,4 +21,3 @@
 @media (max-width: 520px) {
   .steps { grid-template-columns: 1fr; }
 }
-.swipe { display: none; font-family: var(--font-hand); color: var(--muted); font-size: 16px; text-align: right; margin-top: 4px; }
