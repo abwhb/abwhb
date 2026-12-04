@@ -32,7 +32,7 @@ body {
 }
 a, button { cursor: inherit; }
 a { color: inherit; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 ::selection { background: var(--yel); }
 
 .desk { padding: 48px 16px 80px; min-height: 100vh; }

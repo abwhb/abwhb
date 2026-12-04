@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Source for the social share image (app/opengraph-image.jpg). Re-render with: node og/render.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Permanent+Marker&display=block" rel="stylesheet">
+<style>
+  :root { --paper:#f4efe0; --line:#cdd8e4; --margin:#e8a0a0; --ink:#222; --muted:#6b665c; --red:#d63c34; --yel:#ffde3c; --desk:#2e2823; --lh:40px; --ml:118px; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: var(--desk); font-family: "Kalam", cursive; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .page {
+    position: absolute; inset: 22px 22px 22px 46px; border-radius: 6px 14px 14px 6px; overflow: hidden;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 0 calc(var(--ml) - 1px), var(--margin) calc(var(--ml) - 1px) calc(var(--ml) + 1px), transparent calc(var(--ml) + 1px)),
+      linear-gradient(transparent calc(var(--lh) - 2px), var(--line) calc(var(--lh) - 2px) var(--lh));
+    background-size: 100% 100%, 100% var(--lh);
+    background-position: 0 0, 0 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  }
+  .page::after { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  .rings { position: absolute; left: 22px; top: 44px; bottom: 44px; display: flex; flex-direction: column; justify-content: space-between; z-index: 3; }
+  .ring { display: block; width: 58px; height: 16px; border-radius: 10px; position: relative; background: linear-gradient(180deg,#f2f2f2,#9a9a9a 55%,#5a5a5a); box-shadow: 0 2px 2px rgba(0,0,0,.35); }
+  .ring::after { content: ""; position: absolute; right: -2px; top: 2px; width: 14px; height: 12px; border-radius: 50%; background: var(--desk); box-shadow: inset 1px 1px 2px rgba(0,0,0,.6); }
+
+  .text { position: absolute; left: calc(var(--ml) + 44px); top: 50px; width: 640px; z-index: 2; }
+  .note-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .note-n { font-family: "Permanent Marker"; font-size: 17px; color: #fff; background: var(--ink); padding: 3px 12px 1px; border-radius: 3px; transform: rotate(-2deg); }
+  .note-label { font-size: 22px; color: var(--muted); }
+  h1 { font-family: "Permanent Marker"; font-weight: 400; font-size: 118px; line-height: 1; letter-spacing: 1px; }
+  .hl { background: linear-gradient(var(--yel), var(--yel)) no-repeat 0 88% / 100% 62%; padding: 0 .12em; margin-left: -.12em; }
+  .pos { font-family: "Permanent Marker"; font-size: 40px; line-height: 1.22; margin-top: 18px; }
+  .under { position: relative; display: inline-block; }
+  .under svg { position: absolute; left: -4px; right: -4px; bottom: -14px; width: calc(100% + 8px); height: 22px; overflow: visible; }
+  .sticky { display: inline-flex; flex-direction: column; gap: 0; margin-top: 30px; padding: 12px 22px 16px; font-weight: 700; font-size: 22px; line-height: 1.35;
+    background: #fff3a0; box-shadow: 3px 6px 12px rgba(0,0,0,.18); clip-path: polygon(0 0, 100% 0, 100% 84%, 93% 100%, 0 100%); transform: rotate(-2.5deg); }
+
+  .polaroid { position: absolute; right: 74px; top: 74px; width: 300px; background: #fff; padding: 14px 14px 12px; transform: rotate(3.5deg); z-index: 2;
+    box-shadow: 0 14px 28px rgba(0,0,0,.25), 0 2px 4px rgba(0,0,0,.12); }
+  .polaroid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .polaroid p { font-weight: 700; font-size: 24px; text-align: center; padding-top: 8px; }
+  .polaroid p span { color: var(--muted); }
+  .tape { position: absolute; top: -16px; left: 50%; width: 124px; height: 34px; translate: -50% 0; rotate: -4deg;
+    background: rgba(250,226,120,.8); box-shadow: 0 1px 2px rgba(0,0,0,.1); clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%); }
+  .star { position: absolute; left: 636px; top: 64px; width: 78px; z-index: 1; }
+  .arrow { position: absolute; left: 590px; top: 468px; width: 150px; z-index: 1; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="rings">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    </div>
+
+    <div class="text">
+      <div class="note-head"><span class="note-n">note 00</span><span class="note-label">first page</span></div>
+      <h1>HI, I'M<br><span class="hl">ABDUL.</span></h1>
+      <p class="pos">Engineer. Marketer.<br>
+        <span class="under">Curious about everything.
+          <svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 6 C 20 3, 45 8, 70 4.5 S 92 5, 99 3.5" fill="none" stroke="#d63c34" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        </span>
+      </p>
+      <div class="sticky">
+        <span>✓ co-founder &amp; CTO @ Big O Soft</span>
+        <span>✓ building for the web since 2014</span>
+      </div>
+    </div>
+
+    <svg class="star" viewBox="0 0 100 100"><path d="M50 6 L61 38 L95 39 L68 59 L78 92 L50 72 L21 93 L32 59 L5 40 L39 38 Z" fill="none" stroke="#d63c34" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+
+    <svg class="arrow" viewBox="0 0 160 70"><path d="M6 52 C 40 66, 90 60, 128 26" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M110 22 L130 24 L126 44" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+    <figure class="polaroid">
+      <span class="tape"></span>
+      <img src="../public/me.jpg" alt="">
+      <p>that's me <span>@ab_whb</span></p>
+    </figure>
+  </div>
+</body>
+</html>

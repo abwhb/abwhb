@@ -3,6 +3,7 @@ import { Hl, Mark, Write } from "@/components/Marks";
 import { BulbDoodle, ProcessDoodle, SkillsDoodle, Icon, Tick, MarginArrow, Squiggle, Star, WorkDoodle } from "@/components/Doodles";
 import { DoodlePad, Cover } from "@/components/Toys";
 import { Tabs, type Tab } from "@/components/Tabs";
+import { JsonLd } from "@/components/JsonLd";
 
 const TABS: Tab[] = [
   { id: "hi", label: "hi", color: "#ffde3c" },
@@ -34,6 +35,7 @@ function Rings() {
 export default function Home() {
   return (
     <main className="desk">
+      <JsonLd />
       <Cover name={ME.name} />
       <div className="book">
         <Rings />
@@ -61,7 +63,7 @@ export default function Home() {
           </div>
           <figure className="polaroid hero-photo" style={{ rotate: "3deg" }}>
             <span className="tape" />
-            <img src="me.jpg" alt={`${ME.name} at a desk`} width={640} height={800} />
+            <img src="me.jpg" alt={`Portrait of ${ME.name}, co-founder and CTO of Big O Soft, at a desk`} width={640} height={800} fetchPriority="high" />
             <figcaption>that&apos;s me 👋 <span className="muted">{ME.handle}</span></figcaption>
           </figure>
           <Star className="hero-star" />
@@ -163,10 +165,10 @@ export default function Home() {
                     {w.kind === "3d" && <WorkDoodle className="work-doodle" />}
                     {w.kind === "reels" && (
                       <div className="fan">
-                        {["01", "02", "03"].map((n, i) => <img key={n} src={`work/${n}.jpg`} alt="" style={{ rotate: `${(i - 1) * 9}deg` }} />)}
+                        {["01", "02", "03"].map((n, i) => <img key={n} src={`work/${n}.jpg`} alt={`Notebook Reels video frame ${i + 1}`} width={360} height={640} loading="lazy" decoding="async" style={{ rotate: `${(i - 1) * 9}deg` }} />)}
                       </div>
                     )}
-                    {w.kind === "bigosoft" && <img className="logo" src="bigosoft_logo_dark.png" alt="Bigosoft logo" />}
+                    {w.kind === "bigosoft" && <img className="logo" src="bigosoft_logo_dark.png" alt="Bigosoft logo" width={1941} height={473} loading="lazy" decoding="async" />}
                     {w.kind === "agents" && <Icon name="agent" className="agent-big" />}
                   </div>
                   <b className="marker-sm">{w.title}</b>
@@ -220,7 +222,7 @@ export default function Home() {
             <DoodlePad />
           </div>
           <footer className="foot">
-            <img src="bigosoft_logo_dark.png" alt="Bigosoft" />
+            <img src="bigosoft_logo_dark.png" alt="Bigosoft" width={1941} height={473} loading="lazy" decoding="async" />
             <span className="hand red">{ME.siteLabel}</span>
           </footer>
         </section>

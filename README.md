@@ -26,3 +26,9 @@ Section titles and paragraphs are in `app/page.tsx`.
 - `components/Tabs.tsx`: index tabs (side on desktop, bottom bar on phones).
 
 Respects "reduce motion" (everything shows instantly, cover skipped).
+
+## SEO & share image
+- Title, description and share text: `lib/site.ts`. Page metadata: `app/layout.tsx`. Structured data (Person/WebSite): `components/JsonLd.tsx`.
+- `robots.txt`, `sitemap.xml` and the web manifest are generated from `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts`.
+- The site address comes from `NEXT_PUBLIC_SITE_URL`; on Vercel it defaults to the production domain. Set it when you add a custom domain.
+- Share image (1200×630) and icons are made from `og/cover.html` and `og/icon.html`. After editing those, run `node og/render.mjs && python3 og/icons.py`.

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Source for the site icon (app/icon.png, app/apple-icon.png, app/favicon.ico). Re-render with: node og/render.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 512px; height: 512px; overflow: hidden; background: transparent; }
+  .tile { position: absolute; inset: 0; border-radius: 112px; background: #ffde3c; display: grid; place-items: center; overflow: hidden; }
+  .tile::before { content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(transparent 62px, rgba(34,34,34,.10) 62px 66px); background-size: 100% 66px; background-position: 0 20px; }
+  .a { position: relative; font-family: "Permanent Marker"; font-size: 380px; line-height: 1; color: #222; transform: translate(4px, 14px) rotate(-4deg); }
+  .dot { position: absolute; right: 92px; bottom: 98px; width: 52px; height: 52px; border-radius: 50%; background: #d63c34; }
+</style>
+</head>
+<body>
+  <div class="tile"><span class="a">A</span><span class="dot"></span></div>
+<script>if (location.search.includes("square")) document.querySelector(".tile").style.borderRadius = "0";</script>
+</body>
+</html>
