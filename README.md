@@ -39,11 +39,9 @@ I'm the co-founder and CTO of **Big O Soft**, where I lead a team of 20+ enginee
 
 ### 🏆 Little wins
 
-| | |
-|---|---|
-| **100+** | businesses use a point-of-sale system I led |
-| **70%** | faster deploys after setting up CI/CD |
-| **95%+** | engineer retention on my team |
+- **100+** businesses use a point-of-sale system I led
+- **70%** faster deploys after setting up CI/CD
+- **95%+** engineer retention on my team
 
 ### 📓 Where I've been
 
