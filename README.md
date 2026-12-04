@@ -1,0 +1,28 @@
+# Abdul's notebook (personal site)
+
+Next.js 16 + Motion. A personal site styled as a lined journal: notebook cover that swings open, spiral binding, index tabs, Permanent Marker titles with a yellow highlighter, Kalam handwriting, and SVG doodles that draw themselves as you scroll.
+
+## Run it
+```
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static export into out/ (upload anywhere: Vercel, Netlify, Cloudflare Pages)
+```
+
+## Edit the words
+Almost all copy is in `content.ts` (name, positioning line, services, process steps, work cards).
+Section titles and paragraphs are in `app/page.tsx`.
+
+## Swap in real stuff
+- `public/me.jpg`: profile photo (currently a frame from the 4 Dec selfie video; replace with a proper photo, 4:5).
+- 3D work: add renders to `public/work/` and replace the spinning wireframe card in `app/page.tsx`.
+
+## Where things live
+- `lib/sketch.ts`: hand-drawn path generator (wobbly lines, loops, arrows, clouds), seeded so it renders the same every time.
+- `components/Draw.tsx`: `<Sketch>`/`<Stroke>`/`<Word>`, an SVG that draws itself when scrolled into view.
+- `components/Doodles.tsx`: the doodles (bulb, process flow, AI skills diagram, icons, ticks).
+- `components/Marks.tsx`: highlighter, pen circles/underlines, and write-in text.
+- `components/Toys.tsx`: notebook cover, draggable 3D wireframe, doodle pad.
+- `components/Tabs.tsx`: index tabs (side on desktop, bottom bar on phones).
+
+Respects "reduce motion" (everything shows instantly, cover skipped).
