@@ -1,0 +1,13 @@
+/* Home · note 01 · who i am */
+
+/* who */
+.two-col { display: grid; grid-template-columns: 1fr 240px; gap: 40px; }
+.margin-note { position: relative; }
+.bulb { width: 200px; display: block; }
+.aside-row { display: flex; align-items: flex-start; gap: 6px; margin-top: -6px; }
+.m-arrow { width: 70px; flex: none; }
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; gap: 0; }
+  .margin-note { display: flex; align-items: center; gap: 10px; }
+  .bulb { width: 130px; }
+}

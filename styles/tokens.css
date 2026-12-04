@@ -1,0 +1,18 @@
+/* Design tokens: colours, line height. See BRAND_IDENTITY.md for what each colour means. */
+
+:root {
+  --paper: #f4efe0;
+  --line: #cdd8e4;
+  --margin: #e8a0a0;
+  --ink: #222222;
+  --grey: #8a8a8a;
+  --muted: #6b665c;
+  --red: #d63c34;
+  --green: #289646;
+  --blue: #325ac8;
+  --yel: #ffde3c;
+  --yel-soft: #ffe98a;
+  --desk: #2e2823;
+  --lh: 34px;
+  color-scheme: light;
+}

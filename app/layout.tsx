@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Permanent_Marker, Kalam } from "next/font/google";
-import { ME } from "@/content";
+import { ME } from "@/content/profile";
 import { GTM_ID, SEO, SITE_URL } from "@/lib/site";
 import "./globals.css";
 

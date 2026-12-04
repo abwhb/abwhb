@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Book, NoteHead } from "@/components/Notebook";
-import { Entry } from "@/components/Thoughts";
-import { Hl, Mark } from "@/components/Marks";
-import { Squiggle } from "@/components/Doodles";
+import { ME } from "@/content/profile";
+import { note } from "@/content/sections";
+import { Book, NoteHead } from "@/components/notebook";
+import { Entry } from "@/components/thoughts";
+import { Hl, Mark } from "@/components/pen/Marks";
+import { Squiggle } from "@/components/doodles";
 import { getThoughts, monthLabel } from "@/lib/thoughts";
-import { ME } from "@/content";
 import { SHARE_IMAGE } from "@/lib/site";
 
 const DESCRIPTION = `Daily notes from ${ME.name}: what I'm building, learning and noticing in code, marketing and AI. Written fast, posted daily-ish.`;
@@ -31,7 +32,7 @@ export default function ThoughtsPage() {
     <Book active="thoughts">
       <section className="note log-head">
         <Link href="/" className="back hand">← back to the notebook</Link>
-        <NoteHead n="06" label="the daily log" />
+        <NoteHead {...note("thoughts")} />
         <h1 className="title">THOUGHTS, <Hl>DAILY-ISH</Hl></h1>
         <p className="hand body narrow">
           Short notes on what I&apos;m building, learning and noticing. Written fast, posted most days,{" "}

@@ -1,0 +1,9 @@
+/* Interactive toys: the doodle pad. */
+
+.pad { position: relative; background: #fffdf6; border: 2.5px dashed #b9b2a2; border-radius: 6px; height: 280px; }
+.pad canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.pad-hint { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-hand); font-size: 22px; color: #a8a090; pointer-events: none; }
+.pad-tools { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 8px; align-items: center; }
+.pen { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #999; padding: 0; }
+.pen.on { box-shadow: 0 0 0 2.5px var(--ink); transform: scale(1.15); }
+.pad-clear { font-family: var(--font-hand); font-size: 16px; background: none; border: none; text-decoration: underline wavy var(--red); color: var(--ink); }

@@ -1,0 +1,19 @@
+/* Home · note 00 · hi */
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: center; padding-top: var(--lh); }
+.positioning { font-family: var(--font-marker); font-size: clamp(24px, 3vw, 36px); line-height: 1.25; margin: 0 0 22px; }
+.pos-2 { color: var(--ink); }
+.intro { max-width: 520px; font-size: 23px; }
+.hero-photo { position: relative; }
+.hero-star { position: absolute; width: 86px; right: 270px; top: 40px; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .positioning .mark { white-space: normal; }
+  .positioning .mark svg { display: none; }
+  .hero-photo { max-width: 260px; justify-self: center; }
+  .hero-star { right: 6px; top: 10px; width: 60px; }
+}
+@media (max-width: 520px) {
+  .intro { font-size: 19px; } /* same size as other handwriting on small phones */
+}

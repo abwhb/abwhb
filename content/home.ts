@@ -1,18 +1,4 @@
-// Everything you'd want to edit lives here.
-
-export const ME = {
-  name: "Abdul",
-  handle: "@ab_whb",
-  email: "init@abwhb.com",
-  instagram: "https://instagram.com/ab_whb",
-  linkedin: "https://www.linkedin.com/in/abwhb/",
-  site: "https://bigosoft.us",
-  siteLabel: "bigosoft.us",
-  // The one-liner under your name. Swap for any option from the thread.
-  positioning: ["Engineer. Marketer.", "Curious about everything."],
-  intro: "This is my notebook. What I know, what I'm figuring out, and the things I've built.",
-  since: ["building for the web since 2014", "co-founder & CTO @ Big O Soft", "based in Istanbul"],
-};
+// Copy for the home page sections. Section titles and paragraphs live in components/sections/.
 
 export const HELP = [
   { icon: "code", title: "Messy problem → production software", text: "Ecommerce platforms, CRMs, ERPs and custom systems that stay stable under real traffic. Something you can run a business on, not just a demo." },

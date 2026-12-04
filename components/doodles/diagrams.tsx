@@ -1,6 +1,7 @@
 "use client";
-import { Sketch, Stroke, Word, INK, RED, BLUE, GREEN, GREY } from "./Draw";
-import { line, rect, ellipse, arrow, poly, cloud, wave, scribble, smooth } from "@/lib/sketch";
+// Big drawings that tell a little story: bulb, process flow, skills funnel, work card art.
+import { Sketch, Stroke, Word, INK, RED, BLUE, GREEN, GREY } from "@/components/pen/Draw";
+import { line, rect, ellipse, arrow, poly, cloud, scribble, smooth } from "@/lib/sketch";
 
 /** Light bulb with rays + "?" — curiosity. */
 export function BulbDoodle({ className }: { className?: string }) {
@@ -101,83 +102,6 @@ export function SkillsDoodle({ className }: { className?: string }) {
         </g>
       ))}
       <Stroke d={arrow(582, 120, 608, 120, 0, 9)} c={GREEN} at={4.5} dur={0.2} />
-    </Sketch>
-  );
-}
-
-/** Small icons used next to the "how I help" list. */
-export function Icon({ name, className }: { name: "code" | "tool" | "agent" | "megaphone" | "cube"; className?: string }) {
-  const body = {
-    code: <>
-      <Stroke d={poly([[30, 25], [10, 45], [30, 65]])} c={BLUE} />
-      <Stroke d={poly([[70, 25], [90, 45], [70, 65]])} c={BLUE} at={0.25} />
-      <Stroke d={line(58, 20, 42, 70)} c={RED} at={0.5} />
-    </>,
-    tool: <>
-      <Stroke d={line(25, 70, 62, 33)} w={6} />
-      <Stroke d={smooth([[55, 40], [52, 22], [66, 10], [82, 12], [72, 24], [76, 32], [88, 30], [88, 46], [72, 52], [58, 44]])} at={0.3} />
-    </>,
-    agent: <>
-      <Stroke d={rect(22, 28, 56, 44)} />
-      <Stroke d={`${ellipse(40, 48, 5, 5, 1, 0)} ${ellipse(60, 48, 5, 5, 1, 0)}`} c={BLUE} at={0.3} />
-      <Stroke d={line(50, 28, 50, 14)} at={0.45} />
-      <Stroke d={ellipse(50, 10, 4, 4, 1, 0)} c={RED} at={0.55} />
-      <Stroke d={line(40, 62, 60, 62)} at={0.6} />
-    </>,
-    megaphone: <>
-      <Stroke d={poly([[20, 40], [60, 20], [60, 70], [20, 52]], true)} />
-      <Stroke d={line(28, 54, 34, 76)} at={0.4} />
-      <Stroke d={`${line(70, 34, 84, 26)} ${line(72, 45, 88, 45)} ${line(70, 56, 84, 64)}`} c={RED} at={0.5} />
-    </>,
-    cube: <>
-      <Stroke d={poly([[30, 30], [62, 30], [62, 62], [30, 62]], true)} />
-      <Stroke d={poly([[44, 18], [76, 18], [76, 50], [44, 50]], true)} c={BLUE} at={0.3} />
-      <Stroke d={`${line(30, 30, 44, 18)} ${line(62, 30, 76, 18)} ${line(62, 62, 76, 50)} ${line(30, 62, 44, 50)}`} at={0.55} />
-    </>,
-  }[name];
-  return <Sketch w={100} h={90} className={className}>{body}</Sketch>;
-}
-
-/** Tick that draws in a checkbox. */
-export function Tick({ at = 0 }: { at?: number }) {
-  return (
-    <Sketch w={40} h={40} className="tick" amount={1}>
-      <Stroke d={rect(6, 10, 24, 24)} w={2.4} dur={0.3} at={at} />
-      <Stroke d={smooth([[10, 20], [17, 30], [36, 4]])} c={GREEN} w={4} dur={0.35} at={at + 0.3} />
-    </Sketch>
-  );
-}
-
-/** Loose arrow for margin notes. */
-export function MarginArrow({ className, flip = false }: { className?: string; flip?: boolean }) {
-  return (
-    <Sketch w={120} h={70} className={className} amount={1}>
-      <g transform={flip ? "translate(120 0) scale(-1 1)" : undefined}>
-        <Stroke d={arrow(110, 12, 14, 52, 22, 12)} c={RED} w={2.6} dur={0.6} />
-      </g>
-    </Sketch>
-  );
-}
-
-/** Hand-written signature-ish squiggle. */
-export function Squiggle({ className, c = BLUE }: { className?: string; c?: string }) {
-  return (
-    <Sketch w={300} h={40} className={className} amount={1}>
-      <Stroke d={wave(4, 20, 292, 7, 6)} c={c} w={3} dur={1} />
-    </Sketch>
-  );
-}
-
-/** Star burst sticker. */
-export function Star({ className, c = RED }: { className?: string; c?: string }) {
-  const pts: [number, number][] = [];
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 16 : 38;
-    pts.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r]);
-  }
-  return (
-    <Sketch w={100} h={100} className={className} amount={1}>
-      <Stroke d={poly(pts, true)} c={c} w={3} dur={0.8} />
     </Sketch>
   );
 }

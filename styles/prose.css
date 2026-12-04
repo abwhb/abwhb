@@ -1,0 +1,46 @@
+/* Markdown written in the notebook (thoughts posts). Text sits on the ruled lines. */
+
+/* Markdown written in the notebook: text sits on the ruled lines */
+.prose { font-family: var(--font-hand); font-size: 21px; line-height: var(--lh); color: #2a2a2a; }
+.prose > * { margin: 0 0 var(--lh); }
+.prose > :last-child { margin-bottom: 0; }
+.prose h2, .prose h3, .prose h4 { font-family: var(--font-marker); font-weight: 400; line-height: var(--lh); }
+.prose h2 { font-size: 28px; }
+.prose h3 { font-size: 23px; }
+.prose h4 { font-size: 20px; }
+.prose strong { font-weight: 700; }
+.prose a { color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.prose a:hover { text-decoration-style: wavy; }
+.prose mark.hl { background: linear-gradient(var(--yel), var(--yel)) no-repeat 0 88% / 100% 62%; color: inherit; }
+.prose ul, .prose ol { padding-left: 28px; }
+.prose ul { list-style: none; }
+.prose ul > li { position: relative; }
+.prose ul > li::before { content: "–"; position: absolute; left: -22px; color: var(--red); font-weight: 700; }
+.prose ol > li::marker { font-family: var(--font-marker); color: var(--red); }
+.prose blockquote {
+  /* a sticky note stuck to the page */
+  background: #fff3a0; padding: 12px 22px 14px; width: fit-content; max-width: 100%; rotate: -1.2deg; font-weight: 700;
+  box-shadow: 3px 6px 12px rgba(0,0,0,.15); clip-path: polygon(0 0, 100% 0, 100% 86%, 96% 100%, 0 100%);
+}
+.prose blockquote > * { margin: 0; }
+.prose code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .8em; background: rgba(50, 90, 200, .09); padding: 2px 6px; border-radius: 4px; }
+.prose pre {
+  /* an index card */
+  background: #fffdf6; border: 1.5px solid #d9d2bf; border-top: 6px solid var(--red); border-radius: 4px; padding: 14px 18px;
+  overflow-x: auto; line-height: 1.6; box-shadow: 2px 4px 10px rgba(0,0,0,.08);
+}
+.prose pre code { background: none; padding: 0; font-size: 15px; }
+.prose hr {
+  border: 0; height: 22px; width: 220px; margin-left: auto; margin-right: auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 22'%3E%3Cpath d='M4 12 C 22 2, 34 20, 52 11 S 82 3, 100 12 S 132 20, 150 11 S 182 3, 216 11' fill='none' stroke='%23325ac8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.prose figure.snap {
+  /* photos are taped-in polaroids */
+  background: #fff; padding: 10px 10px 8px; width: fit-content; max-width: min(100%, 520px); rotate: 1.2deg;
+  box-shadow: 0 10px 22px rgba(0,0,0,.2), 0 2px 4px rgba(0,0,0,.1);
+}
+.prose figure.snap:nth-of-type(even) { rotate: -1.5deg; }
+.prose figure.snap img { width: 100%; height: auto; }
+.prose figure.snap figcaption { text-align: center; font-weight: 700; font-size: 18px; line-height: 30px; padding-top: 4px; }
+.prose table { border-collapse: collapse; font-size: 18px; }
+.prose th, .prose td { border: 1.5px solid #c9c2b0; padding: 0 12px; text-align: left; }

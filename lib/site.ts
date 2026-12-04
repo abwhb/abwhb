@@ -1,4 +1,4 @@
-import { ME } from "@/content";
+import { ME } from "@/content/profile";
 
 /**
  * The site's public address, used for canonical links, the sitemap and absolute share-image URLs.

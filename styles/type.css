@@ -1,0 +1,21 @@
+/* Type: marker titles, handwritten body text, helpers. */
+
+.title {
+  font-family: var(--font-marker); font-weight: 400; letter-spacing: 0.5px;
+  font-size: clamp(30px, 4.4vw, 52px); line-height: 1.12; margin: 0 0 var(--lh); max-width: 20ch;
+}
+.title.huge { font-size: clamp(54px, 9vw, 112px); line-height: 1; margin-bottom: 18px; max-width: none; }
+.hand { font-family: var(--font-hand); font-size: 21px; line-height: var(--lh); margin: 0; }
+.body p { margin: 0 0 var(--lh); }
+.body b { font-weight: 700; }
+.muted { color: var(--muted); }
+.red { color: var(--red); }
+.narrow { max-width: 760px; }
+.write { display: inline-block; padding: 0.18em 0.14em; margin: -0.18em -0.14em; }
+@media (max-width: 900px) {
+  .write { max-width: 100%; }
+}
+@media (max-width: 520px) {
+  .hand { font-size: 19px; }
+}
+.write-wrap { display: inline; }

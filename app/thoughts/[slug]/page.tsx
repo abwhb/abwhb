@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Book, NoteHead } from "@/components/Notebook";
-import { DateStamp } from "@/components/Thoughts";
-import { Squiggle } from "@/components/Doodles";
+import { ME } from "@/content/profile";
+import { Book, NoteHead } from "@/components/notebook";
+import { DateStamp, Tags } from "@/components/thoughts";
+import { Squiggle } from "@/components/doodles";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getThought, getThoughts, longDate, readTime, titleOf } from "@/lib/thoughts";
-import { SHARE_IMAGE, SITE_URL } from "@/lib/site";
-import { ME } from "@/content";
+import { blogPosting } from "@/lib/structured-data";
+import { SHARE_IMAGE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,35 +39,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ThoughtPage({ params }: Props) {
   const found = getThought((await params).slug);
   if (!found) notFound();
-  const { post, newer, older } = found;
-  const index = getThoughts().length - getThoughts().indexOf(post);
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: titleOf(post),
-    datePublished: post.date,
-    description: post.excerpt,
-    url: `${SITE_URL}/thoughts/${post.slug}`,
-    mainEntityOfPage: `${SITE_URL}/thoughts/${post.slug}`,
-    keywords: post.tags.join(", "),
-    wordCount: post.words,
-    author: { "@id": `${SITE_URL}/#person`, "@type": "Person", name: ME.name, url: SITE_URL },
-    isPartOf: { "@type": "Blog", name: "Thoughts", url: `${SITE_URL}/thoughts` },
-  };
+  const { post, number, newer, older } = found;
   return (
     <Book active="thoughts">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <JsonLd data={blogPosting(post)} />
       <article className="note post">
         <Link href="/thoughts" className="back hand">← all thoughts</Link>
-        <NoteHead n={String(index).padStart(2, "0")} label={`${longDate(post.date).toLowerCase()} · ${readTime(post.words)}`} />
+        <NoteHead n={String(number).padStart(2, "0")} label={`${longDate(post.date).toLowerCase()} · ${readTime(post.words)}`} />
         <div className="post-head">
           <DateStamp iso={post.date} />
           <h1 className="title post-title">{titleOf(post)}</h1>
         </div>
         <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
-        {post.tags.length > 0 && (
-          <p className="entry-tags post-tags">{post.tags.map((t) => <span key={t}>#{t}</span>)}</p>
-        )}
+        <Tags tags={post.tags} as="p" className="entry-tags post-tags" />
       </article>
 
       <Squiggle className="divider" />

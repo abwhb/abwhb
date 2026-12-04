@@ -1,6 +1,6 @@
 import { getThoughts, titleOf } from "@/lib/thoughts";
 import { SEO, SITE_URL } from "@/lib/site";
-import { ME } from "@/content";
+import { ME } from "@/content/profile";
 
 export const dynamic = "force-static";
 

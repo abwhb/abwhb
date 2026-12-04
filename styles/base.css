@@ -1,0 +1,29 @@
+/* Reset, the desk background, the pencil cursor and reduced-motion defaults. */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: var(--desk);
+  background-image:
+  radial-gradient(ellipse at 20% 0%, rgba(255, 220, 170, 0.10), transparent 60%),
+  radial-gradient(ellipse at 90% 100%, rgba(0, 0, 0, 0.35), transparent 60%),
+  repeating-linear-gradient(93deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 9px);
+  color: var(--ink);
+  font-family: var(--font-hand), "Comic Sans MS", cursive;
+  -webkit-font-smoothing: antialiased;
+  /* a pencil cursor, because of course */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 25l2-7L19 4l5 5-14 14z' fill='%23ffde3c' stroke='%23222' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 25l2-7 5 5z' fill='%23f4d9b0' stroke='%23222' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 25l1-3 2 2z' fill='%23222'/%3E%3Cpath d='M17 6l5 5' stroke='%23d63c34' stroke-width='3'/%3E%3C/svg%3E") 3 25, auto;
+}
+a, button { cursor: inherit; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+::selection { background: var(--yel); }
+.desk { padding: 48px 16px 80px; min-height: 100vh; }
+@media (max-width: 900px) {
+  .desk { padding: 20px 14px 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

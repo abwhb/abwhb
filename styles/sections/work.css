@@ -1,0 +1,49 @@
+/* Home · note 05 · work cards, wins, timeline */
+
+/* work */
+.work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 26px; padding-top: 14px; }
+.card { display: flex; flex-direction: column; gap: 4px; }
+.card .hand { font-size: 17px; line-height: 22px; }
+.work-pic { aspect-ratio: 1; background: #f3f1ea; display: grid; place-items: center; overflow: hidden; margin-bottom: 8px; position: relative; }
+.fan { position: relative; width: 100%; height: 100%; }
+.fan img { position: absolute; width: 46%; left: 27%; top: 9%; box-shadow: 0 4px 10px rgba(0,0,0,.25); transition: rotate .4s cubic-bezier(.3,1.6,.5,1), translate .4s cubic-bezier(.3,1.6,.5,1); }
+.fan img:nth-child(1) { translate: -38% 4%; }
+.fan img:nth-child(3) { translate: 38% 4%; }
+.card:hover .fan img:nth-child(1) { translate: -55% 2%; rotate: -16deg !important; }
+.card:hover .fan img:nth-child(3) { translate: 55% 2%; rotate: 16deg !important; }
+.agent-big { width: 70%; }
+@media (max-width: 900px) {
+  .work { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
+}
+@media (max-width: 520px) {
+  .work { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .card .marker-sm { font-size: 17px; }
+  .card .hand { font-size: 15px; }
+}
+.polaroid .logo { width: 80%; height: auto; aspect-ratio: auto; object-fit: contain; }
+.fan img { aspect-ratio: 9 / 16; }
+.work-doodle { width: 88%; }
+/* wins + timeline */
+.wins { display: flex; flex-wrap: wrap; gap: 26px; margin: calc(var(--lh) * 1.5) 0 var(--lh); }
+.wins .sticky { margin: 0; width: 220px; font-weight: 400; }
+.win-big { font-family: var(--font-marker); font-weight: 400; font-size: 40px; line-height: 1.1; }
+.sub-title { font-family: var(--font-marker); font-weight: 400; font-size: 26px; margin: var(--lh) 0 10px; }
+.timeline { list-style: none; margin: 0 0 var(--lh); padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 131px; top: 14px; bottom: 14px; border-left: 2.5px dashed var(--grey); }
+.timeline li { display: grid; grid-template-columns: 110px 22px 1fr; gap: 12px; align-items: start; padding: 8px 0; }
+.t-when { font-family: var(--font-hand); font-weight: 700; color: var(--red); font-size: 18px; text-align: right; padding-top: 2px; }
+.t-dot { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--paper); margin: 6px 0 0 1px; position: relative; z-index: 1; }
+.t-dot.now { background: var(--yel); }
+.t-where { font-family: var(--font-hand); font-weight: 700; color: var(--muted); font-size: 18px; }
+.timeline p { font-size: 19px; line-height: 28px; }
+@media (max-width: 900px) {
+  .wins .sticky { width: calc(50% - 13px); }
+  .timeline::before { left: 8px; }
+  .timeline li { grid-template-columns: 18px 1fr; grid-template-areas: "dot when" "dot body"; gap: 0 12px; }
+  .t-dot { grid-area: dot; margin-left: 0; }
+  .t-when { grid-area: when; text-align: left; }
+  .timeline li > div { grid-area: body; }
+}
+@media (max-width: 520px) {
+  .wins .sticky { width: 100%; }
+}
