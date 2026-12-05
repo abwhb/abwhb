@@ -22,6 +22,8 @@ async function shoot(file, size, out, opts = {}) {
 // Social share card: 1200x630 is what Facebook, LinkedIn, X, WhatsApp and Slack expect.
 await shoot("cover.html", { width: 1200, height: 630 }, path.join(app, "opengraph-image.jpg"), { type: "jpeg", quality: 88 });
 await shoot("cover.html", { width: 1200, height: 630 }, path.join(app, "twitter-image.jpg"), { type: "jpeg", quality: 88 });
+// LinkedIn profile banner: 1584x396, rendered at 2x so it stays sharp.
+await shoot("linkedin-banner.html", { width: 1584, height: 396 }, path.join(here, "exports", "linkedin-banner.png"), { scale: 2 });
 // Icons
 await shoot("icon.html", { width: 512, height: 512 }, path.join(app, "icon.png"), { transparent: true });
 await shoot("icon.html", { width: 512, height: 512 }, path.join(here, "apple-icon-512.png"), { query: "?square" });

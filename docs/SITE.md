@@ -43,7 +43,7 @@ Add a Markdown file to `content/thoughts/` and commit to `main`. The full guide 
 
 ## Share image and icons
 
-The link preview (1200×630) and the icons are drawn from HTML in `og/`. After editing `og/cover.html` or `og/icon.html`, or replacing your photo, run:
+The link preview (1200×630), the icons and the LinkedIn banner (`og/exports/linkedin-banner.png`) are drawn from HTML in `og/`. After editing `og/cover.html`, `og/icon.html` or `og/linkedin-banner.html`, or replacing your photo, run:
 
 ```bash
 node og/render.mjs && python3 og/icons.py
@@ -53,7 +53,7 @@ node og/render.mjs && python3 og/icons.py
 
 - Title, description and share text: `lib/site.ts`.
 - `robots.txt`, `sitemap.xml`, the RSS feed and the manifest are generated on build.
-- Each thought gets its own share image (`/thoughts/<slug>/cover.png`, drawn in `components/og/ThoughtCover.tsx`) and a Markdown copy (`/thoughts/<slug>/post.md`).
+- Each thought gets its own share image (`/thoughts/<slug>/cover.png`), a tall image to post (`/thoughts/<slug>/card.png`), both drawn in `components/og/ThoughtCover.tsx`, and a Markdown copy (`/thoughts/<slug>/post.md`).
 - For AI assistants: `/llms.txt` (who you are and a list of every thought) and `/llms-full.txt` (everything in one file), built from `lib/llms.ts`. `robots.txt` welcomes the AI crawlers by name.
 - The site lives at **https://www.abwhb.com** (the primary domain in Vercel; `abwhb.com` redirects there). Canonical links, the sitemap and share images use Vercel's primary domain automatically. `NEXT_PUBLIC_SITE_URL` overrides it; if you set it, it must be `https://www.abwhb.com`, the address that loads without a redirect.
 

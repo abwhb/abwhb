@@ -180,7 +180,9 @@ There is no wordmark beyond the name written in Permanent Marker.
 
 The link preview (1200×630) is a notebook page: spiral rings on the left, "HI, I'M ==ABDUL.==" in marker with the highlighter, the tagline with a red underline, a yellow sticky note (co-founder & CTO @ Big O Soft, building for the web since 2014), and the polaroid with tape. Keep the important parts away from the edges; some apps crop to a square.
 
-**Each thought** gets its own share image in the same style: note chip, the title in marker with the highlighter on its key words, the first lines in handwriting, the red date stamp, a small taped-in polaroid and "abwhb.com/thoughts" with the tags. It's made automatically, so every post looks the same wherever it's shared.
+**Each thought** gets its own share image in the same style: note chip, the title in marker with the highlighter on its key words, the first lines in handwriting, the red date stamp, a small taped-in polaroid and "abwhb.com/thoughts" with the tags. It's made automatically, so every post looks the same wherever it's shared. A tall 1080×1350 version, with more of the text, is made for posting as an image on LinkedIn, X and Instagram.
+
+**The LinkedIn banner** (1584×396) is a spiral-topped notebook page. The left side holds only small doodles, because the profile photo covers the bottom-left; the title, the one-line pitch, a sticky note with the facts and the links sit right of the red margin line.
 
 ## 11. Brand assets
 
@@ -188,7 +190,8 @@ The link preview (1200×630) is a notebook page: spiral rings on the left, "HI, 
 |---|---|
 | Share image (1200×630) | `app/opengraph-image.jpg` (source: `og/cover.html`) |
 | Icon 512px / Apple 180px / favicon | `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` (source: `og/icon.html`) |
-| Thought share images | made on build by `components/og/ThoughtCover.tsx` |
+| Thought share images (wide and tall) | made on build by `components/og/ThoughtCover.tsx` |
+| LinkedIn banner (1584×396, rendered at 2x) | `og/exports/linkedin-banner.png` (source: `og/linkedin-banner.html`) |
 | Fonts for generated images | `og/fonts/` (Permanent Marker, Kalam; free licences included) |
 | Portrait | `public/me.jpg` |
 | Big O Soft logo (theirs, use as-is) | `public/bigosoft_logo_dark.png` |

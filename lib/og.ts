@@ -6,6 +6,9 @@ import { join } from "node:path";
 /** Size every network expects for a large link preview. */
 export const OG_SIZE = { width: 1200, height: 630 };
 
+/** Portrait 4:5, the biggest an image gets in the LinkedIn, Instagram and X feeds. */
+export const TALL_SIZE = { width: 1080, height: 1350 };
+
 const file = (...p: string[]) => readFileSync(join(process.cwd(), ...p));
 
 /** Permanent Marker for titles, Kalam for handwriting. Read once at build time. */

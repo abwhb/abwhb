@@ -30,7 +30,7 @@ app/                    Routes only: thin files that compose components
   layout.tsx              fonts, metadata, Google Tag Manager
   page.tsx                home: <Book> + one component per section
   thoughts/               the daily log: list, feed.xml (RSS), and per post [slug]/: page,
-                          cover.png (its share image) and post.md (Markdown copy)
+                          cover.png (link preview), card.png (tall image to post) and post.md (Markdown copy)
   llms.txt llms-full.txt  plain-text site for AI assistants (built from lib/llms.ts)
   sitemap.ts robots.ts manifest.ts   generated on build
   opengraph-image.jpg icon.png …     share image and icons (made from og/)
@@ -49,7 +49,7 @@ components/
   toys/                   Cover, DoodlePad
   sections/               one file per home section: Hero, Who, Help, How, WhyAi, Work, LatestThoughts, SayHi
   thoughts/               Entry, DateStamp, Tags, Share
-  og/                     ThoughtCover: a thought's share image (next/og, inline styles only)
+  og/                     ThoughtCover: a thought as an image, wide or tall (next/og, inline styles only)
   seo/                    JsonLd
 
 lib/
@@ -65,7 +65,8 @@ styles/                 One CSS file per area, imported in order by app/globals.
   sections/               hero who help how work say-hi
   thoughts prose
 
-og/                     Sources and scripts for the share image and icons; fonts/ (TTF for next/og)
+og/                     Sources and scripts for the share image, icons and LinkedIn banner; fonts/ (TTF for next/og);
+                        exports/ (rendered assets used off the site, like linkedin-banner.png)
 public/                 Photos (me.jpg, work/, media/thoughts/) and logos
 ```
 

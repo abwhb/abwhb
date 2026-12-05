@@ -48,6 +48,7 @@ Keep it in my voice: short, direct, concrete, no buzzwords, no em dashes. See [B
 Every post gets, automatically:
 
 - **Its own share image** (1200×630) at `/thoughts/<file name>/cover.png`: the title in marker with the highlighter, the first lines, the date stamp and the polaroid. X, LinkedIn, WhatsApp and Slack show it when the link is pasted.
+- **A tall image to post** (1080×1350) at `/thoughts/<file name>/card.png`: the same page with more of the text. Upload it with the post on LinkedIn, X or Instagram; the portrait shape takes up the most room in the feed.
 - **"pass it on" links** under the post, to share it on X or LinkedIn.
 - **A plain-text copy** at `/thoughts/<file name>/post.md`, listed in `/llms.txt`, so AI assistants (ChatGPT, Claude, Perplexity) can read and quote it.
 
