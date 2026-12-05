@@ -1,30 +1,19 @@
 ---
-title: Find your Taiwan
-tags: [ai, engineering, security]
-highlight: your Taiwan
+title: Civilizational Jenga
+tags: [ai, engineering]
+highlight: Jenga
 time: 21:38
 ---
-Jon Stewart built a Jenga tower on his desk, and it's the best explanation of AI risk I've seen this year.
+Just watched Jon Stewart explain the whole AI race in under three minutes. He nailed it.
 
-His tower, from the top down:
+The world runs on AI. AI runs on a handful of companies. They all run on one chip company, which runs on one guy, with chips made in Taiwan. And Taiwan, in his words, is "within swimming distance of" China.
 
-- The world runs on AI.
-- AI runs on five or six companies.
-- They all run on one chip company, NVIDIA.
-- NVIDIA runs on one guy, Jensen.
-- The chips are made in Taiwan.
-- And Taiwan is, in his words, "within swimming distance of" China.
+He called it "civilizational Jenga." It's funny because it's true.
 
-It's funny because it's true. And it's exactly what I get paid to avoid.
+Engineers call it a ==single point of failure==, and it's the first thing I look for when I design a system. This is single points stacked on single points.
 
-Engineers call it a ==single point of failure==: the one piece that, if it breaks, takes everything down. When I design a system, it's the first thing I look for. Then you build around it. A second server. A second region. A second supplier.
+It definitely makes me think we need a better way of doing things. Honestly, I'm a bit worried about where the world is heading.
 
-The AI industry right now is single points, stacked on single points.
-
-And it's not just chips. [Earlier today](/thoughts/2026-12-05-bitcoin-and-the-distraction) I wrote about Bitcoin and the NSA telling everyone to upgrade. Same pattern: everyone leaning on the same few pieces, nobody asking what happens if one of them moves.
-
-So here's the homework:
-
-> Find your Taiwan. The one thing everything you've built depends on. Then sort out your plan B before you need it.
+I don't have an answer. It's just a thought, and I'm still thinking about it.
 
 *The clip: [The Daily Show](https://x.com/Rolee_Kachru/status/2128752514057359714), shared by @Rolee_Kachru on X.*
