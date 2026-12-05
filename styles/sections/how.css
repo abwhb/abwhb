@@ -1,11 +1,12 @@
-/* Home · notes 03-04 · how i think, why now (process + skills diagrams) */
+/* Home · notes 03-04 · how i think (a drawing per step), why now (skills diagram) */
 
 /* how */
 .scroll-x { overflow-x: auto; margin: 0 -10px; padding: 0 10px; }
-.process { width: 100%; min-width: 720px; display: block; }
 .skills { width: 100%; min-width: 620px; max-width: 900px; display: block; }
 .steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.steps li { display: flex; gap: 10px; }
+.steps li { display: flex; flex-direction: column; gap: 6px; }
+.step-doodle { display: block; width: 100%; max-width: 240px; height: auto; }
+.step-text { display: flex; gap: 10px; }
 .step-n {
   font-family: var(--font-marker); flex: none; width: 36px; height: 36px; display: grid; place-items: center; font-size: 18px;
   border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 44%; transform: rotate(-6deg);
@@ -14,10 +15,10 @@
 /* "swipe →" hint under the wide diagrams; only shown on small screens, where they scroll sideways */
 .swipe { display: none; font-family: var(--font-hand); color: var(--muted); font-size: 16px; text-align: right; margin-top: 4px; }
 @media (max-width: 900px) {
-  .process { min-width: 640px; }
   .swipe { display: block; }
   .steps { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) {
-  .steps { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: var(--lh); }
+  .step-doodle { max-width: 220px; }
 }

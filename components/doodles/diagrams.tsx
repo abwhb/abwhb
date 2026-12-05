@@ -1,5 +1,6 @@
 "use client";
-// Big drawings that tell a little story: bulb, process flow, skills funnel, work card art.
+import type React from "react";
+// Big drawings that tell a little story: bulb, the four steps, skills funnel, work card art.
 import { Sketch, Stroke, Word, INK, RED, BLUE, GREEN, GREY } from "@/components/pen/Draw";
 import { line, rect, ellipse, arrow, poly, cloud, scribble, smooth } from "@/lib/sketch";
 
@@ -18,43 +19,69 @@ export function BulbDoodle({ className }: { className?: string }) {
   );
 }
 
-/** Problem cloud -> understand -> system -> v0.1 -> production rocket. */
-export function ProcessDoodle({ className }: { className?: string }) {
+/** One drawing per step of "how i think" (1-4), shown above that step. */
+export function StepDoodle({ n, className }: { n: number; className?: string }) {
+  const art: Record<number, { label: string; draw: React.ReactNode }> = {
+    1: {
+      label: "A messy problem under a magnifying glass",
+      draw: (
+        <>
+          <Stroke d={cloud(92, 82, 62, 44)} dur={0.8} />
+          <Stroke d={smooth([[56, 88], [74, 64], [96, 102], [110, 60], [128, 94], [114, 110], [78, 102], [70, 74], [108, 78]])} c={RED} w={2.4} at={0.6} dur={0.6} />
+          <Stroke d={ellipse(160, 102, 30, 30, 1.05, 0)} at={1.1} dur={0.5} />
+          <Stroke d={line(182, 124, 212, 158)} w={7} at={1.5} dur={0.25} />
+          <Stroke d={smooth([[142, 90], [152, 81], [166, 84]])} c={BLUE} w={2.4} at={1.7} dur={0.2} />
+          <Word x={204} y={52} c={BLUE} size={28} font="hand" at={1.9} rotate={8}>why?</Word>
+        </>
+      ),
+    },
+    2: {
+      label: "A small system sketch with an arrow showing it grows ten times",
+      draw: (
+        <>
+          <Stroke d={rect(20, 34, 52, 34)} dur={0.4} />
+          <Stroke d={rect(110, 34, 52, 34)} at={0.2} dur={0.4} />
+          <Stroke d={rect(65, 112, 52, 34)} at={0.4} dur={0.4} />
+          <Stroke d={`${line(46, 70, 80, 110)} ${line(136, 70, 102, 110)} ${line(74, 51, 108, 51)}`} c={BLUE} w={2.6} at={0.7} dur={0.4} />
+          <Stroke d={arrow(150, 150, 214, 40, -18)} c={RED} w={3} at={1.1} dur={0.5} />
+          <Word x={206} y={168} c={RED} size={30} at={1.6}>10×</Word>
+        </>
+      ),
+    },
+    3: {
+      label: "Pieces of growing size, with the smallest circled as the place to start",
+      draw: (
+        <>
+          <Stroke d={rect(20, 128, 26, 26)} at={0} dur={0.3} />
+          <Stroke d={rect(64, 108, 40, 46)} at={0.2} dur={0.3} />
+          <Stroke d={rect(122, 86, 46, 68)} at={0.35} dur={0.35} />
+          <Stroke d={rect(186, 60, 36, 94)} at={0.5} dur={0.35} />
+          <Stroke d={ellipse(33, 141, 25, 25, 1.12, -4)} c={GREEN} w={3} at={0.9} dur={0.45} />
+          <Word x={70} y={46} c={GREEN} size={26} font="hand" at={1.3} rotate={-4}>start here</Word>
+          <Stroke d={arrow(46, 58, 34, 108, 12, 10)} c={GREEN} w={2.4} at={1.4} dur={0.35} />
+        </>
+      ),
+    },
+    4: {
+      label: "A rocket taking off, with a green tick: shipped",
+      draw: (
+        <>
+          <Stroke d={smooth([[100, 140], [95, 80], [115, 20], [135, 80], [130, 140]])} dur={0.6} />
+          <Stroke d={line(100, 140, 130, 140)} at={0.5} dur={0.15} />
+          <Stroke d={`${poly([[97, 100], [80, 135], [99, 132]])} ${poly([[133, 100], [150, 135], [131, 132]])}`} at={0.6} dur={0.3} />
+          <Stroke d={ellipse(115, 70, 9, 9, 1, 0)} c={BLUE} w={2.6} at={0.8} dur={0.25} />
+          <Stroke d={smooth([[105, 148], [110, 175], [115, 160], [120, 180], [125, 148]])} c={RED} w={3} at={1.0} dur={0.35} />
+          <Stroke d={smooth([[172, 96], [186, 112], [216, 70]])} c={GREEN} w={4} at={1.4} dur={0.35} />
+          <Word x={194} y={146} c={GREEN} size={24} at={1.7}>LIVE</Word>
+        </>
+      ),
+    },
+  };
+  const a = art[n];
+  if (!a) return null;
   return (
-    <Sketch w={1000} h={300} className={className} label="My process: problem, understand, system, start small, production" amount={0.3}>
-      {/* 1. messy problem */}
-      <Stroke d={cloud(95, 120, 80, 55)} dur={0.8} />
-      <Stroke d={smooth([[55, 125], [75, 100], [100, 140], [115, 95], [135, 130], [120, 150], [80, 140], [70, 110], [110, 112]])} c={RED} w={2.4} at={0.6} dur={0.6} />
-      <Word x={95} y={225} at={0.9}>PROBLEM</Word>
-      <Stroke d={arrow(185, 120, 245, 120, -16)} at={1.1} dur={0.4} />
-      {/* 2. understand */}
-      <Stroke d={ellipse(305, 108, 40, 40, 1.05, 0)} at={1.4} dur={0.5} />
-      <Stroke d={line(334, 138, 368, 176)} w={7} at={1.85} dur={0.25} />
-      <Stroke d={smooth([[285, 95], [300, 85], [318, 90]])} c={BLUE} w={2.4} at={2.05} dur={0.2} />
-      <Word x={315} y={225} at={2.1}>UNDERSTAND</Word>
-      <Stroke d={arrow(395, 120, 455, 120, 16)} at={2.3} dur={0.4} />
-      {/* 3. system */}
-      <Stroke d={rect(480, 62, 60, 40)} at={2.6} dur={0.4} />
-      <Stroke d={rect(560, 62, 60, 40)} at={2.8} dur={0.4} />
-      <Stroke d={rect(520, 140, 60, 40)} at={3.0} dur={0.4} />
-      <Stroke d={`${line(510, 104, 540, 138)} ${line(590, 104, 560, 138)} ${line(542, 82, 558, 82)}`} c={BLUE} w={2.6} at={3.3} dur={0.4} />
-      <Word x={550} y={225} at={3.5}>SYSTEM</Word>
-      <Stroke d={arrow(640, 120, 700, 120, -16)} at={3.7} dur={0.4} />
-      {/* 4. start small */}
-      <Stroke d={smooth([[760, 180], [758, 140], [762, 105]])} c={GREEN} w={4} at={4.0} dur={0.4} />
-      <Stroke d={smooth([[762, 130], [735, 118], [722, 95], [748, 100], [762, 125]])} c={GREEN} at={4.3} dur={0.4} />
-      <Stroke d={smooth([[761, 115], [785, 95], [805, 85], [795, 110], [762, 118]])} c={GREEN} at={4.5} dur={0.4} />
-      <Stroke d={line(725, 182, 795, 180)} at={4.7} dur={0.25} />
-      <Word x={760} y={225} at={4.8}>START SMALL</Word>
-      <Stroke d={arrow(820, 120, 860, 100, -12)} at={5.0} dur={0.35} />
-      {/* 5. production rocket */}
-      <Stroke d={smooth([[905, 170], [900, 110], [920, 50], [940, 110], [935, 170]])} at={5.3} dur={0.6} />
-      <Stroke d={line(905, 170, 935, 170)} at={5.8} dur={0.15} />
-      <Stroke d={`${poly([[902, 130], [885, 165], [904, 162]])} ${poly([[938, 130], [955, 165], [936, 162]])}`} at={5.9} dur={0.3} />
-      <Stroke d={ellipse(920, 100, 9, 9, 1, 0)} c={BLUE} w={2.6} at={6.1} dur={0.25} />
-      <Stroke d={smooth([[910, 178], [915, 205], [920, 190], [925, 210], [930, 178]])} c={RED} w={3} at={6.3} dur={0.35} />
-      <Word x={920} y={250} c={RED} at={6.5}>PRODUCTION</Word>
-      <Stroke d={scribble(860, 262, 120, 2)} c={RED} w={2.4} at={6.7} dur={0.4} />
+    <Sketch w={240} h={190} className={className} label={a.label} amount={0.5}>
+      {a.draw}
     </Sketch>
   );
 }

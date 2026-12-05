@@ -150,7 +150,7 @@ Real paper is never straight. Stickies, polaroids, tape and stamps tilt between 
 
 ### Doodles
 
-Hand-drawn, slightly wobbly ink lines with one accent colour: a bulb for curiosity, a cloud of mess becoming a rocket, a funnel of people's know-how into an AI agent, a laptop with a coffee mug. Simple, a little imperfect, never clip-art.
+Hand-drawn, slightly wobbly ink lines with one accent colour: a bulb for curiosity; one drawing per step of how Abdul works (a messy cloud under a magnifying glass, a system sketch growing 10×, the smallest piece circled as the place to start, a rocket going live); a funnel of people's know-how into an AI agent; a laptop with a coffee mug. Simple, a little imperfect, never clip-art.
 
 ### Motion
 
