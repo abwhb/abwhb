@@ -3,12 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ME } from "@/content/profile";
 import { Book, NoteHead } from "@/components/notebook";
-import { DateStamp, Tags } from "@/components/thoughts";
+import { DateStamp, Share, Tags } from "@/components/thoughts";
 import { Squiggle } from "@/components/doodles";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getThought, getThoughts, longDate, readTime, titleOf } from "@/lib/thoughts";
+import { coverOf, getThought, getThoughts, longDate, readTime, titleOf } from "@/lib/thoughts";
 import { blogPosting } from "@/lib/structured-data";
-import { SHARE_IMAGE } from "@/lib/site";
+import { markdownUrl } from "@/lib/llms";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,12 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: post.excerpt,
     keywords: post.tags,
-    alternates: { canonical: url, types: { "application/rss+xml": "/thoughts/feed.xml" } },
+    alternates: { canonical: url, types: { "application/rss+xml": "/thoughts/feed.xml", "text/markdown": markdownUrl(post) } },
     openGraph: {
       type: "article", url, title, description: post.excerpt,
-      publishedTime: post.date, authors: [ME.linkedin], tags: post.tags, images: [SHARE_IMAGE],
+      publishedTime: post.date, authors: [ME.linkedin], tags: post.tags, images: [coverOf(post)],
     },
-    twitter: { card: "summary_large_image", title, description: post.excerpt, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description: post.excerpt, images: [coverOf(post)] },
   };
 }
 
@@ -52,6 +52,7 @@ export default async function ThoughtPage({ params }: Props) {
         </div>
         <div className="prose post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
         <Tags tags={post.tags} as="p" className="entry-tags post-tags" />
+        <Share post={post} />
       </article>
 
       <Squiggle className="divider" />

@@ -32,6 +32,8 @@
 .post-title { margin: 0 0 var(--lh); max-width: 22ch; }
 .post-body { margin-left: 100px; max-width: 720px; }
 .post-tags { margin-left: 100px; }
+.share { margin: 0 0 0 100px; font-size: 18px; }
+.share a { color: var(--blue); }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: var(--lh); }
 .pager-link { display: flex; flex-direction: column; text-decoration: none; padding: 10px 14px; border: 2px dashed transparent; border-radius: 6px; transition: border-color .2s, rotate .25s; }
 .pager-link:hover { border-color: #b9b2a2; rotate: -1deg; }
@@ -39,7 +41,7 @@
 @media (max-width: 900px) {
   .entry, .post-head { grid-template-columns: 56px 1fr; gap: 14px; }
   .stamp-day { font-size: 32px; }
-  .post-body, .post-tags { margin-left: 0; }
+  .post-body, .post-tags, .share { margin-left: 0; }
   .pager { grid-template-columns: 1fr; }
   .pager-link.next { text-align: left; }
 }

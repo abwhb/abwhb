@@ -6,6 +6,7 @@ export const ME = {
   email: "init@abwhb.com",
   instagram: "https://instagram.com/ab_whb",
   linkedin: "https://www.linkedin.com/in/abwhb/",
+  youtube: "https://www.youtube.com/@itsabwhb",
   site: "https://bigosoft.us",
   siteLabel: "bigosoft.us",
   // The one-liner under your name. Swap for any option from the thread.

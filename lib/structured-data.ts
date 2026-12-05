@@ -3,7 +3,7 @@
 import { ME } from "@/content/profile";
 import { HELP } from "@/content/home";
 import { SEO, SITE_URL } from "@/lib/site";
-import { type Thought, titleOf } from "@/lib/thoughts";
+import { type Thought, coverOf, publishedAt, titleOf, toPlainText } from "@/lib/thoughts";
 
 const PERSON_ID = `${SITE_URL}/#person`;
 
@@ -24,7 +24,7 @@ export function personGraph() {
         worksFor: { "@type": "Organization", name: "Big O Soft", alternateName: "Bigosoft", url: ME.site },
         address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" },
         email: `mailto:${ME.email}`,
-        sameAs: [ME.instagram, ME.linkedin],
+        sameAs: [ME.linkedin, ME.instagram, ME.youtube],
         knowsAbout: [...HELP.map((h) => h.title), "Software engineering", "Marketing", "Next.js", "React", "AI agents"],
       },
       { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: SEO.siteName, inLanguage: "en", publisher: { "@id": PERSON_ID } },
@@ -44,13 +44,16 @@ export function blogPosting(post: Thought) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: titleOf(post),
-    datePublished: post.date,
+    datePublished: publishedAt(post).toISOString(),
     description: post.excerpt,
     url,
     mainEntityOfPage: url,
+    image: `${SITE_URL}${coverOf(post).url}`,
+    inLanguage: "en",
     keywords: post.tags.join(", "),
     wordCount: post.words,
-    author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL },
+    articleBody: toPlainText(post.markdown),
+    author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: [ME.linkedin, ME.instagram, ME.youtube] },
     isPartOf: { "@type": "Blog", name: "Thoughts", url: `${SITE_URL}/thoughts` },
   };
 }

@@ -53,6 +53,8 @@ node og/render.mjs && python3 og/icons.py
 
 - Title, description and share text: `lib/site.ts`.
 - `robots.txt`, `sitemap.xml`, the RSS feed and the manifest are generated on build.
+- Each thought gets its own share image (`/thoughts/<slug>/cover.png`, drawn in `components/og/ThoughtCover.tsx`) and a Markdown copy (`/thoughts/<slug>/post.md`).
+- For AI assistants: `/llms.txt` (who you are and a list of every thought) and `/llms-full.txt` (everything in one file), built from `lib/llms.ts`. `robots.txt` welcomes the AI crawlers by name.
 - The site lives at **https://www.abwhb.com** (the primary domain in Vercel; `abwhb.com` redirects there). Canonical links, the sitemap and share images use Vercel's primary domain automatically. `NEXT_PUBLIC_SITE_URL` overrides it; if you set it, it must be `https://www.abwhb.com`, the address that loads without a redirect.
 
 ## Analytics

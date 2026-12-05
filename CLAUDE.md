@@ -29,7 +29,9 @@ There are no tests or linter, so a passing build is the minimum bar. For visual 
 app/                    Routes only: thin files that compose components
   layout.tsx              fonts, metadata, Google Tag Manager
   page.tsx                home: <Book> + one component per section
-  thoughts/               the daily log: list, [slug] post, feed.xml (RSS)
+  thoughts/               the daily log: list, feed.xml (RSS), and per post [slug]/: page,
+                          cover.png (its share image) and post.md (Markdown copy)
+  llms.txt llms-full.txt  plain-text site for AI assistants (built from lib/llms.ts)
   sitemap.ts robots.ts manifest.ts   generated on build
   opengraph-image.jpg icon.png …     share image and icons (made from og/)
   globals.css             imports styles/ in order, nothing else
@@ -46,13 +48,16 @@ components/
   doodles/                diagrams, icons, scribbles (tick, arrow, squiggle, star)
   toys/                   Cover, DoodlePad
   sections/               one file per home section: Hero, Who, Help, How, WhyAi, Work, LatestThoughts, SayHi
-  thoughts/               Entry, DateStamp, Tags
+  thoughts/               Entry, DateStamp, Tags, Share
+  og/                     ThoughtCover: a thought's share image (next/og, inline styles only)
   seo/                    JsonLd
 
 lib/
   site.ts                 site URL, SEO copy, share image, GTM_ID
   sketch.ts               seeded hand-drawn path generator
   structured-data.ts      schema.org builders (person, blog post)
+  llms.ts                 llms.txt, llms-full.txt and Markdown copies of thoughts
+  og.ts                   share-image size, brand fonts, portrait
   thoughts/               load.ts (read posts), markdown.ts (render), format.ts (dates); import from "@/lib/thoughts"
 
 styles/                 One CSS file per area, imported in order by app/globals.css
@@ -60,7 +65,7 @@ styles/                 One CSS file per area, imported in order by app/globals.
   sections/               hero who help how work say-hi
   thoughts prose
 
-og/                     Sources and scripts for the share image and icons
+og/                     Sources and scripts for the share image and icons; fonts/ (TTF for next/og)
 public/                 Photos (me.jpg, work/, media/thoughts/) and logos
 ```
 
@@ -124,9 +129,10 @@ BRAND_IDENTITY.md says *what*; this is *how*:
 
 ### SEO checklist for a new page
 
-- Export `metadata` (or `generateMetadata`) with `title` (the layout adds "· Abdul's notebook"), `description` (about 155 characters), `alternates.canonical`, and `openGraph`/`twitter` with `images: [SHARE_IMAGE]` from `lib/site.ts`.
+- Export `metadata` (or `generateMetadata`) with `title` (the layout adds "· Abdul's notebook"), `description` (about 155 characters), `alternates.canonical`, and `openGraph`/`twitter` with `images: [SHARE_IMAGE]` from `lib/site.ts` (thoughts use their own `coverOf(post)`).
 - Add it to `app/sitemap.ts`.
 - Add schema.org data via `lib/structured-data.ts` and `<JsonLd>` if it's a new kind of page.
+- If it has words worth quoting, add it to `lib/llms.ts` so AI assistants can read it as plain text.
 - Never hard-code a domain: use `SITE_URL` (from `NEXT_PUBLIC_SITE_URL`, falling back to Vercel's production domain).
 
 ### Analytics

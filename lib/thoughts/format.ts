@@ -24,5 +24,13 @@ export const publishedAt = (t: Thought) => new Date(`${t.date}T${t.time ?? "12:0
 
 export const readTime = (words: number) => `${Math.max(1, Math.round(words / 220))} min read`;
 
+/** The post's own share image and its alt text (see app/thoughts/[slug]/cover.png). */
+export const coverOf = (t: Thought) => ({
+  url: `/thoughts/${t.slug}/cover.png`,
+  width: 1200,
+  height: 630,
+  alt: `"${titleOf(t)}", a thought by Abdul, written on a notebook page`,
+});
+
 /** What to call a post when it has no title: its date. */
 export const titleOf = (t: Thought) => t.title ?? longDate(t.date);

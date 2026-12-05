@@ -1,6 +1,7 @@
 ---
 title: Bitcoin, and the distraction
 tags: [bitcoin, crypto, security]
+highlight: the distraction
 time: 11:00
 ---
 A bit off topic today, but it's something we all care about: Bitcoin.

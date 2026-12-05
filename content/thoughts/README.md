@@ -17,9 +17,10 @@ Short notes, posted most days, on what I'm building, learning and noticing. Each
 
    - `title`: leave it out for a quick untitled note; it shows by date.
    - `tags`: a few lowercase words.
+   - `highlight: the distraction`: optional, which words of the title get the yellow highlighter on the share image. Without it, the last word or two.
    - `time: 18:30`: optional, Istanbul time. Only needed when you post more than once a day, so the newest shows first.
    - `draft: true` keeps it off the site.
-3. **Commit to `main`.** Vercel publishes it in about a minute. It also goes into the RSS feed (`/thoughts/feed.xml`), the sitemap and the home page's "daily log" section.
+3. **Commit to `main`.** Vercel publishes it in about a minute. It also goes into the RSS feed (`/thoughts/feed.xml`), the sitemap, the home page's "daily log" section and `/llms.txt`.
 
 ## Writing
 
@@ -41,6 +42,16 @@ Put images in `public/media/thoughts/`, named with the post's date so they're ea
 Posts of 140 words or fewer show in full on the log; longer ones show an excerpt and a "keep reading" link.
 
 Keep it in my voice: short, direct, concrete, no buzzwords, no em dashes. See [BRAND_IDENTITY.md](../../BRAND_IDENTITY.md#4-voice).
+
+## Sharing it
+
+Every post gets, automatically:
+
+- **Its own share image** (1200×630) at `/thoughts/<file name>/cover.png`: the title in marker with the highlighter, the first lines, the date stamp and the polaroid. X, LinkedIn, WhatsApp and Slack show it when the link is pasted.
+- **"pass it on" links** under the post, to share it on X or LinkedIn.
+- **A plain-text copy** at `/thoughts/<file name>/post.md`, listed in `/llms.txt`, so AI assistants (ChatGPT, Claude, Perplexity) can read and quote it.
+
+When cross-posting, link back to the post on abwhb.com so it stays the original.
 
 ## Rules
 

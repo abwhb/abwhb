@@ -1,0 +1,93 @@
+// Plain-text versions of the site for AI assistants and crawlers: /llms.txt, /llms-full.txt
+// and a Markdown copy of each thought. Format: https://llmstxt.org
+
+import { ME } from "@/content/profile";
+import { HELP, STEPS, TIMELINE, WINS } from "@/content/home";
+import { SEO, SITE_URL } from "@/lib/site";
+import { getThoughts, longDate, titleOf, type Thought } from "@/lib/thoughts";
+
+const absolute = (md: string) => md.replace(/\]\(\//g, `](${SITE_URL}/`).replace(/==(?=\S)(.+?)==/g, "**$1**");
+const postUrl = (t: Thought) => `${SITE_URL}/thoughts/${t.slug}`;
+/** Where the Markdown copy of a thought lives. */
+export const markdownUrl = (t: Thought) => `/thoughts/${t.slug}/post.md`;
+
+const SUMMARY = `${ME.name} (${ME.handle}, abwhb) is a software engineer, marketer and the co-founder & CTO of Big O Soft, based in Istanbul. He turns messy problems into production software, internal tools and skills for AI agents. This is his personal site, "${SEO.siteName}", and his daily log of thoughts.`;
+
+const LINKS = [
+  `- Website: ${SITE_URL}`,
+  `- Email: ${ME.email}`,
+  `- LinkedIn: ${ME.linkedin}`,
+  `- Instagram: ${ME.instagram}`,
+  `- YouTube: ${ME.youtube}`,
+  `- Company: Big O Soft, ${ME.site}`,
+].join("\n");
+
+/** One thought as a Markdown document, with its source and date. */
+export function thoughtMarkdown(t: Thought) {
+  return `# ${titleOf(t)}
+
+By ${ME.name} (${ME.handle}) · ${longDate(t.date)}${t.tags.length ? ` · ${t.tags.map((g) => `#${g}`).join(" ")}` : ""}
+Source: ${postUrl(t)}
+
+${absolute(t.markdown)}
+`;
+}
+
+/** /llms.txt: who Abdul is and an index of everything worth reading. */
+export function llmsIndex() {
+  const posts = getThoughts();
+  return `# ${SEO.siteName}
+
+> ${SUMMARY}
+
+${ME.positioning.join(" ")} ${ME.since.map((s) => s[0].toUpperCase() + s.slice(1)).join(". ")}.
+
+${LINKS}
+
+## About
+
+- [Home](${SITE_URL}/): who ${ME.name} is, what he helps with, how he works and what he has built
+- [Full profile and every thought in one file](${SITE_URL}/llms-full.txt)
+
+## Thoughts
+
+Short daily notes on building software, AI, marketing and whatever he is curious about. Newest first.
+
+${posts.map((t) => `- [${titleOf(t)}](${SITE_URL}${markdownUrl(t)}): ${t.date}. ${t.excerpt}`).join("\n")}
+
+## Optional
+
+- [RSS feed](${SITE_URL}/thoughts/feed.xml)
+- [Sitemap](${SITE_URL}/sitemap.xml)
+`;
+}
+
+/** /llms-full.txt: the profile and the full text of every thought. */
+export function llmsFull() {
+  const posts = getThoughts();
+  return `# ${SEO.siteName}
+
+> ${SUMMARY}
+
+${LINKS}
+
+## What he helps with
+
+${HELP.map((h) => `- **${h.title}**: ${h.text}`).join("\n")}
+
+## How he works
+
+${STEPS.map((s) => `${s.n}. **${s.t}**: ${s.s}`).join("\n")}
+
+## Experience
+
+${TIMELINE.map((t) => `- ${t.when}: ${t.role}, ${t.where}. ${t.what}`).join("\n")}
+
+## Wins
+
+${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}
+
+## Thoughts
+
+${posts.map((t) => thoughtMarkdown(t).replace(/^# /, "### ")).join("\n---\n\n")}`;
+}
