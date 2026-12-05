@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Permanent_Marker, Kalam } from "next/font/google";
 import { ME } from "@/content/profile";
-import { GTM_ID, SEO, SITE_URL } from "@/lib/site";
+import { GTM_ID, SEO, SITE_URL, X_CARD } from "@/lib/site";
 import "./globals.css";
 
 const marker = Permanent_Marker({ weight: "400", subsets: ["latin"], variable: "--font-marker", display: "swap" });
@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     username: ME.handle.replace(/^@/, ""),
   },
   twitter: {
+    ...X_CARD,
     card: "summary_large_image",
     title: SEO.shareTitle,
     description: SEO.shareDescription,

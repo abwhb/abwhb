@@ -7,7 +7,7 @@ import { Entry } from "@/components/thoughts";
 import { Hl, Mark } from "@/components/pen/Marks";
 import { Squiggle } from "@/components/doodles";
 import { getThoughts, monthLabel } from "@/lib/thoughts";
-import { SHARE_IMAGE } from "@/lib/site";
+import { SHARE_IMAGE, X_CARD } from "@/lib/site";
 
 const DESCRIPTION = `Daily notes from ${ME.name}: what I'm building, learning and noticing in code, marketing and AI. Written fast, posted daily-ish.`;
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/thoughts", types: { "application/rss+xml": "/thoughts/feed.xml" } },
   openGraph: { type: "website", url: "/thoughts", title: `Thoughts · ${ME.name}'s notebook`, description: DESCRIPTION, images: [SHARE_IMAGE] },
-  twitter: { card: "summary_large_image", title: `Thoughts · ${ME.name}'s notebook`, description: DESCRIPTION, images: [SHARE_IMAGE] },
+  twitter: { ...X_CARD, card: "summary_large_image", title: `Thoughts · ${ME.name}'s notebook`, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 export default function ThoughtsPage() {

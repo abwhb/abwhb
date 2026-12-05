@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://www.abwhb.com"><img src="https://img.shields.io/badge/Notebook-abwhb.com-FFDE3C?style=flat-square" alt="My notebook: abwhb.com"></a>
   <a href="mailto:init@abwhb.com"><img src="https://img.shields.io/badge/Email-init%40abwhb.com-D63C34?style=flat-square" alt="Email init@abwhb.com"></a>
+  <a href="https://x.com/itsabwhb"><img src="https://img.shields.io/badge/X-@itsabwhb-000000?style=flat-square&logo=x&logoColor=white" alt="X @itsabwhb"></a>
   <a href="https://www.linkedin.com/in/abwhb/"><img src="https://img.shields.io/badge/LinkedIn-abwhb-0A66C2?style=flat-square" alt="LinkedIn"></a>
   <a href="https://instagram.com/ab_whb"><img src="https://img.shields.io/badge/Instagram-@ab__whb-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
   <a href="https://bigosoft.us"><img src="https://img.shields.io/badge/Big_O_Soft-bigosoft.us-222222?style=flat-square" alt="Big O Soft"></a>
@@ -155,7 +156,7 @@ Short notes, posted most days, on what I'm building, learning and noticing in co
 
 Send it my way: **[init@abwhb.com](mailto:init@abwhb.com)** (as in `git init`: every good project starts with one)
 
-Or find me on [Instagram](https://instagram.com/ab_whb) · [LinkedIn](https://www.linkedin.com/in/abwhb/) · [bigosoft.us](https://bigosoft.us)
+Or find me on [X](https://x.com/itsabwhb) · [LinkedIn](https://www.linkedin.com/in/abwhb/) · [Instagram](https://instagram.com/ab_whb) · [bigosoft.us](https://bigosoft.us)
 
 ---
 

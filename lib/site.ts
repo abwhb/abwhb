@@ -30,6 +30,9 @@ export const SEO = {
   ],
 };
 
+/** Credits Abdul on X link cards (twitter:site and twitter:creator). Spread into every `twitter` metadata. */
+export const X_CARD = { site: ME.xHandle, creator: ME.xHandle };
+
 /** The notebook cover (app/opengraph-image.jpg), for pages that set their own share text. */
 export const SHARE_IMAGE = {
   url: "/opengraph-image.jpg",

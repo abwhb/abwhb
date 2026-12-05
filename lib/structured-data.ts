@@ -6,6 +6,8 @@ import { SEO, SITE_URL } from "@/lib/site";
 import { type Thought, coverOf, publishedAt, titleOf, toPlainText } from "@/lib/thoughts";
 
 const PERSON_ID = `${SITE_URL}/#person`;
+/** Abdul's profiles elsewhere, so search engines and AI tie them to one person. */
+const SAME_AS = [ME.linkedin, ME.x, ME.instagram, ME.youtube];
 
 /** Home page: the person, the website and the profile page tying them together. */
 export function personGraph() {
@@ -16,7 +18,7 @@ export function personGraph() {
         "@type": "Person",
         "@id": PERSON_ID,
         name: ME.name,
-        alternateName: [ME.handle, "abwhb"],
+        alternateName: [ME.handle, ME.xHandle, "abwhb"],
         url: SITE_URL,
         image: `${SITE_URL}/me.jpg`,
         jobTitle: "Co-founder & CTO",
@@ -24,7 +26,7 @@ export function personGraph() {
         worksFor: { "@type": "Organization", name: "Big O Soft", alternateName: "Bigosoft", url: ME.site },
         address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" },
         email: `mailto:${ME.email}`,
-        sameAs: [ME.linkedin, ME.instagram, ME.youtube],
+        sameAs: SAME_AS,
         knowsAbout: [...HELP.map((h) => h.title), "Software engineering", "Marketing", "Next.js", "React", "AI agents"],
       },
       { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: SEO.siteName, inLanguage: "en", publisher: { "@id": PERSON_ID } },
@@ -53,7 +55,7 @@ export function blogPosting(post: Thought) {
     keywords: post.tags.join(", "),
     wordCount: post.words,
     articleBody: toPlainText(post.markdown),
-    author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: [ME.linkedin, ME.instagram, ME.youtube] },
+    author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: SAME_AS },
     isPartOf: { "@type": "Blog", name: "Thoughts", url: `${SITE_URL}/thoughts` },
   };
 }

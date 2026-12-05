@@ -13,6 +13,7 @@ export function SayHi() {
       <div className="contact">
         <div className="links">
           <a className="link-big" href={`mailto:${ME.email}`}><Hl>{ME.email}</Hl> <span className="hand muted">as in git init</span></a>
+          <a className="link-big" href={ME.x} target="_blank" rel="noreferrer"><Mark kind="underline" color="var(--blue)">{ME.xHandle}</Mark> <span className="hand muted">on X</span></a>
           <a className="link-big" href={ME.instagram} target="_blank" rel="noreferrer"><Mark kind="underline" color="var(--green)">{ME.handle}</Mark> <span className="hand muted">on Instagram</span></a>
           <a className="link-big" href={ME.linkedin} target="_blank" rel="noreferrer"><Mark kind="circle" color="var(--blue)">LinkedIn</Mark> <span className="hand muted">/in/abwhb</span></a>
           <a className="link-big" href={ME.site} target="_blank" rel="noreferrer"><Mark kind="underline" color="var(--red)">{ME.siteLabel}</Mark></a>

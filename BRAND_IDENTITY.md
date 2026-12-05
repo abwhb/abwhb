@@ -9,7 +9,7 @@ Who Abdul is as a brand, and how everything with his name on it should look and 
 | | |
 |---|---|
 | **Name** | Abdul |
-| **Handle** | @ab_whb (Instagram), abwhb (GitHub, LinkedIn, domain) |
+| **Handle** | @itsabwhb (X, YouTube), @ab_whb (Instagram), abwhb (GitHub, LinkedIn, domain) |
 | **Domain** | abwhb.com |
 | **Email** | init@abwhb.com (as in `git init`: every good project starts with one) |
 | **Tagline** | Engineer. Marketer. Curious about everything. |

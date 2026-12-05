@@ -1,3 +1,4 @@
+import { ME } from "@/content/profile";
 import { SITE_URL } from "@/lib/site";
 import { markdownUrl } from "@/lib/llms";
 import { titleOf, type Thought } from "@/lib/thoughts";
@@ -7,7 +8,7 @@ export function Share({ post }: { post: Thought }) {
   const url = `${SITE_URL}/thoughts/${post.slug}`;
   const q = encodeURIComponent;
   const links = [
-    { label: "on X", href: `https://x.com/intent/post?text=${q(titleOf(post))}&url=${q(url)}` },
+    { label: "on X", href: `https://x.com/intent/post?text=${q(titleOf(post))}&url=${q(url)}&via=${q(ME.xHandle.replace(/^@/, ""))}` },
     { label: "on LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${q(url)}` },
   ];
   return (

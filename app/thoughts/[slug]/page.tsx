@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { coverOf, getThought, getThoughts, longDate, readTime, titleOf } from "@/lib/thoughts";
 import { blogPosting } from "@/lib/structured-data";
 import { markdownUrl } from "@/lib/llms";
+import { X_CARD } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article", url, title, description: post.excerpt,
       publishedTime: post.date, authors: [ME.linkedin], tags: post.tags, images: [coverOf(post)],
     },
-    twitter: { card: "summary_large_image", title, description: post.excerpt, images: [coverOf(post)] },
+    twitter: { ...X_CARD, card: "summary_large_image", title, description: post.excerpt, images: [coverOf(post)] },
   };
 }
 

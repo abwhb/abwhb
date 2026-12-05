@@ -11,12 +11,13 @@ const postUrl = (t: Thought) => `${SITE_URL}/thoughts/${t.slug}`;
 /** Where the Markdown copy of a thought lives. */
 export const markdownUrl = (t: Thought) => `/thoughts/${t.slug}/post.md`;
 
-const SUMMARY = `${ME.name} (${ME.handle}, abwhb) is a software engineer, marketer and the co-founder & CTO of Big O Soft, based in Istanbul. He turns messy problems into production software, internal tools and skills for AI agents. This is his personal site, "${SEO.siteName}", and his daily log of thoughts.`;
+const SUMMARY = `${ME.name} (${ME.xHandle} on X, ${ME.handle} on Instagram, abwhb elsewhere) is a software engineer, marketer and the co-founder & CTO of Big O Soft, based in Istanbul. He turns messy problems into production software, internal tools and skills for AI agents. This is his personal site, "${SEO.siteName}", and his daily log of thoughts.`;
 
 const LINKS = [
   `- Website: ${SITE_URL}`,
   `- Email: ${ME.email}`,
   `- LinkedIn: ${ME.linkedin}`,
+  `- X: ${ME.x} (${ME.xHandle})`,
   `- Instagram: ${ME.instagram}`,
   `- YouTube: ${ME.youtube}`,
   `- Company: Big O Soft, ${ME.site}`,
