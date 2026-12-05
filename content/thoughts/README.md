@@ -56,6 +56,6 @@ When cross-posting, link back to the post on abwhb.com so it stays the original.
 
 ## Rules
 
-- **Don't rename a published post.** The file name is its web address (`/thoughts/2026-12-04-init`).
+- **Don't rename a published post.** The file name is its web address (`/thoughts/2026-12-04-init`). If you must, add a redirect from the old address to the new one in `vercel.json` so shared links keep working.
 - Files starting with `_` (like the template) and this README are never published.
 - A file without a date at the start of its name stops the build, so mistakes are caught before they go live.

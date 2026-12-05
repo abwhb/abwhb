@@ -134,6 +134,7 @@ BRAND_IDENTITY.md says *what*; this is *how*:
 - Add it to `app/sitemap.ts`.
 - Add schema.org data via `lib/structured-data.ts` and `<JsonLd>` if it's a new kind of page.
 - If it has words worth quoting, add it to `lib/llms.ts` so AI assistants can read it as plain text.
+- Redirects (e.g. a renamed thought) go in `vercel.json`, the one place Vercel config lives.
 - Never hard-code a domain: use `SITE_URL` (from `NEXT_PUBLIC_SITE_URL`, falling back to Vercel's production domain).
 
 ### Analytics
