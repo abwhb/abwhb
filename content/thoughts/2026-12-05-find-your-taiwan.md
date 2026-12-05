@@ -4,8 +4,11 @@ tags: [ai, engineering]
 highlight: Jenga
 time: 21:38
 ---
-Just watched Jon Stewart explain the whole AI race in under three minutes. He nailed it.
+Just watched Jon Stewart explain the whole Nvidia crisis in under three minutes. He nailed it.
 
+Quick context: Jensen Huang [resigned from Nvidia and was back 11 days later](https://www.rollingstone.com/tv-movies/tv-movie-news/jon-stewart-jensen-huang-billionaire-tech-ceos-daily-show-1235666679/), because apparently everything depends on him. This week he also [told Congress](https://www.abc.net.au/news/2026-12-03/nvidia-jensen-huang-china-risk-testimony-house-china-affair/107454714) that AI chips have been smuggled into China.
+
+Stewart's version of how it all fits together:
 The world runs on AI. AI runs on a handful of companies. They all run on one chip company, which runs on one guy, with chips made in Taiwan. And Taiwan, in his words, is "within swimming distance of" China.
 
 He called it "civilizational Jenga." It's funny because it's true.
