@@ -153,3 +153,20 @@ export function mcpServerCard() {
     remotes: [{ type: "streamable-http", url: `${SITE_URL}${MCP_PATH}`, supportedProtocolVersions: MCP_PROTOCOL_VERSIONS }],
   };
 }
+
+/** /.well-known/api-catalog (RFC 9727): the site's two APIs, the search endpoint and the MCP server. */
+export function apiCatalog() {
+  return {
+    linkset: [
+      {
+        anchor: `${SITE_URL}/.well-known/search`,
+        "service-doc": [{ href: `${SITE_URL}/llms.txt`, type: "text/plain", title: "How to use the notebook's search: GET ?q=<words>, Markdown results" }],
+      },
+      {
+        anchor: `${SITE_URL}${MCP_PATH}`,
+        "service-desc": [{ href: `${SITE_URL}${MCP_PATH}/server-card`, type: "application/mcp-server-card+json", title: "MCP Server Card" }],
+        "service-doc": [{ href: `${SITE_URL}/llms.txt`, type: "text/plain" }],
+      },
+    ],
+  };
+}

@@ -17,6 +17,7 @@ const AGENT_LINKS = [
   '</.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json"',
   '</mcp/server-card>; rel="mcp-server-card"; type="application/mcp-server-card+json"',
   '</.well-known/search?q={query}>; rel="search"; type="text/markdown"',
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
 ].join(", ");
 
 const CORS = { key: "Access-Control-Allow-Origin", value: "*" };

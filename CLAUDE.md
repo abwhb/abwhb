@@ -35,7 +35,7 @@ app/                    Routes only: thin files that compose components
   index.md thoughts.md    Markdown home and log, served for Accept: text/markdown (rewrites in next.config.ts)
   mcp/                    the notebook's MCP server (lib/mcp.ts) and its server-card
   .well-known/            for AI agents: search (lib/search.ts), agent-skills/ (index + SKILL.md), ai-catalog.json, ard.json,
-                          mcp/server-card.json (lib/agents.ts)
+                          api-catalog, mcp/server-card.json (lib/agents.ts)
   robots.txt/             robots.txt with AI bot rules and Content Signals
   sitemap.ts manifest.ts  generated on build
   opengraph-image.jpg icon.png …     share image and icons (made from og/)
