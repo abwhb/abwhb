@@ -138,7 +138,7 @@ BRAND_IDENTITY.md says *what*; this is *how*:
 - Add it to `app/sitemap.ts`.
 - Add schema.org data via `lib/structured-data.ts` and `<JsonLd>` if it's a new kind of page.
 - If it has words worth quoting, add it to `lib/llms.ts` so AI assistants can read it as plain text, and give it a Markdown version for `Accept: text/markdown` (a route plus a rewrite in `vercel.json`, like `/thoughts`).
-- Redirects (e.g. a renamed thought) and response headers (e.g. `noindex` on the `post.md` copies) go in `vercel.json`, the one place Vercel config lives.
+- Redirects (e.g. a renamed thought), response headers and the `Accept: text/markdown` routing go in `vercel.json`, the one place Vercel config lives. It uses Vercel's `routes` (not `redirects`/`headers`/`rewrites`, which can't be mixed with them) so the Markdown routes run before Vercel serves the HTML file. Copy the find-your-taiwan route for a new redirect.
 - Never hard-code a domain: use `SITE_URL` (from `NEXT_PUBLIC_SITE_URL`, falling back to Vercel's production domain).
 
 ### Analytics

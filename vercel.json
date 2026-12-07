@@ -1,128 +1,88 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
+  "routes": [
     {
-      "source": "/thoughts/2026-12-05-find-your-taiwan",
-      "destination": "/thoughts/2026-12-05-civilizational-jenga",
-      "permanent": true
+      "src": "^/thoughts/2026-12-05-find-your-taiwan(/.*)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/thoughts/2026-12-05-civilizational-jenga$1"
+      }
     },
     {
-      "source": "/thoughts/2026-12-05-find-your-taiwan/:path*",
-      "destination": "/thoughts/2026-12-05-civilizational-jenga/:path*",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Link",
-          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </thoughts/feed.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\", </.well-known/ard.json>; rel=\"ard\"; type=\"application/json\", </.well-known/agent-skills/index.json>; rel=\"agent-skills\"; type=\"application/json\""
-        },
-        {
-          "key": "Vary",
-          "value": "Accept"
-        }
-      ]
+      "src": "^/$",
+      "headers": {
+        "Link": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </thoughts/feed.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\", </.well-known/ard.json>; rel=\"ard\"; type=\"application/json\", </.well-known/agent-skills/index.json>; rel=\"agent-skills\"; type=\"application/json\"",
+        "Vary": "Accept"
+      },
+      "continue": true
     },
     {
-      "source": "/thoughts",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        }
-      ]
+      "src": "^/thoughts(/[^/]+)?$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "continue": true
     },
     {
-      "source": "/thoughts/:slug",
-      "headers": [
-        {
-          "key": "Vary",
-          "value": "Accept"
-        }
-      ]
+      "src": "^/thoughts/[^/]+/post\\.md$",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
     },
     {
-      "source": "/thoughts/:slug/post.md",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
+      "src": "^/(index|thoughts)\\.md$",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
     },
     {
-      "source": "/(index|thoughts).md",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
+      "src": "^/\\.well-known/(.*)$",
+      "headers": {
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/.well-known/(ai-catalog|ard).json",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "src": "^/(llms|llms-full)\\.txt$",
+      "headers": {
+        "Access-Control-Allow-Origin": "*"
+      },
+      "continue": true
     },
     {
-      "source": "/.well-known/agent-skills/(.*)",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
-    },
-    {
-      "source": "/(llms|llms-full).txt",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "header",
           "key": "accept",
-          "value": "(.*)text/markdown(.*)"
+          "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/index.md"
+      "dest": "/index.md"
     },
     {
-      "source": "/thoughts",
+      "src": "^/thoughts$",
       "has": [
         {
           "type": "header",
           "key": "accept",
-          "value": "(.*)text/markdown(.*)"
+          "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/thoughts.md"
+      "dest": "/thoughts.md"
     },
     {
-      "source": "/thoughts/:slug",
+      "src": "^/thoughts/([^/]+)$",
       "has": [
         {
           "type": "header",
           "key": "accept",
-          "value": "(.*)text/markdown(.*)"
+          "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/thoughts/:slug/post.md"
+      "dest": "/thoughts/$1/post.md"
     }
   ]
 }
