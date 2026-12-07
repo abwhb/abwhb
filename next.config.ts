@@ -1,8 +1,58 @@
 import type { NextConfig } from "next";
-// PREVIEW=1 builds with relative asset paths so the export can be opened from any sub-folder.
+
+// Pages are prerendered at build time. Only /mcp and /.well-known/search run on request (Vercel Functions).
+// Redirects, headers and the "Accept: text/markdown" rewrites for AI agents live here.
+
+/** Requests from agents that ask for Markdown instead of HTML. */
+const WANTS_MARKDOWN = [{ type: "header" as const, key: "accept", value: ".*text/markdown.*" }];
+
+/** On the home page, point agents to everything made for them (RFC 8288). */
+const AGENT_LINKS = [
+  '</llms.txt>; rel="describedby"; type="text/plain"',
+  '</index.md>; rel="alternate"; type="text/markdown"',
+  '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+  '</thoughts/feed.xml>; rel="alternate"; type="application/rss+xml"',
+  '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"',
+  '</.well-known/ard.json>; rel="ard"; type="application/json"',
+  '</.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json"',
+  '</mcp/server-card>; rel="mcp-server-card"; type="application/mcp-server-card+json"',
+  '</.well-known/search?q={query}>; rel="search"; type="text/markdown"',
+].join(", ");
+
+const CORS = { key: "Access-Control-Allow-Origin", value: "*" };
+const NOINDEX = { key: "X-Robots-Tag", value: "noindex" };
+const VARY = { key: "Vary", value: "Accept" };
+
 const nextConfig: NextConfig = {
-  output: "export",
   images: { unoptimized: true },
-  ...(process.env.PREVIEW ? { assetPrefix: "." } : {}),
+  async redirects() {
+    return [
+      // renamed thoughts: old address → new one, so shared links keep working
+      { source: "/thoughts/2026-12-05-find-your-taiwan/:path*", destination: "/thoughts/2026-12-05-civilizational-jenga/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", has: WANTS_MARKDOWN, destination: "/index.md" },
+        { source: "/thoughts", has: WANTS_MARKDOWN, destination: "/thoughts.md" },
+        { source: "/thoughts/:slug", has: WANTS_MARKDOWN, destination: "/thoughts/:slug/post.md" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+  async headers() {
+    return [
+      { source: "/", headers: [{ key: "Link", value: AGENT_LINKS }, VARY] },
+      { source: "/thoughts", headers: [VARY] },
+      { source: "/thoughts/:slug", headers: [VARY] },
+      { source: "/thoughts/:slug/post.md", headers: [NOINDEX] },
+      { source: "/:file(index|thoughts).md", headers: [NOINDEX] },
+      { source: "/.well-known/:path*", headers: [CORS] },
+      { source: "/:file(llms|llms-full).txt", headers: [CORS] },
+    ];
+  },
 };
+
 export default nextConfig;

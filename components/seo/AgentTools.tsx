@@ -16,7 +16,7 @@ const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 
 /**
  * WebMCP: offers the notebook's key actions as tools to an AI agent working in the browser
- * (list and read thoughts, get contact details). Does nothing in browsers without WebMCP.
+ * (list, search and read thoughts, get contact details). Does nothing in browsers without WebMCP.
  */
 export function AgentTools({ posts, contact }: { posts: Post[]; contact: Contact }) {
   useEffect(() => {
@@ -40,6 +40,12 @@ export function AgentTools({ posts, contact }: { posts: Post[]; contact: Contact
           const res = await fetch(`/thoughts/${slug}/post.md`);
           return text(await res.text());
         },
+      },
+      {
+        name: "search_thoughts",
+        description: "Search Abdul's thoughts by keywords or a question. Returns the best matches in Markdown.",
+        inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] },
+        execute: async ({ query }) => text(await (await fetch(`/.well-known/search?q=${encodeURIComponent(String(query ?? ""))}`)).text()),
       },
       {
         name: "get_contact",

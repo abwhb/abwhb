@@ -4,6 +4,7 @@ import { Permanent_Marker, Kalam } from "next/font/google";
 import { ME } from "@/content/profile";
 import { GTM_ID, SEO, SITE_URL, X_CARD } from "@/lib/site";
 import { AgentTools } from "@/components/seo/AgentTools";
+import { AGENT_SEARCH } from "@/lib/agents";
 import { getThoughts, titleOf } from "@/lib/thoughts";
 import "./globals.css";
 
@@ -59,6 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" />
         <link rel="ard" href="/.well-known/ard.json" type="application/json" />
         <link rel="describedby" href="/llms.txt" type="text/plain" />
+        <link rel="mcp-server-card" href="/mcp/server-card" type="application/mcp-server-card+json" />
+        {/* Search for Agents: where agents can search the site instead of crawling it */}
+        {Object.entries(AGENT_SEARCH).map(([k, v]) => <meta key={k} name={`agent:${k}`} content={v} />)}
       </head>
       <body>
         <AgentTools posts={AGENT_POSTS()} contact={AGENT_CONTACT} />

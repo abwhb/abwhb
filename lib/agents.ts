@@ -28,6 +28,8 @@ ${ME.name} is a software engineer, marketer and the co-founder & CTO of Big O So
 - \`${SITE_URL}/llms.txt\`: who he is, plus an index of every thought with a one-line summary. Start here.
 - \`${SITE_URL}/llms-full.txt\`: his full profile and the full text of every thought in one file.
 - Any page as Markdown: request it with the header \`Accept: text/markdown\`, or add \`/post.md\` to a thought's address (\`${SITE_URL}/thoughts/<slug>/post.md\`).
+- Search: \`${SITE_URL}/.well-known/search?q=<words>\` returns the best-matching thoughts in Markdown.
+- MCP server: \`${SITE_URL}/mcp\` (Streamable HTTP) with tools say_hi, list_thoughts, read_thought and search_thoughts.
 - New posts: the RSS feed at \`${SITE_URL}/thoughts/feed.xml\`.
 
 ## Answer
@@ -78,6 +80,19 @@ export function aiCatalog() {
         ],
       },
       {
+        identifier: urn("notebook", "mcp"),
+        displayName: "Abdul's notebook (MCP server)",
+        type: "application/mcp-server-card+json",
+        url: `${SITE_URL}/mcp/server-card`,
+        description: `An MCP server to say hi to ${ME.name} and list, read and search his thoughts. Connect at ${SITE_URL}/mcp.`,
+        tags: ["mcp", "blog", "search"],
+        representativeQueries: [
+          "Search Abdul's thoughts about MCP",
+          "Read Abdul's latest post",
+          "Say hi to Abdul",
+        ],
+      },
+      {
         identifier: urn("llms", "doc"),
         displayName: "Abdul's notebook for AI assistants (llms.txt)",
         type: "text/markdown",
@@ -102,5 +117,39 @@ export function aiCatalog() {
         ],
       },
     ],
+  };
+}
+
+/** The site's search endpoint for agents (Search for Agents), advertised in <head> and in Markdown front matter. */
+export const AGENT_SEARCH = {
+  instructions: `Use this search API to find ${ME.name}'s thoughts with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.`,
+  endpoint: `${SITE_URL}/.well-known/search?q={query}`,
+  method: "GET",
+  documentation: `${SITE_URL}/llms.txt`,
+};
+
+/** The YAML front matter that starts every Markdown response, so agents find the search endpoint. */
+export const agentFrontMatter = () => `---
+agent:
+${Object.entries(AGENT_SEARCH).map(([k, v]) => `  ${k}: ${JSON.stringify(v)}`).join("\n")}
+---
+
+`;
+
+export const MCP_PATH = "/mcp";
+export const MCP_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
+
+/** The MCP Server Card (SEP-2127): what the MCP server at /mcp is and where to connect. */
+export function mcpServerCard() {
+  return {
+    $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+    name: `${HOST.split(".").reverse().join(".")}/notebook`, // reverse-DNS, e.g. com.abwhb/notebook
+    version: "1.0.0",
+    title: SEO.siteName,
+    description: `Read, search and say hi to ${ME.name}'s daily thoughts on software, AI and marketing.`,
+    websiteUrl: SITE_URL,
+    repository: { url: "https://github.com/abwhb/abwhb", source: "github" },
+    icons: [{ src: `${SITE_URL}/icon.png`, mimeType: "image/png" }],
+    remotes: [{ type: "streamable-http", url: `${SITE_URL}${MCP_PATH}`, supportedProtocolVersions: MCP_PROTOCOL_VERSIONS }],
   };
 }

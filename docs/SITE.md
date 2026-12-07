@@ -2,14 +2,14 @@
 
 [← back to the profile](../README.md) · brand: [BRAND_IDENTITY.md](../BRAND_IDENTITY.md) · code structure and rules: [CLAUDE.md](../CLAUDE.md)
 
-A personal site styled as a lined journal: a cover that swings open, spiral binding, index tabs, marker titles with a yellow highlighter, handwriting, and doodles that draw themselves as you scroll. Built with Next.js 16 and Motion, exported as static files and hosted on Vercel.
+A personal site styled as a lined journal: a cover that swings open, spiral binding, index tabs, marker titles with a yellow highlighter, handwriting, and doodles that draw themselves as you scroll. Built with Next.js 16 and Motion, prerendered and hosted on Vercel.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # checks everything and writes the site to out/
+npm run build   # checks everything and builds the site
 ```
 
 ## Change the words

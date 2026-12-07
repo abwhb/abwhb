@@ -11,7 +11,7 @@ How to work in this repo. Read it before changing anything.
 ## What this repo is
 
 1. **Abdul's GitHub profile.** `README.md` is shown on github.com/abwhb, so it's written for people, not developers.
-2. **Abdul's notebook**, his personal site: Next.js 16 (App Router) exported as static files, deployed on Vercel from `main`.
+2. **Abdul's notebook**, his personal site: Next.js 16 (App Router), every page prerendered at build time, deployed on Vercel from `main`. Only the MCP server and agent search run on request.
 
 ## Commands
 
@@ -32,8 +32,10 @@ app/                    Routes only: thin files that compose components
   thoughts/               the daily log: list, feed.xml (RSS), and per post [slug]/: page,
                           cover.png (link preview), card.png (tall image to post) and post.md (Markdown copy)
   llms.txt llms-full.txt  plain-text site for AI assistants (built from lib/llms.ts)
-  index.md thoughts.md    Markdown home and log, served for Accept: text/markdown (rewrites in vercel.json)
-  .well-known/            for AI agents: agent-skills/ (index + the notebook's SKILL.md), ai-catalog.json, ard.json (lib/agents.ts)
+  index.md thoughts.md    Markdown home and log, served for Accept: text/markdown (rewrites in next.config.ts)
+  mcp/                    the notebook's MCP server (lib/mcp.ts) and its server-card
+  .well-known/            for AI agents: search (lib/search.ts), agent-skills/ (index + SKILL.md), ai-catalog.json, ard.json,
+                          mcp/server-card.json (lib/agents.ts)
   robots.txt/             robots.txt with AI bot rules and Content Signals
   sitemap.ts manifest.ts  generated on build
   opengraph-image.jpg icon.png …     share image and icons (made from og/)
@@ -60,7 +62,9 @@ lib/
   sketch.ts               seeded hand-drawn path generator
   structured-data.ts      schema.org builders (person, blog post)
   llms.ts                 llms.txt, llms-full.txt and the Markdown versions of pages and thoughts
-  agents.ts               Agent Skill, skills index and AI catalog for /.well-known/
+  agents.ts               Agent Skill, skills index, AI catalog, MCP server card, agent search metadata
+  mcp.ts                  MCP server: JSON-RPC handling and the tools (say_hi, list/read/search thoughts)
+  search.ts               keyword search over the thoughts
   og.ts                   share-image size, brand fonts, portrait
   thoughts/               load.ts (read posts), markdown.ts (render), format.ts (dates); import from "@/lib/thoughts"
 
@@ -127,7 +131,7 @@ BRAND_IDENTITY.md says *what*; this is *how*:
 
 ## Technical rules
 
-- **Static export** (`output: "export"`): no server at runtime. No middleware, cookies, headers or API routes, except routes marked `export const dynamic = "force-static"` (like `feed.xml`).
+- **Prerendered by default.** Pages and files are built once at deploy time: route handlers use `export const dynamic = "force-static"` (like `feed.xml`). Only `/mcp` and `/.well-known/search` are `force-dynamic` (Vercel Functions). No middleware or cookies; keep anything new static unless it truly needs a request.
 - Images are plain `<img>` with `width`, `height` and real alt text; `loading="lazy"` below the fold. Decorative doodles are `aria-hidden`.
 - Home page images use relative paths (`me.jpg`); other pages use absolute paths (`/media/…`).
 - Every page: one `<h1>`, then `h2`/`h3` in order.
@@ -137,8 +141,8 @@ BRAND_IDENTITY.md says *what*; this is *how*:
 - Export `metadata` (or `generateMetadata`) with `title` (the layout adds "· Abdul's notebook"), `description` (about 155 characters), `alternates.canonical`, and `openGraph`/`twitter` with `images: [SHARE_IMAGE]` from `lib/site.ts` (thoughts use their own `coverOf(post)`).
 - Add it to `app/sitemap.ts`.
 - Add schema.org data via `lib/structured-data.ts` and `<JsonLd>` if it's a new kind of page.
-- If it has words worth quoting, add it to `lib/llms.ts` so AI assistants can read it as plain text, and give it a Markdown version for `Accept: text/markdown` (a route plus a rewrite in `vercel.json`, like `/thoughts`).
-- Redirects (e.g. a renamed thought), response headers and the `Accept: text/markdown` routing go in `vercel.json`, the one place Vercel config lives. It uses Vercel's `routes` (not `redirects`/`headers`/`rewrites`, which can't be mixed with them) so the Markdown routes run before Vercel serves the HTML file. Copy the find-your-taiwan route for a new redirect.
+- If it has words worth quoting, add it to `lib/llms.ts` so AI assistants can read it as plain text, and give it a Markdown version for `Accept: text/markdown` (a route plus a rewrite in `next.config.ts`, like `/thoughts`).
+- Redirects (e.g. a renamed thought), response headers and the `Accept: text/markdown` rewrites live in `next.config.ts`. Copy the find-your-taiwan redirect for a new one.
 - Never hard-code a domain: use `SITE_URL` (from `NEXT_PUBLIC_SITE_URL`, falling back to Vercel's production domain).
 
 ### Analytics

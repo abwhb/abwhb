@@ -58,6 +58,8 @@ ${posts.map((t) => `- [${titleOf(t)}](${SITE_URL}${markdownUrl(t)}): ${t.date}. 
 
 ## Optional
 
+- [Search the thoughts](${SITE_URL}/.well-known/search?q=mcp): replace "mcp" with your words; results in Markdown
+- [MCP server](${SITE_URL}/mcp): tools say_hi, list_thoughts, read_thought, search_thoughts ([server card](${SITE_URL}/mcp/server-card))
 - [RSS feed](${SITE_URL}/thoughts/feed.xml)
 - [Sitemap](${SITE_URL}/sitemap.xml)
 `;
