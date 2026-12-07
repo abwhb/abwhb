@@ -19,7 +19,7 @@ export function Entry({ t, compact = false }: { t: Thought; compact?: boolean })
         {full ? (
           <div className="prose" dangerouslySetInnerHTML={{ __html: t.html }} />
         ) : (
-          <p className="hand entry-excerpt">{t.excerpt}</p>
+          <p className="hand entry-excerpt">{t.description}</p>
         )}
         <div className="entry-meta">
           <Tags tags={t.tags} />

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ME } from "@/content/profile";
 import { Book, NoteHead } from "@/components/notebook";
-import { DateStamp, Share, Tags } from "@/components/thoughts";
+import { DateStamp, Entry, Share, Tags } from "@/components/thoughts";
 import { Squiggle } from "@/components/doodles";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { coverOf, getThought, getThoughts, longDate, readTime, titleOf } from "@/lib/thoughts";
+import { coverOf, getThought, getThoughts, longDate, publishedAt, readTime, relatedThoughts, titleOf } from "@/lib/thoughts";
 import { blogPosting } from "@/lib/structured-data";
 import { markdownUrl } from "@/lib/llms";
 import { X_CARD } from "@/lib/site";
@@ -26,14 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `/thoughts/${post.slug}`;
   return {
     title,
-    description: post.excerpt,
+    description: post.description,
     keywords: post.tags,
     alternates: { canonical: url, types: { "application/rss+xml": "/thoughts/feed.xml", "text/markdown": markdownUrl(post) } },
     openGraph: {
-      type: "article", url, title, description: post.excerpt,
-      publishedTime: post.date, authors: [ME.linkedin], tags: post.tags, images: [coverOf(post)],
+      type: "article", url, title, description: post.description,
+      publishedTime: publishedAt(post).toISOString(), authors: [ME.linkedin], tags: post.tags, images: [coverOf(post)],
     },
-    twitter: { ...X_CARD, card: "summary_large_image", title, description: post.excerpt, images: [coverOf(post)] },
+    twitter: { ...X_CARD, card: "summary_large_image", title, description: post.description, images: [coverOf(post)] },
   };
 }
 
@@ -41,6 +41,7 @@ export default async function ThoughtPage({ params }: Props) {
   const found = getThought((await params).slug);
   if (!found) notFound();
   const { post, number, newer, older } = found;
+  const related = relatedThoughts(post, 3, [newer?.slug, older?.slug]);
   return (
     <Book active="thoughts">
       <JsonLd data={blogPosting(post)} />
@@ -58,9 +59,17 @@ export default async function ThoughtPage({ params }: Props) {
 
       <Squiggle className="divider" />
       <nav className="pager" aria-label="More thoughts">
-        {older ? <Link href={`/thoughts/${older.slug}`} className="pager-link"><span className="hand muted">{older.date === post.date ? "← earlier that day" : "← the day before"}</span><b className="marker-sm">{titleOf(older)}</b></Link> : <span />}
-        {newer ? <Link href={`/thoughts/${newer.slug}`} className="pager-link next"><span className="hand muted">{newer.date === post.date ? "later that day →" : "the next day →"}</span><b className="marker-sm">{titleOf(newer)}</b></Link> : <span />}
+        {older ? <Link href={`/thoughts/${older.slug}`} className="pager-link"><span className="hand muted">{older.date === post.date ? "← earlier that day" : "← the note before"}</span><b className="marker-sm">{titleOf(older)}</b></Link> : <span />}
+        {newer ? <Link href={`/thoughts/${newer.slug}`} className="pager-link next"><span className="hand muted">{newer.date === post.date ? "later that day →" : "the next note →"}</span><b className="marker-sm">{titleOf(newer)}</b></Link> : <span />}
       </nav>
+      {related.length > 0 && (
+        <section className="note more-thoughts" aria-labelledby="more-thoughts">
+          <h2 id="more-thoughts" className="marker-sm">keep reading</h2>
+          <ol className="log">
+            {related.map((t) => <Entry key={t.slug} t={t} compact />)}
+          </ol>
+        </section>
+      )}
       <p className="hand muted log-end">
         reply? <a href={`mailto:${ME.email}?subject=${encodeURIComponent(`Re: ${titleOf(post)}`)}`}>{ME.email}</a>
       </p>

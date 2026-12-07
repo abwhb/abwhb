@@ -47,7 +47,7 @@ export function blogPosting(post: Thought) {
     "@type": "BlogPosting",
     headline: titleOf(post),
     datePublished: publishedAt(post).toISOString(),
-    description: post.excerpt,
+    description: post.description,
     url,
     mainEntityOfPage: url,
     image: `${SITE_URL}${coverOf(post).url}`,

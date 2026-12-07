@@ -1,7 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/thoughts/2026-12-05-find-your-taiwan", "destination": "/thoughts/2026-12-05-civilizational-jenga", "permanent": true },
-    { "source": "/thoughts/2026-12-05-find-your-taiwan/:path*", "destination": "/thoughts/2026-12-05-civilizational-jenga/:path*", "permanent": true }
+    {
+      "source": "/thoughts/2026-12-05-find-your-taiwan",
+      "destination": "/thoughts/2026-12-05-civilizational-jenga",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts/2026-12-05-find-your-taiwan/:path*",
+      "destination": "/thoughts/2026-12-05-civilizational-jenga/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/thoughts/:slug/post.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

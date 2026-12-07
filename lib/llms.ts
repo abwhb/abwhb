@@ -54,7 +54,7 @@ ${LINKS}
 
 Short daily notes on building software, AI, marketing and whatever he is curious about. Newest first.
 
-${posts.map((t) => `- [${titleOf(t)}](${SITE_URL}${markdownUrl(t)}): ${t.date}. ${t.excerpt}`).join("\n")}
+${posts.map((t) => `- [${titleOf(t)}](${SITE_URL}${markdownUrl(t)}): ${t.date}. ${t.description}`).join("\n")}
 
 ## Optional
 
