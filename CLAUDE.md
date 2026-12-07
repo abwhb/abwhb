@@ -32,7 +32,10 @@ app/                    Routes only: thin files that compose components
   thoughts/               the daily log: list, feed.xml (RSS), and per post [slug]/: page,
                           cover.png (link preview), card.png (tall image to post) and post.md (Markdown copy)
   llms.txt llms-full.txt  plain-text site for AI assistants (built from lib/llms.ts)
-  sitemap.ts robots.ts manifest.ts   generated on build
+  index.md thoughts.md    Markdown home and log, served for Accept: text/markdown (rewrites in vercel.json)
+  .well-known/            for AI agents: agent-skills/ (index + the notebook's SKILL.md), ai-catalog.json, ard.json (lib/agents.ts)
+  robots.txt/             robots.txt with AI bot rules and Content Signals
+  sitemap.ts manifest.ts  generated on build
   opengraph-image.jpg icon.png …     share image and icons (made from og/)
   globals.css             imports styles/ in order, nothing else
 
@@ -50,13 +53,14 @@ components/
   sections/               one file per home section: Hero, Who, Help, How, WhyAi, Work, LatestThoughts, SayHi
   thoughts/               Entry, DateStamp, Tags, Share
   og/                     ThoughtCover: a thought as an image, wide or tall (next/og, inline styles only)
-  seo/                    JsonLd
+  seo/                    JsonLd, AgentTools (WebMCP tools for agents in the browser)
 
 lib/
   site.ts                 site URL, SEO copy, share image, GTM_ID
   sketch.ts               seeded hand-drawn path generator
   structured-data.ts      schema.org builders (person, blog post)
-  llms.ts                 llms.txt, llms-full.txt and Markdown copies of thoughts
+  llms.ts                 llms.txt, llms-full.txt and the Markdown versions of pages and thoughts
+  agents.ts               Agent Skill, skills index and AI catalog for /.well-known/
   og.ts                   share-image size, brand fonts, portrait
   thoughts/               load.ts (read posts), markdown.ts (render), format.ts (dates); import from "@/lib/thoughts"
 
@@ -133,7 +137,7 @@ BRAND_IDENTITY.md says *what*; this is *how*:
 - Export `metadata` (or `generateMetadata`) with `title` (the layout adds "· Abdul's notebook"), `description` (about 155 characters), `alternates.canonical`, and `openGraph`/`twitter` with `images: [SHARE_IMAGE]` from `lib/site.ts` (thoughts use their own `coverOf(post)`).
 - Add it to `app/sitemap.ts`.
 - Add schema.org data via `lib/structured-data.ts` and `<JsonLd>` if it's a new kind of page.
-- If it has words worth quoting, add it to `lib/llms.ts` so AI assistants can read it as plain text.
+- If it has words worth quoting, add it to `lib/llms.ts` so AI assistants can read it as plain text, and give it a Markdown version for `Accept: text/markdown` (a route plus a rewrite in `vercel.json`, like `/thoughts`).
 - Redirects (e.g. a renamed thought) and response headers (e.g. `noindex` on the `post.md` copies) go in `vercel.json`, the one place Vercel config lives.
 - Never hard-code a domain: use `SITE_URL` (from `NEXT_PUBLIC_SITE_URL`, falling back to Vercel's production domain).
 

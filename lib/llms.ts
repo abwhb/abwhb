@@ -63,9 +63,8 @@ ${posts.map((t) => `- [${titleOf(t)}](${SITE_URL}${markdownUrl(t)}): ${t.date}. 
 `;
 }
 
-/** /llms-full.txt: the profile and the full text of every thought. */
-export function llmsFull() {
-  const posts = getThoughts();
+/** Who Abdul is, what he helps with, how he works, his experience and wins: shared by the Markdown versions of the site. */
+function profileMarkdown() {
   return `# ${SEO.siteName}
 
 > ${SUMMARY}
@@ -86,9 +85,39 @@ ${TIMELINE.map((t) => `- ${t.when}: ${t.role}, ${t.where}. ${t.what}`).join("\n"
 
 ## Wins
 
-${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}
+${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}`;
+}
+
+const thoughtList = (posts: Thought[]) =>
+  posts.map((t) => `- [${titleOf(t)}](${postUrl(t)}) (${t.date}): ${t.description}`).join("\n");
+
+/** /index.md: the home page as Markdown, for agents that ask for it (Accept: text/markdown). */
+export function homeMarkdown() {
+  return `${profileMarkdown()}
+
+## Latest thoughts
+
+${thoughtList(getThoughts().slice(0, 5))}
+
+All thoughts: ${SITE_URL}/thoughts · everything in one file: ${SITE_URL}/llms-full.txt
+`;
+}
+
+/** /thoughts.md: the daily log as Markdown. */
+export function thoughtsMarkdown() {
+  return `# Thoughts: the daily log
+
+Short daily notes from ${ME.name} on what he's building, learning and noticing in code, marketing and AI. Newest first. Add /post.md to any post's address for its Markdown.
+
+${thoughtList(getThoughts())}
+`;
+}
+
+/** /llms-full.txt: the profile and the full text of every thought. */
+export function llmsFull() {
+  return `${profileMarkdown()}
 
 ## Thoughts
 
-${posts.map((t) => thoughtMarkdown(t).replace(/^# /, "### ")).join("\n---\n\n")}`;
+${getThoughts().map((t) => thoughtMarkdown(t).replace(/^# /, "### ")).join("\n---\n\n")}`;
 }

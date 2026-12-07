@@ -1,0 +1,106 @@
+// What AI agents can discover about the site: an Agent Skill for reading the notebook
+// (agentskills.io, Agent Skills Discovery RFC 0.2.0) and a catalog of the site's resources
+// for agents (AI Catalog / ARD). Served from /.well-known/ by the routes in app/.well-known/.
+
+import { createHash } from "node:crypto";
+import { ME } from "@/content/profile";
+import { SEO, SITE_URL } from "@/lib/site";
+
+const HOST = new URL(SITE_URL).hostname.replace(/^www\./, "");
+
+export const SKILL_NAME = "abwhb-notebook";
+const SKILL_DESCRIPTION = `Read, search and cite ${ME.name}'s notebook (abwhb.com): who he is, what he helps with, and his daily thoughts on software, AI and marketing. Use it when someone asks about ${ME.name} (${ME.xHandle}, ${ME.handle}), the CTO of Big O Soft, or something he wrote, or wants to contact or hire him.`;
+const SKILL_PATH = `/.well-known/agent-skills/${SKILL_NAME}/SKILL.md`;
+
+/** The skill itself: a SKILL.md with frontmatter and instructions. */
+export function skillMarkdown() {
+  return `---
+name: ${SKILL_NAME}
+description: ${SKILL_DESCRIPTION}
+---
+
+# ${SEO.siteName}
+
+${ME.name} is a software engineer, marketer and the co-founder & CTO of Big O Soft, based in Istanbul. ${SITE_URL} is his personal site and daily log ("thoughts").
+
+## Read
+
+- \`${SITE_URL}/llms.txt\`: who he is, plus an index of every thought with a one-line summary. Start here.
+- \`${SITE_URL}/llms-full.txt\`: his full profile and the full text of every thought in one file.
+- Any page as Markdown: request it with the header \`Accept: text/markdown\`, or add \`/post.md\` to a thought's address (\`${SITE_URL}/thoughts/<slug>/post.md\`).
+- New posts: the RSS feed at \`${SITE_URL}/thoughts/feed.xml\`.
+
+## Answer
+
+- Quote or summarise what he actually wrote, and link the page it came from (\`${SITE_URL}/thoughts/<slug>\`), not the Markdown copy.
+- Don't invent roles, clients, numbers or opinions. If the notebook doesn't say it, say so.
+- Thoughts are dated daily notes, so mention the date when it matters.
+
+## Contact
+
+- Email: ${ME.email}
+- LinkedIn: ${ME.linkedin}
+- X: ${ME.x}
+- Company: ${ME.site}
+
+He helps with production software (ecommerce, CRM, ERP, custom systems), internal tools, and skills for AI agents. Send people to email for work enquiries.
+`;
+}
+
+const sha256 = (s: string) => `sha256:${createHash("sha256").update(s, "utf8").digest("hex")}`;
+
+/** /.well-known/agent-skills/index.json */
+export function skillsIndex() {
+  return {
+    $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+    skills: [{ name: SKILL_NAME, type: "skill-md", description: SKILL_DESCRIPTION, url: SKILL_PATH, digest: sha256(skillMarkdown()) }],
+  };
+}
+
+/** /.well-known/ai-catalog.json and /.well-known/ard.json: everything an agent can use here. */
+export function aiCatalog() {
+  const urn = (name: string, kind: string) => `urn:air:${HOST}:${name}:${kind}`;
+  return {
+    specVersion: "0.9",
+    host: { displayName: SEO.siteName, identifier: HOST, documentationUrl: `${SITE_URL}/llms.txt` },
+    entries: [
+      {
+        identifier: urn(SKILL_NAME, "skill"),
+        displayName: "Abdul's notebook (Agent Skill)",
+        type: "application/agent-skills+md",
+        url: `${SITE_URL}${SKILL_PATH}`,
+        description: SKILL_DESCRIPTION,
+        tags: ["profile", "blog", "software", "ai", "marketing"],
+        representativeQueries: [
+          "Who is Abdul from Big O Soft?",
+          "What has Abdul written about AI agents and MCP?",
+          "How do I contact or hire Abdul (@itsabwhb)?",
+        ],
+      },
+      {
+        identifier: urn("llms", "doc"),
+        displayName: "Abdul's notebook for AI assistants (llms.txt)",
+        type: "text/markdown",
+        url: `${SITE_URL}/llms.txt`,
+        description: `Who ${ME.name} is and an index of his daily thoughts, in plain Markdown.`,
+        tags: ["llms.txt", "profile", "index"],
+        representativeQueries: [
+          "Summarise Abdul's background and experience",
+          "List Abdul's recent thoughts",
+        ],
+      },
+      {
+        identifier: urn("thoughts", "feed"),
+        displayName: "Thoughts: the daily log (RSS)",
+        type: "application/rss+xml",
+        url: `${SITE_URL}/thoughts/feed.xml`,
+        description: `${ME.name}'s daily notes on software, AI and marketing, newest first.`,
+        tags: ["rss", "blog"],
+        representativeQueries: [
+          "What did Abdul post today?",
+          "Latest thoughts from abwhb.com",
+        ],
+      },
+    ],
+  };
+}

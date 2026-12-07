@@ -3,6 +3,8 @@ import Script from "next/script";
 import { Permanent_Marker, Kalam } from "next/font/google";
 import { ME } from "@/content/profile";
 import { GTM_ID, SEO, SITE_URL, X_CARD } from "@/lib/site";
+import { AgentTools } from "@/components/seo/AgentTools";
+import { getThoughts, titleOf } from "@/lib/thoughts";
 import "./globals.css";
 
 const marker = Permanent_Marker({ weight: "400", subsets: ["latin"], variable: "--font-marker", display: "swap" });
@@ -44,12 +46,22 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
+// What the WebMCP tools (components/seo/AgentTools) can hand to an agent in the browser.
+const AGENT_POSTS = () => getThoughts().map((t) => ({ slug: t.slug, title: titleOf(t), date: t.date, description: t.description }));
+const AGENT_CONTACT = { email: ME.email, linkedin: ME.linkedin, x: ME.x, company: ME.site, website: SITE_URL };
+
 export const viewport: Viewport = { themeColor: "#2e2823", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${marker.variable} ${hand.variable}`}>
+      <head>
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" />
+        <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+        <link rel="describedby" href="/llms.txt" type="text/plain" />
+      </head>
       <body>
+        <AgentTools posts={AGENT_POSTS()} contact={AGENT_CONTACT} />
         {GTM_ID && (
           <>
             {/* Google Tag Manager */}
