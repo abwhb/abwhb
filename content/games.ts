@@ -7,6 +7,8 @@ export const WHACK = {
   title: "Whack Your AI Agent",
   subtitle: "Road to $100K",
   released: "2026-12-11",
+  // the thought that announced it, linked from the game's page (content/thoughts/<post>.md)
+  post: "2026-12-11-whack-your-ai-agent",
   // ~155 characters: the snippet in Google and link previews
   description:
     "A free hand-drawn browser game: your AI agent burns tokens every second. Whack it to ship products and reach $100K before the token bill makes you broke.",
@@ -16,6 +18,7 @@ export const WHACK = {
     "Pick up bigger tools in the room as you earn, or press 1 to 6. Space whacks too.",
     "Grab investor checks and energy drinks. Squash bugs before they hit prod.",
     "The more you make, the more it burns. Hit $100K before you hit $0.",
+    "Mute it with the speaker button at the top, or press M.",
   ],
   tools: [
     { name: "Keyboard", unlock: "from the start" },
