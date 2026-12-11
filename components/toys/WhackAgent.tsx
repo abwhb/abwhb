@@ -21,6 +21,8 @@ export function WhackAgent() {
         handle: ME.handle,
         xHandle: ME.xHandle,
         showTitle: false, // the page has the <h1>
+        footer: false, // credits are on the page
+        fitParent: true, // fill the game screen, not the window
         reducedMotion: Boolean(still),
       });
     });
