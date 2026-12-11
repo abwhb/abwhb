@@ -22,6 +22,7 @@
 }
 .polaroid .logo { width: 80%; height: auto; aspect-ratio: auto; object-fit: contain; }
 .fan img { aspect-ratio: 9 / 16; }
+.polaroid .game-art { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 40% center; }
 .work-doodle { width: 88%; }
 /* wins + timeline */
 .wins { display: flex; flex-wrap: wrap; gap: 26px; margin: calc(var(--lh) * 1.5) 0 var(--lh); }

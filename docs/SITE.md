@@ -21,9 +21,14 @@ Everything you'd normally edit is in [`content/`](../content):
 | `content/profile.ts` | Name, handle, email, links, tagline, intro line, the sticky-note facts |
 | `content/home.ts` | "What I help with", the four steps, work cards, timeline, wins |
 | `content/sections.ts` | The sections in order, their note labels and tab colours |
+| `content/games.ts` | The game page's words: description, how to play, tools, credits |
 | `content/thoughts/` | Daily posts (see its [README](../content/thoughts/README.md)) |
 
 Section titles and paragraphs are in `components/sections/`, one file per section (`Hero.tsx`, `Who.tsx`, …).
+
+## The game
+
+Whack Your AI Agent lives at `/play/whack-your-ai-agent`, linked from the first work card. The game itself is `lib/whack/game.ts` (plain JavaScript, no build step); its music, sounds and card art are in `public/games/whack/`. To tune it, edit `TOOLS` (pay, cooldown, unlock), `TIERS` and `burnRate()` (how fast it burns), `MILES` (milestones) and the joke lists (`IDLE`, `SPEND`, `CHEER`, `WORRY`, `PRODUCTS`) in that file. If you change a tool's name or unlock amount, change it in `content/games.ts` too, so the page, llms.txt and the Markdown copy match.
 
 ## Post a thought
 

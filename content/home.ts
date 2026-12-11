@@ -17,7 +17,7 @@ export const STEPS = [
 
 // Your work. Add images to /public/work and set `img`.
 export const WORK = [
-  { kind: "3d", title: "Work", note: "projects, tools & experiments. more coming soon", href: "", tilt: -3, tape: "yellow" },
+  { kind: "game", title: "Whack Your AI Agent", note: "a tiny browser game: whack it to ship, reach $100K", href: "/play/whack-your-ai-agent", tilt: -3, tape: "yellow" },
   { kind: "reels", title: "Notebook Reels", note: "AI, code & marketing, one page at a time", href: "https://instagram.com/ab_whb", tilt: 2.5, tape: "blue" },
   { kind: "bigosoft", title: "Bigosoft", note: "my company: 20+ engineers building for clients worldwide", href: "https://bigosoft.us", tilt: -1.5, tape: "pink" },
   { kind: "agents", title: "AI agent skills", note: "ad management & more, write-up coming", href: "", tilt: 3, tape: "green" },
