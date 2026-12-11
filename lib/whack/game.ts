@@ -123,7 +123,8 @@ export function mountWhack(root, opts = {}) {
   whackBtn.type = "button";
   pad.append(toolGrid, whackBtn);
   const opts2 = el("div", "wya-opts");
-  const soundBtn = el("button", "wya-btn sm", "sound");
+  const soundBtn = el("button", "wya-btn sm", "mute");
+  if (opts.soundButton === false) soundBtn.hidden = true; // the page has its own mute button (see setMuted)
   const musicBtn = el("button", "wya-btn sm", "music");
   const resetBtn = el("button", "wya-btn sm", "restart");
   opts2.append(soundBtn, musicBtn, resetBtn);
@@ -243,10 +244,10 @@ export function mountWhack(root, opts = {}) {
 
   // ---------------------------------------------------------------- sound
   let actx = null, soundOn = true;
-  try { soundOn = localStorage.getItem("wya-sound") !== "off"; } catch (e) { }
+  // soundOn is the mute switch: off silences everything, music included
+  try { soundOn = localStorage.getItem("wya-mute") !== "on" && localStorage.getItem("wya-sound") !== "off"; } catch (e) { }
   // the on/off buttons: struck through when off
   const showOpt = (btn, on, name) => { btn.classList.toggle("mute", !on); btn.setAttribute("aria-pressed", String(on)); btn.title = name + (on ? " on" : " off"); };
-  showOpt(soundBtn, soundOn, "Sound");
   function au() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (actx && actx.state === "suspended") actx.resume(); return actx; }
   function tone(type, f1, f2, dur, vol = .25, delay = 0) {
     if (!soundOn) return; const a = au(); if (!a) return;
@@ -534,7 +535,22 @@ export function mountWhack(root, opts = {}) {
   function sample(n, vol = .6, rate = 1) { if (!soundOn || !SAMPLES[n] || !actx) return false; const s = actx.createBufferSource(), g = actx.createGain(); s.buffer = SAMPLES[n]; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g).connect(actx.destination); s.start(); return true; }
   const tracks = {};
   function track(n) { if (!tracks[n]) { const a = new Audio(); a.src = srcOf(n); a.preload = "auto"; a.loop = n === "loop"; tracks[n] = a; } return tracks[n]; }
-  function playMusic(n, vol = .4) { if (!musicOn) return; const a = track(n); a.volume = vol; try { a.currentTime = 0; } catch (e) { } const p = a.play(); if (p && p.catch) p.catch(() => { }); }
+  function playMusic(n, vol = .4) { if (!musicOn || !soundOn) return; const a = track(n); a.volume = vol; try { a.currentTime = 0; } catch (e) { } const p = a.play(); if (p && p.catch) p.catch(() => { }); }
+  // Mute or unmute everything. Pages can drive it from outside: dispatch "wya:mute" on window
+  // (detail.muted true/false, or no detail to toggle); the game answers with "wya:state" { muted }.
+  function setMuted(m) {
+    soundOn = !m;
+    try { localStorage.setItem("wya-mute", m ? "on" : "off"); localStorage.removeItem("wya-sound"); } catch (e) { }
+    soundBtn.textContent = m ? "unmute" : "mute"; soundBtn.classList.toggle("y", m); soundBtn.setAttribute("aria-pressed", String(m));
+    if (m) stopMusic(); else { SFX.pop(); if (G && G.phase === "play") playMusic("loop", .32); }
+    window.dispatchEvent(new CustomEvent("wya:state", { detail: { muted: m } }));
+  }
+  function setMutedLabel() { // initial state, without sounds or events' side effects
+    soundBtn.textContent = soundOn ? "mute" : "unmute"; soundBtn.classList.toggle("y", !soundOn); soundBtn.setAttribute("aria-pressed", String(!soundOn));
+    window.dispatchEvent(new CustomEvent("wya:state", { detail: { muted: !soundOn } }));
+  }
+  const onMuteEvent = e => setMuted(e.detail && typeof e.detail.muted === "boolean" ? e.detail.muted : soundOn);
+  window.addEventListener("wya:mute", onMuteEvent);
   function stopMusic() { Object.values(tracks).forEach(a => a.pause()); }
   const _bonk = SFX.bonk, _cash = SFX.cash, _squeak = SFX.squeak;
   SFX.bonk = () => { if (!sample("bonk", .8, rand(.9, 1.12))) _bonk(); };
@@ -1191,6 +1207,10 @@ export function mountWhack(root, opts = {}) {
     if (mouse.y < 590) whack();
   }
   function onKey(e) {
+    if ((e.key === "m" || e.key === "M") && root.isConnected && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const t = (document.activeElement && document.activeElement.tagName) || "";
+      if (t !== "INPUT" && t !== "TEXTAREA") { setMuted(soundOn); return; }
+    }
     if (!root.isConnected || G.phase !== "play") return;
     const tag = (document.activeElement && document.activeElement.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA") return;
@@ -1202,14 +1222,15 @@ export function mountWhack(root, opts = {}) {
   cv.addEventListener("pointerdown", onDown);
   cv.addEventListener("pointerleave", () => { inScene = false; });
   window.addEventListener("keydown", onKey);
-  soundBtn.onclick = () => { soundOn = !soundOn; showOpt(soundBtn, soundOn, "Sound"); try { localStorage.setItem("wya-sound", soundOn ? "on" : "off"); } catch (e) { } if (soundOn) SFX.pop(); };
+  soundBtn.onclick = () => setMuted(soundOn);
   resetBtn.onclick = () => { stopMusic(); newGame(); showCard("start"); };
   musicBtn.onclick = () => { musicOn = !musicOn; showOpt(musicBtn, musicOn, "Music"); try { localStorage.setItem("wya-music", musicOn ? "on" : "off"); } catch (e) { } if (!musicOn) stopMusic(); else if (G.phase === "play") playMusic("loop", .32); };
 
   newGame();
   showCard("start");
+  setMutedLabel();
   if (document.fonts && document.fonts.load) { document.fonts.load(`22px ${FH}`).catch(() => { }); document.fonts.load(`22px ${FM}`).catch(() => { }); }
   raf = requestAnimationFrame(frame);
 
-  return function destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("keydown", onKey); window.removeEventListener("resize", queueFit); cv.removeEventListener("pointermove", onMove); cv.removeEventListener("pointerdown", onDown); stopMusic(); if (actx) actx.close(); root.innerHTML = ""; root.classList.remove("wya"); };
+  return function destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("keydown", onKey); window.removeEventListener("resize", queueFit); window.removeEventListener("wya:mute", onMuteEvent); cv.removeEventListener("pointermove", onMove); cv.removeEventListener("pointerdown", onDown); stopMusic(); if (actx) actx.close(); root.innerHTML = ""; root.classList.remove("wya"); };
 }

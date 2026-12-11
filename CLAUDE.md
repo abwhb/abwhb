@@ -53,7 +53,7 @@ components/
   notebook/               Book (desk, paper, rings, tabs), NoteHead, Rings, Tabs
   pen/                    Marks (Hl, Mark, Write) and Draw (Sketch, Stroke, Word): animated ink
   doodles/                diagrams, icons, scribbles (tick, arrow, squiggle, star)
-  toys/                   Cover, DoodlePad, WhackAgent (mounts the game)
+  toys/                   Cover, DoodlePad, WhackAgent (mounts the game), MuteButton (the game's mute switch)
   sections/               one file per home section: Hero, Who, Help, How, WhyAi, Work, LatestThoughts, SayHi
   thoughts/               Entry, DateStamp, Tags, Share
   og/                     ThoughtCover: a thought as an image, wide or tall; GameCover (next/og, inline styles only)

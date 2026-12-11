@@ -22,6 +22,7 @@ export function WhackAgent() {
         xHandle: ME.xHandle,
         showTitle: false, // the page has the <h1>
         footer: false, // credits are on the page
+        soundButton: false, // the page's top bar has the mute button (MuteButton)
         fitParent: true, // fill the game screen, not the window
         reducedMotion: Boolean(still),
       });

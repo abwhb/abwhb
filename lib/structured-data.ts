@@ -58,6 +58,8 @@ export function blogPosting(post: Thought) {
     articleBody: toPlainText(post.markdown),
     author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: SAME_AS },
     isPartOf: { "@type": "Blog", name: "Thoughts", url: `${SITE_URL}/thoughts` },
+    // a post about the game points to it, so search engines tie the two together
+    ...(post.markdown.includes(WHACK.path) ? { about: { "@id": `${SITE_URL}${WHACK.path}#game` } } : {}),
   };
 }
 
@@ -88,5 +90,6 @@ export function videoGame() {
     offers: { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock" },
     author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: SAME_AS },
     isPartOf: { "@id": `${SITE_URL}/#website` },
+    subjectOf: { "@type": "BlogPosting", url: `${SITE_URL}/thoughts/${WHACK.post}` },
   };
 }

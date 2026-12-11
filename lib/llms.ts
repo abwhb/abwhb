@@ -64,6 +64,8 @@ ${WHACK.tools.map((t, i) => `${i + 1}. **${t.name}**: ${t.unlock}`).join("\n")}
 
 ${WHACK.credits}
 
+More about it: ${SITE_URL}/thoughts/${WHACK.post}
+
 Runs in any modern browser on desktop or phone. No sign-up, no download.
 `;
 }
