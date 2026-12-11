@@ -26,86 +26,151 @@ export function mountWhack(root, opts = {}) {
   };
 
   // ---------------------------------------------------------------- DOM
+  // Three layouts, picked from the screen: "full" (desktop: the whole scene with its toolbar),
+  // "compact" (phone upright: the scene without the toolbar, big tool buttons and a WHACK pad below)
+  // and "side" (phone sideways: stats in a column next to the scene).
   const style = document.createElement("style");
   style.textContent = `
-  .wya{--ink:${C.ink};font-family:${FH};color:var(--ink);user-select:none;-webkit-user-select:none}
+  .wya{--ink:${C.ink};position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:${FH};color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
   .wya *{box-sizing:border-box}
-  .wya-bar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:0 0 14px}
-  .wya-title{font-family:${FM};font-size:clamp(22px,3.4vw,36px);line-height:1.05;margin:0;letter-spacing:.5px}
+  .wya-title{font-family:${FM};font-size:clamp(22px,3.4vw,36px);line-height:1.05;margin:0;letter-spacing:.5px;text-align:center}
   .wya-title span{background:linear-gradient(transparent 55%,${C.yel} 55% 92%,transparent 92%);padding:0 .12em}
   .wya-title small{display:block;font-family:${FH};font-size:17px;letter-spacing:0;color:${C.muted};margin-top:6px}
-  .wya-stats{display:flex;gap:10px;font-size:16px;flex-wrap:wrap;justify-content:center;align-items:stretch}
-  .wya-stats>div{border:2.5px solid ${C.ink};border-radius:12px 9px 13px 10px;background:${C.cream};padding:4px 14px;min-width:120px;display:flex;flex-direction:column;align-items:center;line-height:1.15;box-shadow:2px 3px 0 rgba(0,0,0,.18)}
-  .wya-stats>div span{font-size:14px;color:${C.muted}}
-  .wya-stats b{font-family:${FM};font-weight:400;font-size:20px}
-  .wya-bal b{font-size:clamp(24px,3vw,30px);color:${C.green}}
-  .wya-stats>div.wya-bal{min-width:170px;background:${C.yelSoft}}
-  .wya-bal.low b{color:${C.red}}
-  .wya-burn b{color:${C.red}}
-  .wya-stage{position:relative;width:100%;aspect-ratio:16/9;border:3px solid ${C.ink};border-radius:10px 14px 9px 12px;overflow:hidden;background:${C.paper};box-shadow:5px 6px 0 rgba(0,0,0,.2);touch-action:manipulation}
+  .wya-hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+  .wya-stat{border:2.5px solid ${C.ink};border-radius:12px 9px 13px 10px;background:${C.cream};padding:2px 12px 3px;min-width:104px;display:flex;flex-direction:column;align-items:center;line-height:1.1;box-shadow:2px 3px 0 rgba(0,0,0,.18)}
+  .wya-stat span{font-size:13px;color:${C.muted};white-space:nowrap}
+  .wya-stat b{font-family:${FM};font-weight:400;font-size:20px;white-space:nowrap}
+  .wya-stat.bal{background:${C.yelSoft};min-width:140px}
+  .wya-stat.bal b{color:${C.green};font-size:26px}
+  .wya-stat.bal.low b,.wya-stat.burn b{color:${C.red}}
+  .wya-stage{position:relative;width:100%;flex:none;border:3px solid ${C.ink};border-radius:10px 14px 9px 12px;overflow:hidden;background:${C.paper};box-shadow:5px 6px 0 rgba(0,0,0,.2);touch-action:manipulation}
   .wya-stage canvas{display:block;width:100%;height:100%;cursor:crosshair}
-  .wya-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;align-items:center;justify-content:center}
-  .wya-btn{font-family:${FM};font-size:17px;padding:8px 16px;min-height:44px;border:2.5px solid ${C.ink};border-radius:12px 8px 13px 9px;background:${C.cream};color:${C.ink};box-shadow:3px 3px 0 ${C.ink};cursor:pointer;transition:transform .12s;text-decoration:none;display:inline-flex;align-items:center}
+  .wya-pad{display:none;width:100%;flex-direction:column;gap:10px}
+  .wya-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .wya-tool{position:relative;overflow:hidden;font:inherit;color:${C.ink};border:2.5px solid ${C.ink};border-radius:12px 8px 13px 9px;background:${C.cream};box-shadow:2px 3px 0 ${C.ink};padding:6px 4px 8px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;cursor:pointer;touch-action:manipulation}
+  .wya-tool b{font-family:${FM};font-weight:400;font-size:16px}
+  .wya-tool small{font-size:15px;color:${C.green}}
+  .wya-tool.sel{background:${C.yel};transform:translate(2px,2px);box-shadow:0 1px 0 ${C.ink}}
+  .wya-tool.off{background:#e3ddcc;border-style:dashed;box-shadow:none;color:${C.muted}}
+  .wya-tool.off small{color:${C.muted}}
+  .wya-tool i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:${C.ink};opacity:.35;transform-origin:left;transform:scaleX(var(--cd,0))}
+  .wya-whack{font-family:${FM};font-size:38px;letter-spacing:1px;min-height:96px;border:3px solid ${C.ink};border-radius:16px 12px 18px 13px;background:${C.red};color:#fff;box-shadow:4px 5px 0 ${C.ink};cursor:pointer;touch-action:manipulation}
+  .wya-whack:active,.wya-whack.hit{transform:translate(3px,4px);box-shadow:1px 1px 0 ${C.ink}}
+  .wya-whack small{display:block;font-family:${FH};font-size:15px;letter-spacing:0;opacity:.9}
+  .wya-opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .wya-btn{font-family:${FM};font-size:17px;padding:8px 16px;min-height:44px;border:2.5px solid ${C.ink};border-radius:12px 8px 13px 9px;background:${C.cream};color:${C.ink};box-shadow:3px 3px 0 ${C.ink};cursor:pointer;transition:transform .12s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
   .wya-btn:hover{transform:translate(-1px,-1px) rotate(-1deg)}
   .wya-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 ${C.ink}}
-  .wya-btn:focus-visible{outline:3px solid ${C.blue};outline-offset:2px}
+  .wya-btn:focus-visible,.wya-tool:focus-visible,.wya-whack:focus-visible{outline:3px solid ${C.blue};outline-offset:2px}
   .wya-btn.y{background:${C.yel}}
-  .wya-tip{font-size:16px;color:${C.muted};width:100%;text-align:center}
-  .wya-foot{margin-top:6px;font-size:16px;color:${C.muted};text-align:center}
+  .wya-btn.sm{font-size:14px;padding:4px 12px;min-height:38px;box-shadow:2px 2px 0 ${C.ink}}
+  .wya-btn.sm.mute{color:${C.muted};text-decoration:line-through}
+  .wya-foot{font-size:16px;color:${C.muted};text-align:center}
   .wya-foot a{color:${C.ink}}
-  .wya-ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(34,34,34,.5);padding:10px}
+  .wya.compact .wya-pad{display:flex}
+  .wya.compact .wya-hud{gap:6px;flex-wrap:nowrap}
+  .wya.compact .wya-stat{min-width:0;flex:1 1 0;padding:2px 4px 3px}
+  .wya.compact .wya-stat span{font-size:12px}
+  .wya.compact .wya-stat b{font-size:17px}
+  .wya.compact .wya-stat.bal{flex:1.4 1 0}
+  .wya.compact .wya-stat.bal b{font-size:22px}
+  .wya.compact .wya-stage{border-width:2.5px;box-shadow:3px 4px 0 rgba(0,0,0,.2)}
+  .wya.side{display:grid;grid-template-columns:150px auto;grid-template-rows:auto auto;gap:8px 12px;align-content:center;justify-content:center;height:100%}
+  .wya.side .wya-hud{grid-column:1;grid-row:1;flex-direction:column;flex-wrap:nowrap;align-self:end}
+  .wya.side .wya-stat{min-width:0;width:100%}
+  .wya.side .wya-stat.bal b{font-size:22px}
+  .wya.side .wya-stage{grid-column:2;grid-row:1/3}
+  .wya.side .wya-opts{grid-column:1;grid-row:2;flex-direction:column;align-self:start}
+  .wya.side .wya-title,.wya.side .wya-foot{display:none}
+  .wya-ov{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(34,34,34,.55);padding:10px;border-radius:12px}
   .wya-ov.show{display:flex}
-  .wya-card{background:${C.paper};border:3px solid ${C.ink};border-radius:14px 10px 16px 12px;padding:clamp(12px,3vw,30px);max-width:600px;width:100%;max-height:100%;overflow:auto;text-align:center;transform:rotate(-1.2deg);box-shadow:6px 7px 0 rgba(0,0,0,.35)}
-  .wya-card img{display:block;width:100%;max-height:clamp(90px,20vw,200px);object-fit:contain;margin:0 auto 6px}
-  @media (min-width:880px){.wya-card{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center;text-align:left}.wya-card img{max-height:none}.wya-card .wya-tools{justify-content:flex-start}}
+  .wya-card{background:${C.paper};border:3px solid ${C.ink};border-radius:14px 10px 16px 12px;padding:clamp(14px,3vw,30px);max-width:600px;width:100%;max-height:100%;overflow:auto;text-align:center;transform:rotate(-1.2deg);box-shadow:6px 7px 0 rgba(0,0,0,.35)}
+  .wya-card img{display:block;width:100%;max-height:clamp(110px,26vh,220px);object-fit:contain;margin:0 auto 6px}
+  @media (min-width:880px) and (min-height:561px){.wya-card{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center;text-align:left}.wya-card img{max-height:none}.wya-card .wya-tools{justify-content:flex-start}}
+  .wya.side .wya-card{max-width:760px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:center;text-align:left}
+  .wya.side .wya-card img{max-height:none}
+  .wya.side .wya-card{padding:12px 20px;transform:rotate(-.6deg)}
+  .wya.side .wya-card h2{font-size:30px}
+  .wya.side .wya-card p{font-size:15px;margin:3px 0}
+  .wya.side .wya-card ul{font-size:14px;margin:2px 0 4px;line-height:1.25}
+  .wya.side .wya-card .wya-tools{margin:6px 0 0;justify-content:flex-start}
   .wya-card a:not(.wya-btn){color:${C.ink}}
-  .wya-card h2{font-family:${FM};font-weight:400;font-size:clamp(24px,4.6vw,44px);margin:0 0 6px;line-height:1.05}
-  .wya-card p{font-size:clamp(14px,2.1vw,19px);margin:5px 0;line-height:1.35}
-  .wya-card ul{text-align:left;display:inline-block;margin:4px 0 8px;padding-left:20px;font-size:clamp(14px,1.8vw,17px);line-height:1.3}
+  .wya-card h2{font-family:${FM};font-weight:400;font-size:clamp(26px,4.6vw,44px);margin:0 0 6px;line-height:1.05}
+  .wya-card p{font-size:clamp(15px,2.1vw,19px);margin:5px 0;line-height:1.35}
+  .wya-card ul{text-align:left;display:inline-block;margin:4px 0 8px;padding-left:20px;font-size:clamp(15px,1.8vw,17px);line-height:1.3}
   .wya-card li{margin:2px 0}
-  .wya-card .wya-tools{justify-content:center}
+  .wya-tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px;justify-content:center}
   .wya-stamp{display:inline-block;font-family:${FM};color:${C.red};border:3px solid ${C.red};padding:2px 12px;border-radius:6px;transform:rotate(-6deg);margin:4px 0 8px;font-size:clamp(16px,2.6vw,22px)}
   .wya-stamp.g{color:${C.green};border-color:${C.green}}
-  @media (max-width:600px){.wya-stats>div{min-width:0;padding:3px 9px}.wya-stats>div.wya-bal{min-width:0}}
   `;
   root.innerHTML = "";
   root.classList.add("wya");
   root.appendChild(style);
 
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const bar = el("div", "wya-bar");
-  if (SHOW_TITLE) bar.appendChild(el("h2", "wya-title", "<span>Whack Your AI Agent</span><small>Road to $100K. Whack it to ship. Stop and it burns your cash.</small>"));
-  const stats = el("div", "wya-stats");
-  const balEl = el("div", "wya-bal", "<span>Balance</span><b>$300</b>");
-  const burnEl = el("div", "wya-burn", "<span>Token burn</span><b>-$4/s</b>");
-  const shipEl = el("div", "", "<span>Shipped</span><b>0</b>");
-  const bestEl = el("div", "", "<span>Best time</span><b>-</b>");
-  stats.append(balEl, burnEl, shipEl, bestEl);
-  bar.appendChild(stats);
+  const title = SHOW_TITLE ? el("h2", "wya-title", "<span>Whack Your AI Agent</span><small>Road to $100K. Whack it to ship. Stop and it burns your cash.</small>") : null;
+  const hud = el("div", "wya-hud");
+  const stat = (cls, label, value) => { const d = el("div", "wya-stat " + cls, `<span>${label}</span><b>${value}</b>`); hud.appendChild(d); return { box: d, label: d.querySelector("span"), value: d.querySelector("b") }; };
+  const balS = stat("bal", "Balance", "$300"), burnS = stat("burn", "Burn", "-$0/s"), shipS = stat("", "Shipped", "0"), bestS = stat("", "Best", "-");
   const stage = el("div", "wya-stage");
   const cv = document.createElement("canvas");
   cv.setAttribute("aria-label", "Office scene: an AI agent at a desk and a founder next to it. Click to whack the agent with the selected tool.");
   cv.setAttribute("role", "img");
   stage.appendChild(cv);
+  const pad = el("div", "wya-pad");
+  const toolGrid = el("div", "wya-tl");
+  const whackBtn = el("button", "wya-whack", "WHACK!<small>tap fast, it ships faster</small>");
+  whackBtn.type = "button";
+  pad.append(toolGrid, whackBtn);
+  const opts2 = el("div", "wya-opts");
+  const soundBtn = el("button", "wya-btn sm", "sound");
+  const musicBtn = el("button", "wya-btn sm", "music");
+  const resetBtn = el("button", "wya-btn sm", "restart");
+  opts2.append(soundBtn, musicBtn, resetBtn);
+  const foot = opts.footer === false ? null : el("div", "wya-foot", `A tiny game by ${NAME} · <a href="${IG}" target="_blank" rel="noreferrer">${HANDLE}</a>. No AI agents were harmed. They just shipped faster.`);
   const ov = el("div", "wya-ov");
-  stage.appendChild(ov);
-  const tools = el("div", "wya-tools");
-  const soundBtn = el("button", "wya-btn", "Sound: on");
-  const musicBtn = el("button", "wya-btn", "Music: on");
-  const resetBtn = el("button", "wya-btn", "Restart");
-  const tip = el("div", "wya-tip", "Click the agent to whack it. Click things in the room to pick them up (or press 1 to 6). Grab checks and energy drinks, squash bugs.");
-  tools.append(soundBtn, musicBtn, resetBtn, tip);
-  const foot = el("div", "wya-foot", `A tiny game by ${NAME} · <a href="${IG}" target="_blank" rel="noreferrer">${HANDLE}</a>. No AI agents were harmed. They just shipped faster.`);
-  root.append(bar, stage, tools, foot);
+  root.append(...[title, hud, stage, pad, opts2, foot, ov].filter(Boolean));
+
+  // the part of the 1280×720 scene on screen: all of it, or (upright phones) founder to crate, above the toolbar
+  let VX = 0, VW = W, VH = H, mode = "";
+  const TOUCH = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  function pickMode() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    if (vw < vh && vw <= 820) return "compact";
+    if (vh <= 560 && vw > vh) return "side";
+    return "full";
+  }
+  // size the scene to the space it has: the parent's height when opts.fitParent, else the window
+  function fit() {
+    const m = pickMode();
+    if (m !== mode) { mode = m; root.classList.toggle("compact", m === "compact"); root.classList.toggle("side", m === "side"); }
+    const small = m === "compact";
+    VX = small ? 140 : 0; VW = small ? 1075 : W; VH = small ? 600 : H; // the tools become buttons below
+    stage.style.aspectRatio = `${VW} / ${VH}`;
+    const rw = root.clientWidth;
+    const rh = opts.fitParent ? root.clientHeight : window.innerHeight - 24;
+    let w = rw;
+    if (m === "side") w = Math.min(rw - 162, (rh - 6) * VW / VH);
+    else if (m === "full") {
+      const used = [title, hud, opts2, foot].reduce((s, e) => s + (e ? e.offsetHeight + 10 : 0), 0) + 8;
+      w = Math.min(rw, Math.max(480, (rh - used) * VW / VH));
+    }
+    stage.style.width = Math.floor(w) + "px";
+    resize();
+  }
 
   const ctx = cv.getContext("2d");
   function resize() {
     const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pw = Math.max(320, Math.round(r.width * dpr));
-    cv.width = pw; cv.height = Math.round(pw * H / W);
+    const ph = Math.round(pw * VH / VW);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
   }
-  const ro = new ResizeObserver(resize); ro.observe(cv);
-  resize();
+  let fitQueued = false;
+  const queueFit = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fit(); }); };
+  const ro = new ResizeObserver(queueFit); ro.observe(root);
+  window.addEventListener("resize", queueFit);
+  fit();
 
   // ---------------------------------------------------------------- utils
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -179,7 +244,9 @@ export function mountWhack(root, opts = {}) {
   // ---------------------------------------------------------------- sound
   let actx = null, soundOn = true;
   try { soundOn = localStorage.getItem("wya-sound") !== "off"; } catch (e) { }
-  soundBtn.textContent = "Sound: " + (soundOn ? "on" : "off");
+  // the on/off buttons: struck through when off
+  const showOpt = (btn, on, name) => { btn.classList.toggle("mute", !on); btn.setAttribute("aria-pressed", String(on)); btn.title = name + (on ? " on" : " off"); };
+  showOpt(soundBtn, soundOn, "Sound");
   function au() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (actx && actx.state === "suspended") actx.resume(); return actx; }
   function tone(type, f1, f2, dur, vol = .25, delay = 0) {
     if (!soundOn) return; const a = au(); if (!a) return;
@@ -461,7 +528,7 @@ export function mountWhack(root, opts = {}) {
   const SAMPLES = {};
   let musicOn = true, loadedAudio = false;
   try { musicOn = localStorage.getItem("wya-music") !== "off"; } catch (e) { }
-  musicBtn.textContent = "Music: " + (musicOn ? "on" : "off");
+  showOpt(musicBtn, musicOn, "Music");
   async function loadSample(n) { try { const a = au(); if (!a) return; const r = await fetch(srcOf(n)); SAMPLES[n] = await a.decodeAudioData(await r.arrayBuffer()); } catch (e) { } }
   function loadAudio() { if (loadedAudio) return; loadedAudio = true; ["bonk", "cash", "squeak", "cheer"].forEach(loadSample); ["intro", "loop", "win", "broke"].forEach(n => track(n)); }
   function sample(n, vol = .6, rate = 1) { if (!soundOn || !SAMPLES[n] || !actx) return false; const s = actx.createBufferSource(), g = actx.createGain(); s.buffer = SAMPLES[n]; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g).connect(actx.destination); s.start(); return true; }
@@ -514,6 +581,32 @@ export function mountWhack(root, opts = {}) {
   const CHEER = ["Ship it!", "Cha-ching!", "Again! Again!", "Revenue baby!", "That's going on LinkedIn.", "We're so back.", "Customers love it!"];
   const WORRY = ["We're burning cash!", "Whack it! WHACK IT!", "That's my rent money!", "Stop thinking, start shipping!"];
 
+  // ---------------------------------------------------------------- phone controls (compact layout)
+  const padBtns = TOOLS.map((tl, i) => {
+    const b = el("button", "wya-tool", `<b>${tl.name}</b><small></small><i></i>`);
+    b.type = "button";
+    b.addEventListener("pointerdown", e => { e.preventDefault(); au(); if (G.phase === "play") selectTool(i); });
+    b.addEventListener("keydown", e => { if (e.key === "Enter") selectTool(i); });
+    toolGrid.appendChild(b);
+    return { b, small: b.querySelector("small"), bar: b.querySelector("i"), last: "" };
+  });
+  function drawPad() {
+    padBtns.forEach((p, i) => {
+      const tl = TOOLS[i], on = unlocked(i), label = on ? "+$" + tl.pay.toLocaleString("en-US") : "at " + fmtK(tl.unlock);
+      const cls = "wya-tool" + (on ? "" : " off") + (G.sel === i ? " sel" : "");
+      if (p.b.className !== cls) p.b.className = cls;
+      if (p.last !== label) { p.small.textContent = label; p.last = label; p.b.setAttribute("aria-label", tl.name + ", " + (on ? label + " per whack" : "unlocks " + label + " earned")); }
+      p.bar.style.setProperty("--cd", on ? String(clamp((G.ready[i] - G.playT) / tl.cd)) : "0");
+    });
+  }
+  whackBtn.addEventListener("pointerdown", e => {
+    e.preventDefault(); au();
+    if (G.phase === "intro") return begin();
+    if (G.phase !== "play") return;
+    mouse = { x: AX, y: 250 }; whack();
+    whackBtn.classList.add("hit"); setTimeout(() => whackBtn.classList.remove("hit"), 90);
+  });
+
   const fmt = v => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US");
   const fmtK = v => v >= 1000 ? "$" + (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : "$" + Math.round(v);
 
@@ -551,7 +644,7 @@ export function mountWhack(root, opts = {}) {
   const FX = 250, FY = 470;
   function drawRoad() {
     const x0 = 185, x1 = 1180, y = 40, pos = v => lerp(x0, x1, clamp(Math.log10(Math.max(v, 100) / 100) / 3));
-    txt("ROAD TO $100K", 18, y - 1, { font: FM, size: 15, align: "left" });
+    if (VX < 18) txt("ROAD TO $100K", 18, y - 1, { font: FM, size: 15, align: "left" });
     pl([[x0, y], [x1, y]], { w: 10, stroke: C.greyDark, passes: 1, step: 60 });
     ctx.setLineDash([12, 12]); ctx.strokeStyle = C.cream; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.setLineDash([]);
     pl([[x0, y], [pos(G.maxBal), y]], { w: 10, stroke: C.green, passes: 1, step: 60, j: .5 });
@@ -722,7 +815,7 @@ export function mountWhack(root, opts = {}) {
     setTimeout(() => SFX.cash(), 120);
     if (tl.pay >= 100 || G.whacks % 12 === 0) { G.cheerUntil = time + 1; if (time - G.founderSayT > 3.5) founderSay(pick(CHEER), 1.4); }
     // unlocks
-    TOOLS.forEach((t, k) => { if (k && G.earned - amt < t.unlock && G.earned >= t.unlock) { G.newTool = { k, t0: time }; SFX.ding(); say(`New tool unlocked: ${t.name}! Press ${k + 1}.`, { dur: 2.4, x: 640, y: 560, who: "sys" }); } });
+    TOOLS.forEach((t, k) => { if (k && G.earned - amt < t.unlock && G.earned >= t.unlock) { G.newTool = { k, t0: time }; SFX.ding(); say(`New tool unlocked: ${t.name}! ${mode === "compact" ? "Tap it below." : `Press ${k + 1}.`}`, { dur: 2.4, x: 640, y: 560, who: "sys" }); } });
   }
   function drawSwing(s) {
     const t = time - s.t0, tl = s.tool, hx = AX, hy = AY - 300;
@@ -862,7 +955,7 @@ export function mountWhack(root, opts = {}) {
     ctx.restore();
     if (it > 1.6 && it < 5.4) txt("ROAD TO $100K", 640, 120, { font: FM, size: 40, color: C.green, outline: 8, rot: -.03 });
     if (it > 5.6) { const k = seg(it, 5.6, 5.8), s = lerp(3, 1, eout(k)); T(640, 300, -.08, s, () => { rect(-190, -70, 380, 140, { fill: C.red, w: 5 }); txt("WHACK!", 0, 6, { font: FM, size: 96, color: "#fff" }); }); }
-    txt("click to skip", 1200, 560, { size: 16, color: C.muted, align: "right" });
+    txt(TOUCH ? "tap to skip" : "click to skip", 1200, 560, { size: 16, color: C.muted, align: "right" });
   }
 
   // ---------------------------------------------------------------- loop
@@ -932,8 +1025,8 @@ export function mountWhack(root, opts = {}) {
 
   const mmss = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
   function render() {
-    const s = cv.width / W;
-    ctx.setTransform(s, 0, 0, s, 0, 0);
+    const s = cv.width / VW;
+    ctx.setTransform(s, 0, 0, s, -VX * s, 0);
     ctx.save();
     if (shake > .5 && !CALM) ctx.translate(rand(-shake, shake), rand(-shake, shake));
     P = agentPose();
@@ -1027,12 +1120,15 @@ export function mountWhack(root, opts = {}) {
     if (!alive) return;
     const dt = Math.min(.05, (now - prevNow) / 1000); prevNow = now;
     update(dt); render();
+    if (mode === "compact") drawPad();
     if ((hudT += dt) > .1) {
       hudT = 0;
-      balEl.innerHTML = `<span>Balance</span><b>${fmt(Math.max(0, G.bal))}</b>`; balEl.classList.toggle("low", G.bal < 200);
-      burnEl.innerHTML = `<span>Token burn · ${TIERS[G.tier][1]}</span><b>-${fmt(G.phase === "play" ? burnRate() : 0)}/s</b>`;
-      shipEl.innerHTML = `<span>Shipped</span><b>${G.shipped}</b>`;
-      bestEl.innerHTML = `<span>Best time to $100K</span><b>${best ? mmss(best.t) : "-"}</b>`;
+      balS.value.textContent = fmt(Math.max(0, G.bal)); balS.box.classList.toggle("low", G.bal < 200);
+      burnS.label.textContent = mode === "compact" ? "Burn" : "Burn · " + TIERS[G.tier][1];
+      burnS.value.textContent = "-" + fmt(G.phase === "play" ? burnRate() : 0) + "/s";
+      shipS.value.textContent = String(G.shipped);
+      bestS.label.textContent = mode === "compact" ? "Best" : "Best to $100K";
+      bestS.value.textContent = best ? mmss(best.t) : "-";
     }
     raf = requestAnimationFrame(frame);
   }
@@ -1043,8 +1139,11 @@ export function mountWhack(root, opts = {}) {
     if (kind === "start") {
       html = `<img src="${imgOf("intro")}" alt="The founder swings a giant mallet at the AI agent and money flies out"><h2>Road to $100K</h2>
         <p>Your AI agent burns tokens every second. Leave it alone and it starts refactoring everything.</p>
-        <ul><li><b>Click the agent to whack it.</b> Every whack ships a product and makes money.</li>
-        <li>Pick up bigger weapons in the room as you earn (or press 1 to 6).</li>
+        <ul>${mode === "compact"
+          ? `<li><b>Tap WHACK (or the agent).</b> Every whack ships a product and makes money.</li><li>Pick bigger tools below as you earn.</li>`
+          : TOUCH
+            ? `<li><b>Tap the agent to whack it.</b> Every whack ships a product and makes money.</li><li>Tap bigger tools in the toolbar as you earn.</li>`
+            : `<li><b>Click the agent to whack it.</b> Every whack ships a product and makes money.</li><li>Pick up bigger weapons in the room as you earn (or press 1 to 6).</li>`}
         <li>Grab investor checks and energy drinks. Squash bugs before they hit prod.</li>
         <li>The more you make, the more it burns. Hit <b>$100K</b> before you hit <b>$0</b>.</li></ul>
         <div class="wya-tools"><button class="wya-btn y" data-x="go">Start whacking</button></div>`;
@@ -1069,9 +1168,9 @@ export function mountWhack(root, opts = {}) {
   function begin() { ov.classList.remove("show"); G.phase = "play"; G.lastHit = time; bubbles = []; lastQuip = time; const it = tracks.intro; if (it) it.pause(); playMusic("loop", .32); say("Let's get rich! (I'll need more tokens.)", { dur: 2 }); }
 
   // ---------------------------------------------------------------- input
-  function toWorld(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
+  function toWorld(e) { const r = cv.getBoundingClientRect(); return { x: VX + (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; }
   function slotAt(p) { for (let i = 0; i < TOOLS.length; i++) { const s = SLOT(i); if (p.x >= s.x && p.x <= s.x + s.w && p.y >= s.y && p.y <= s.y + s.h) return i; } return -1; }
-  function selectTool(i) { if (i < 0 || i >= TOOLS.length) return; if (!unlocked(i)) { SFX.nope(); floaters.push({ x: SLOT(i).x + 98, y: SLOT(i).y - 6, t0: time, text: "unlocks at " + fmtK(TOOLS[i].unlock), col: C.red, size: 20 }); return; } G.sel = i; SFX.pop(); }
+  function selectTool(i) { if (i < 0 || i >= TOOLS.length) return; if (!unlocked(i)) { SFX.nope(); floaters.push({ x: clamp(SLOT(i).x + 98, 120, 1160), y: mode === "compact" ? 550 : SLOT(i).y - 6, t0: time, text: "unlocks at " + fmtK(TOOLS[i].unlock), col: C.red, size: 20 }); return; } G.sel = i; SFX.pop(); }
   function toolAt(p) { for (let i = 0; i < TOOLS.length; i++) { const [x, y, w, h] = TOOLS[i].hit; if (p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h) return i; } return -1; }
   function onMove(e) {
     mouse = toWorld(e); inScene = true;
@@ -1103,14 +1202,14 @@ export function mountWhack(root, opts = {}) {
   cv.addEventListener("pointerdown", onDown);
   cv.addEventListener("pointerleave", () => { inScene = false; });
   window.addEventListener("keydown", onKey);
-  soundBtn.onclick = () => { soundOn = !soundOn; soundBtn.textContent = "Sound: " + (soundOn ? "on" : "off"); try { localStorage.setItem("wya-sound", soundOn ? "on" : "off"); } catch (e) { } if (soundOn) SFX.pop(); };
+  soundBtn.onclick = () => { soundOn = !soundOn; showOpt(soundBtn, soundOn, "Sound"); try { localStorage.setItem("wya-sound", soundOn ? "on" : "off"); } catch (e) { } if (soundOn) SFX.pop(); };
   resetBtn.onclick = () => { stopMusic(); newGame(); showCard("start"); };
-  musicBtn.onclick = () => { musicOn = !musicOn; musicBtn.textContent = "Music: " + (musicOn ? "on" : "off"); try { localStorage.setItem("wya-music", musicOn ? "on" : "off"); } catch (e) { } if (!musicOn) stopMusic(); else if (G.phase === "play") playMusic("loop", .32); };
+  musicBtn.onclick = () => { musicOn = !musicOn; showOpt(musicBtn, musicOn, "Music"); try { localStorage.setItem("wya-music", musicOn ? "on" : "off"); } catch (e) { } if (!musicOn) stopMusic(); else if (G.phase === "play") playMusic("loop", .32); };
 
   newGame();
   showCard("start");
-  if (document.fonts && document.fonts.load) { document.fonts.load(`22px ${FH}`); document.fonts.load(`22px ${FM}`); }
+  if (document.fonts && document.fonts.load) { document.fonts.load(`22px ${FH}`).catch(() => { }); document.fonts.load(`22px ${FM}`).catch(() => { }); }
   raf = requestAnimationFrame(frame);
 
-  return function destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("keydown", onKey); cv.removeEventListener("pointermove", onMove); cv.removeEventListener("pointerdown", onDown); stopMusic(); if (actx) actx.close(); root.innerHTML = ""; root.classList.remove("wya"); };
+  return function destroy() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("keydown", onKey); window.removeEventListener("resize", queueFit); cv.removeEventListener("pointermove", onMove); cv.removeEventListener("pointerdown", onDown); stopMusic(); if (actx) actx.close(); root.innerHTML = ""; root.classList.remove("wya"); };
 }

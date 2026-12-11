@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { ME } from "@/content/profile";
 import { WHACK } from "@/content/games";
-import { note } from "@/content/sections";
-import { Book, NoteHead } from "@/components/notebook";
-import { Hl, Mark } from "@/components/pen/Marks";
-import { Squiggle } from "@/components/doodles";
+import { Hl } from "@/components/pen/Marks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WhackAgent } from "@/components/toys/WhackAgent";
 import { videoGame } from "@/lib/structured-data";
@@ -22,45 +19,36 @@ export const metadata: Metadata = {
   twitter: { ...X_CARD, card: "summary_large_image", title: TITLE, description: WHACK.description, images: [COVER] },
 };
 
-/** Whack Your AI Agent: the game, how to play, and who made it. */
+/** Whack Your AI Agent: the game on its own screen, with how to play and credits below it. */
 export default function WhackPage() {
   return (
-    <Book active="work">
+    <main className="arcade">
       <JsonLd data={videoGame()} />
-      <section className="note play-head">
-        <a href="/#work" className="back hand">← back to the notebook</a>
-        <NoteHead {...note("work")} />
-        <h1 className="title">WHACK YOUR <Hl>AI AGENT</Hl></h1>
-        <p className="hand body narrow">
-          <b>{WHACK.subtitle}.</b> {WHACK.intro} A tiny game, free, <Mark kind="underline" color="var(--red)">right here in your browser</Mark>.
-        </p>
-      </section>
-
-      <section className="note play-game" aria-label={`${WHACK.title}, the game`}>
-        <p className="hand muted play-tip">Tip: turn your phone sideways for a bigger desk.</p>
+      <section className="arcade-screen" id="top">
+        <header className="arcade-bar">
+          <a href="/#work" className="arcade-link hand">← notebook</a>
+          <h1 className="arcade-title">WHACK YOUR <Hl>AI AGENT</Hl></h1>
+          <a href="#how-to-play" className="arcade-link hand">how to play</a>
+        </header>
         <WhackAgent />
-        <noscript><p className="hand muted">The game needs JavaScript. Turn it on and reload to play.</p></noscript>
+        <noscript><p className="hand arcade-link">The game needs JavaScript. Turn it on and reload to play.</p></noscript>
       </section>
 
-      <section className="note play-notes">
-        <h2 className="sub-title">HOW TO PLAY</h2>
-        <ol className="hand play-list">
+      <section id="how-to-play" className="arcade-about">
+        <h2 className="marker-sm">HOW TO PLAY</h2>
+        <p className="hand">{WHACK.intro}</p>
+        <ol className="hand">
           {WHACK.howTo.map((s) => <li key={s}>{s}</li>)}
         </ol>
-
-        <h2 className="sub-title">THE TOOLS</h2>
-        <p className="hand">Bigger tools pay more per whack but take longer to swing.</p>
-        <ul className="hand play-list">
-          {WHACK.tools.map((t, i) => <li key={t.name}><b>{i + 1}. {t.name}</b>: {t.unlock}</li>)}
-        </ul>
-
-        <h2 className="sub-title">MADE WITH</h2>
+        <h2 className="marker-sm">THE TOOLS</h2>
+        <p className="hand">{WHACK.tools.map((t) => `${t.name} (${t.unlock})`).join(" · ")}</p>
+        <h2 className="marker-sm">MADE WITH</h2>
         <p className="hand">{WHACK.credits}</p>
-        <Squiggle className="divider" />
         <p className="hand muted">
           Made by {ME.name}. Beat $100K? Tell me your time on <a href={ME.x}>X ({ME.xHandle})</a> or <a href={ME.instagram}>Instagram ({ME.handle})</a>.
+          {" "}<a href="#top">Back to the game ↑</a>
         </p>
       </section>
-    </Book>
+    </main>
   );
 }

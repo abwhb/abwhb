@@ -85,7 +85,7 @@ public/                 Photos (me.jpg, work/, media/thoughts/), logos, and game
 
 - **New words or data:** `content/`. Components read from it; don't hard-code copy that Abdul will want to change.
 - **A new home section:** add it to `SECTIONS` in `content/sections.ts`, build it in `components/sections/`, export it from the folder's `index.ts`, place it in `app/page.tsx`, and style it in `styles/sections/`. Its note number and tab follow from its position.
-- **A new page:** a route in `app/` wrapped in `<Book active="…">`, built from components; logic goes in `lib/`.
+- **A new page:** a route in `app/` wrapped in `<Book active="…">`, built from components; logic goes in `lib/`. The exception is a game under `/play`: it gets the whole screen on the desk (`.arcade` in `styles/play.css`), with how to play in a paper note below it.
 - **Something reused:** a component in the matching folder, exported from its `index.ts`.
 - **Styles:** the matching file in `styles/`. A new file needs an `@import` in `app/globals.css`; order matters (shared pieces before sections before pages).
 
