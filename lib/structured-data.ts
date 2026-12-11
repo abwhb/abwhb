@@ -2,6 +2,7 @@
 
 import { ME } from "@/content/profile";
 import { HELP } from "@/content/home";
+import { WHACK } from "@/content/games";
 import { SEO, SITE_URL } from "@/lib/site";
 import { type Thought, coverOf, publishedAt, titleOf, toPlainText } from "@/lib/thoughts";
 
@@ -57,5 +58,35 @@ export function blogPosting(post: Thought) {
     articleBody: toPlainText(post.markdown),
     author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: SAME_AS },
     isPartOf: { "@type": "Blog", name: "Thoughts", url: `${SITE_URL}/thoughts` },
+  };
+}
+
+/** Whack Your AI Agent: a free browser game, playable on its page. */
+export function videoGame() {
+  const url = `${SITE_URL}${WHACK.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "WebApplication"],
+    "@id": `${url}#game`,
+    name: `${WHACK.title}: ${WHACK.subtitle}`,
+    alternateName: WHACK.title,
+    description: WHACK.description,
+    url,
+    mainEntityOfPage: url,
+    image: `${SITE_URL}${WHACK.path}/cover.png`,
+    screenshot: `${SITE_URL}${WHACK.art.src}`,
+    datePublished: WHACK.released,
+    inLanguage: "en",
+    keywords: WHACK.keywords.join(", "),
+    genre: ["Clicker", "Casual", "Comedy"],
+    gamePlatform: "Web browser",
+    applicationCategory: "GameApplication",
+    operatingSystem: "Any (web browser)",
+    playMode: "SinglePlayer",
+    numberOfPlayers: { "@type": "QuantitativeValue", value: 1 },
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: SAME_AS },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
   };
 }

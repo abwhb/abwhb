@@ -1,7 +1,7 @@
 import { homeMarkdown } from "@/lib/llms";
 import { agentFrontMatter } from "@/lib/agents";
 
-// /index.md: the home page as Markdown. vercel.json serves it for "/" to agents that send Accept: text/markdown.
+// /index.md: the home page as Markdown. next.config.ts serves it for "/" to agents that send Accept: text/markdown.
 export const dynamic = "force-static";
 
 export function GET() {

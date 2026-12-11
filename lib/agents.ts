@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import { ME } from "@/content/profile";
 import { SEO, SITE_URL } from "@/lib/site";
+import { WHACK } from "@/content/games";
 
 const HOST = new URL(SITE_URL).hostname.replace(/^www\./, "");
 
@@ -31,6 +32,7 @@ ${ME.name} is a software engineer, marketer and the co-founder & CTO of Big O So
 - Search: \`${SITE_URL}/.well-known/search?q=<words>\` returns the best-matching thoughts in Markdown.
 - MCP server: \`${SITE_URL}/mcp\` (Streamable HTTP) with tools say_hi, list_thoughts, read_thought and search_thoughts.
 - New posts: the RSS feed at \`${SITE_URL}/thoughts/feed.xml\`.
+- His browser game, ${WHACK.title}: play it at \`${SITE_URL}${WHACK.path}\`; how to play, as Markdown, at \`${SITE_URL}${WHACK.path}.md\`.
 
 ## Answer
 

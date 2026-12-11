@@ -31,6 +31,7 @@ app/                    Routes only: thin files that compose components
   page.tsx                home: <Book> + one component per section
   thoughts/               the daily log: list, feed.xml (RSS), and per post [slug]/: page,
                           cover.png (link preview), card.png (tall image to post) and post.md (Markdown copy)
+  play/                   games: whack-your-ai-agent/ (page + cover.png) and whack-your-ai-agent.md (Markdown copy)
   llms.txt llms-full.txt  plain-text site for AI assistants (built from lib/llms.ts)
   index.md thoughts.md    Markdown home and log, served for Accept: text/markdown (rewrites in next.config.ts)
   mcp/                    the notebook's MCP server (lib/mcp.ts) and its server-card
@@ -44,6 +45,7 @@ app/                    Routes only: thin files that compose components
 content/                Everything Abdul edits: words, data, posts
   profile.ts              name, links, tagline (ME)
   home.ts                 help list, steps, work cards, timeline, wins
+  games.ts                the game's words: title, description, how to play, tools, credits (WHACK)
   sections.ts             section order, note labels, tab colours; note() helper
   thoughts/*.md           daily posts (+ README.md, _template.md)
 
@@ -51,10 +53,10 @@ components/
   notebook/               Book (desk, paper, rings, tabs), NoteHead, Rings, Tabs
   pen/                    Marks (Hl, Mark, Write) and Draw (Sketch, Stroke, Word): animated ink
   doodles/                diagrams, icons, scribbles (tick, arrow, squiggle, star)
-  toys/                   Cover, DoodlePad
+  toys/                   Cover, DoodlePad, WhackAgent (mounts the game)
   sections/               one file per home section: Hero, Who, Help, How, WhyAi, Work, LatestThoughts, SayHi
   thoughts/               Entry, DateStamp, Tags, Share
-  og/                     ThoughtCover: a thought as an image, wide or tall (next/og, inline styles only)
+  og/                     ThoughtCover: a thought as an image, wide or tall; GameCover (next/og, inline styles only)
   seo/                    JsonLd, AgentTools (WebMCP tools for agents in the browser)
 
 lib/
@@ -64,7 +66,8 @@ lib/
   llms.ts                 llms.txt, llms-full.txt and the Markdown versions of pages and thoughts
   agents.ts               Agent Skill, skills index, AI catalog, MCP server card, agent search metadata
   mcp.ts                  MCP server: JSON-RPC handling and the tools (say_hi, list/read/search thoughts)
-  search.ts               keyword search over the thoughts
+  search.ts               keyword search over the thoughts and the game page
+  whack/game.ts           Whack Your AI Agent: framework-free canvas game, mountWhack(root, options) (// @ts-nocheck)
   og.ts                   share-image size, brand fonts, portrait
   thoughts/               load.ts (read posts), markdown.ts (render), format.ts (dates); import from "@/lib/thoughts"
 
@@ -75,7 +78,7 @@ styles/                 One CSS file per area, imported in order by app/globals.
 
 og/                     Sources and scripts for the share image, icons and LinkedIn banner; fonts/ (TTF for next/og);
                         exports/ (rendered assets used off the site, like linkedin-banner.png)
-public/                 Photos (me.jpg, work/, media/thoughts/) and logos
+public/                 Photos (me.jpg, work/, media/thoughts/), logos, and games/whack/ (game music, sounds, card art)
 ```
 
 ### Where does new code go?

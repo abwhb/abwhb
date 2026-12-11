@@ -1,0 +1,15 @@
+/* /play pages · a game on the notebook page */
+.play-head .body { margin-bottom: var(--lh); }
+.play-game { padding-top: 0; }
+.whack { min-height: 420px; }
+.play-tip { display: none; }
+.play-list { margin: 0 0 var(--lh); padding-left: 1.4em; }
+.play-list li { margin: 0; }
+@media (max-width: 600px) {
+  /* on phones the game takes the page's full width, over the margin */
+  .play-game { margin: 0 -12px 0 calc(-1 * var(--ml) + 4px); }
+  .whack { min-height: 260px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .play-tip { display: block; text-align: center; font-size: 17px; }
+}

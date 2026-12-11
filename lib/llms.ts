@@ -3,6 +3,7 @@
 
 import { ME } from "@/content/profile";
 import { HELP, STEPS, TIMELINE, WINS } from "@/content/home";
+import { WHACK } from "@/content/games";
 import { SEO, SITE_URL } from "@/lib/site";
 import { getThoughts, longDate, titleOf, type Thought } from "@/lib/thoughts";
 
@@ -34,6 +35,39 @@ ${absolute(t.markdown)}
 `;
 }
 
+const gameUrl = `${SITE_URL}${WHACK.path}`;
+/** Where the Markdown copy of the game's page lives. */
+export const gameMarkdownUrl = `${WHACK.path}.md`;
+
+/** /play/whack-your-ai-agent.md: the game's page as Markdown. */
+export function gameMarkdown() {
+  return `# ${WHACK.title}: ${WHACK.subtitle}
+
+A free browser game by ${ME.name} (${ME.handle}) · released ${WHACK.released}
+Play it: ${gameUrl}
+
+${WHACK.description}
+
+${WHACK.intro}
+
+## How to play
+
+${WHACK.howTo.map((s, i) => `${i + 1}. ${s}`).join("\n")}
+
+## The tools
+
+Bigger tools pay more per whack but take longer to swing.
+
+${WHACK.tools.map((t, i) => `${i + 1}. **${t.name}**: ${t.unlock}`).join("\n")}
+
+## Made with
+
+${WHACK.credits}
+
+Runs in any modern browser on desktop or phone. No sign-up, no download.
+`;
+}
+
 /** /llms.txt: who Abdul is and an index of everything worth reading. */
 export function llmsIndex() {
   const posts = getThoughts();
@@ -49,6 +83,10 @@ ${LINKS}
 
 - [Home](${SITE_URL}/): who ${ME.name} is, what he helps with, how he works and what he has built
 - [Full profile and every thought in one file](${SITE_URL}/llms-full.txt)
+
+## Things he made
+
+- [${WHACK.title}: ${WHACK.subtitle}](${SITE_URL}${gameMarkdownUrl}): a free browser game. ${WHACK.intro} Play it at ${gameUrl}
 
 ## Thoughts
 
@@ -87,7 +125,11 @@ ${TIMELINE.map((t) => `- ${t.when}: ${t.role}, ${t.where}. ${t.what}`).join("\n"
 
 ## Wins
 
-${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}`;
+${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}
+
+## Things he made
+
+- [${WHACK.title}: ${WHACK.subtitle}](${gameUrl}) (${WHACK.released}): ${WHACK.description}`;
 }
 
 const thoughtList = (posts: Thought[]) =>

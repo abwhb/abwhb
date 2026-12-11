@@ -1,5 +1,9 @@
-// Keyword search over the thoughts, for agents: /.well-known/search and the MCP server's search_thoughts.
+// Keyword search over the thoughts (and the site's other pages), for agents: /.well-known/search
+// and the MCP server's search_thoughts.
 
+import { WHACK } from "@/content/games";
+import { gameMarkdownUrl } from "@/lib/llms";
+import { SITE_URL } from "@/lib/site";
 import { getThoughts, titleOf, toPlainText, type Thought } from "@/lib/thoughts";
 
 export type SearchHit = { post: Thought; score: number; snippet: string };
@@ -47,4 +51,25 @@ export function searchThoughts(query: string, limit = 10): SearchHit[] {
     .map(({ post, raw }) => ({ post, score: raw / top, snippet: snippetOf(prose(post), words) }))
     .filter((h) => h.score >= 0.05); // drop passing mentions
 
+}
+
+export type PageHit = { title: string; url: string; markdownUrl: string; snippet: string };
+
+/** Pages that aren't thoughts (for now, the game), as searchable text. */
+const PAGES = () => [{
+  title: `${WHACK.title}: ${WHACK.subtitle}`,
+  url: `${SITE_URL}${WHACK.path}`,
+  markdownUrl: `${SITE_URL}${gameMarkdownUrl}`,
+  head: `${WHACK.title} ${WHACK.subtitle} game ${WHACK.keywords.join(" ")}`.toLowerCase(),
+  text: [WHACK.description, WHACK.intro, "How to play:", ...WHACK.howTo, "The tools:", ...WHACK.tools.map((t) => `${t.name}, ${t.unlock}.`), WHACK.credits].join(" "),
+}];
+
+/** Other pages that match every word of the query, with a snippet. */
+export function searchPages(query: string): PageHit[] {
+  const words = terms(query);
+  if (!words.length) return [];
+  return PAGES().filter((p) => {
+    const text = `${p.head} ${p.text.toLowerCase()}`;
+    return words.every((w) => text.includes(w));
+  }).map(({ title, url, markdownUrl, text }) => ({ title, url, markdownUrl, snippet: snippetOf(text, words) }));
 }

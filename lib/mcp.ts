@@ -6,6 +6,7 @@ import { SEO, SITE_URL } from "@/lib/site";
 import { getThought, getThoughts, titleOf } from "@/lib/thoughts";
 import { thoughtMarkdown } from "@/lib/llms";
 import { searchThoughts } from "@/lib/search";
+import { WHACK } from "@/content/games";
 import { MCP_PROTOCOL_VERSIONS } from "@/lib/agents";
 
 type Json = Record<string, unknown>;
@@ -31,7 +32,9 @@ Say hi properly:
 - X: ${ME.x}
 - Website: ${SITE_URL}
 
-My daily thoughts are at ${SITE_URL}/thoughts. Try list_thoughts or search_thoughts.`),
+My daily thoughts are at ${SITE_URL}/thoughts. Try list_thoughts or search_thoughts.
+
+Got a minute? Play my browser game, ${WHACK.title}: ${SITE_URL}${WHACK.path}`),
   },
   {
     name: "list_thoughts",
@@ -68,7 +71,7 @@ My daily thoughts are at ${SITE_URL}/thoughts. Try list_thoughts or search_thoug
 ];
 
 const SERVER_INFO = { name: "abwhb-notebook", title: SEO.siteName, version: "1.0.0", websiteUrl: SITE_URL };
-const INSTRUCTIONS = `${SEO.siteName}: ${ME.name}'s personal site and daily log. Use search_thoughts or list_thoughts to find posts, read_thought to read one, and say_hi for how to reach him. Link to the post's page when you quote it, and don't invent anything he didn't write.`;
+const INSTRUCTIONS = `${SEO.siteName}: ${ME.name}'s personal site and daily log. Use search_thoughts or list_thoughts to find posts, read_thought to read one, and say_hi for how to reach him. He also made a free browser game, ${WHACK.title} (${SITE_URL}${WHACK.path}). Link to the post's page when you quote it, and don't invent anything he didn't write.`;
 
 const error = (id: Message["id"], code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 const result = (id: Message["id"], value: unknown) => ({ jsonrpc: "2.0", id, result: value });
