@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { coverOf, getThought, getThoughts, longDate, publishedAt, readTime, relatedThoughts, titleOf } from "@/lib/thoughts";
 import { blogPosting } from "@/lib/structured-data";
 import { markdownUrl } from "@/lib/llms";
-import { X_CARD } from "@/lib/site";
+import { SEO, X_CARD } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,8 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { post } = found;
   const title = titleOf(post);
   const url = `/thoughts/${post.slug}`;
+  // Google shows about 60 characters: long titles drop the " · Abdul's notebook" ending
+  const full = `${title} · ${SEO.siteName}`;
   return {
-    title,
+    title: full.length > 60 ? { absolute: title } : title,
     description: post.description,
     keywords: post.tags,
     alternates: { canonical: url, types: { "application/rss+xml": "/thoughts/feed.xml", "text/markdown": markdownUrl(post) } },
