@@ -30,9 +30,9 @@ export function Stroke({ d, c = INK, w = 3.2, at = 0, dur = 0.7, fill }: { d: st
   return (
     <motion.path
       d={d} stroke={c} strokeWidth={w} fill={fill ?? "none"}
-      initial={still ? false : { pathLength: 0, opacity: 0 }}
+      initial={{ pathLength: 0, opacity: 0 }}
       animate={on || still ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
-      transition={{ pathLength: { duration: dur, delay: at, ease: [0.45, 0, 0.3, 1] }, opacity: { duration: 0.01, delay: at } }}
+      transition={still ? { duration: 0 } : { pathLength: { duration: dur, delay: at, ease: [0.45, 0, 0.3, 1] }, opacity: { duration: 0.01, delay: at } }}
     />
   );
 }
@@ -47,9 +47,9 @@ export function Word({ x, y, children, c = INK, size = 22, at = 0, font = "marke
     <motion.text
       x={x} y={y} fill={c} fontSize={size} textAnchor={anchor}
       style={{ fontFamily: font === "marker" ? "var(--font-marker)" : "var(--font-hand)", fontWeight: font === "hand" ? 700 : 400 }}
-      initial={still ? false : { opacity: 0, scale: 0.6 }}
+      initial={{ opacity: 0, scale: 0.6 }}
       animate={on || still ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
-      transition={{ delay: at, type: "spring", stiffness: 320, damping: 16 }}
+      transition={still ? { duration: 0 } : { delay: at, type: "spring", stiffness: 320, damping: 16 }}
     >
       {children}
     </motion.text>

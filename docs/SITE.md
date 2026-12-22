@@ -19,7 +19,8 @@ Everything you'd normally edit is in [`content/`](../content):
 | File | What's in it |
 |---|---|
 | `content/profile.ts` | Name, handle, email, links, tagline, intro line, the sticky-note facts |
-| `content/home.ts` | "What I help with", the four steps, work cards, timeline, wins |
+| `content/home.ts` | "What I help with", the four steps, timeline, wins |
+| `content/projects.ts` | Project order, categories, descriptions, search terms and public links |
 | `content/sections.ts` | The sections in order, their note labels and tab colours |
 | `content/games.ts` | The game page's words: description, how to play, tools, credits |
 | `content/thoughts/` | Daily posts (see its [README](../content/thoughts/README.md)) |
@@ -28,7 +29,7 @@ Section titles and paragraphs are in `components/sections/`, one file per sectio
 
 ## The game
 
-Whack Your AI Agent lives at `/play/whack-your-ai-agent`, linked from the first work card. It has its own full-screen view, and the game picks a layout from the screen: on a computer, the whole scene with its toolbar; on a phone held upright, a closer scene with big tool buttons and a WHACK button under it; on a phone held sideways, the stats beside the scene. The mute button in the top bar (or the M key) silences everything; the setting is remembered. The game itself is `lib/whack/game.ts` (plain JavaScript, no build step); its music, sounds and card art are in `public/games/whack/`. To tune it, edit `TOOLS` (pay, cooldown, unlock), `TIERS` and `burnRate()` (how fast it burns), `MILES` (milestones) and the joke lists (`IDLE`, `SPEND`, `CHEER`, `WORRY`, `PRODUCTS`) in that file. If you change a tool's name or unlock amount, change it in `content/games.ts` too, so the page, llms.txt and the Markdown copy match.
+Whack Your AI Agent lives at `/play/whack-your-ai-agent`, linked from Games in the Work section. It has its own full-screen view, and the game picks a layout from the screen: on a computer, the whole scene with its toolbar; on a phone held upright, a closer scene with big tool buttons and a WHACK button under it; on a phone held sideways, the stats beside the scene. The mute button in the top bar (or the M key) silences everything; the setting is remembered. The game itself is `lib/whack/game.ts` (plain JavaScript, no build step); its music, sounds and card art are in `public/games/whack/`. To tune it, edit `TOOLS` (pay, cooldown, unlock), `TIERS` and `burnRate()` (how fast it burns), `MILES` (milestones) and the joke lists (`IDLE`, `SPEND`, `CHEER`, `WORRY`, `PRODUCTS`) in that file. If you change a tool's name or unlock amount, change it in `content/games.ts` too, so the page, llms.txt and the Markdown copy match.
 
 ## Post a thought
 
@@ -37,7 +38,7 @@ Add a Markdown file to `content/thoughts/` and commit to `main`. The full guide 
 ## Swap in real stuff
 
 - **Your photo:** replace `public/me.jpg` (4:5). Re-render the share image afterwards (below).
-- **Work cards:** edit `WORK` in `content/home.ts`. Images go in `public/work/`.
+- Edit `PROJECTS` in `content/projects.ts` to change the Work index. The first eight projects form the opening spread. Add a screenshot at `public/work/{id}.webp` (ideally 8∶5). For a second view, supply `{id}-detail.webp` and set `detail` to a short caption. Only use public links and screenshots. The game, reels and pen drawing reuse the original artwork.
 
 ## Add a section to the home page
 

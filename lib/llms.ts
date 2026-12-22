@@ -3,6 +3,7 @@
 
 import { ME } from "@/content/profile";
 import { HELP, STEPS, TIMELINE, WINS } from "@/content/home";
+import { PROJECTS } from "@/content/projects";
 import { WHACK } from "@/content/games";
 import { SEO, SITE_URL } from "@/lib/site";
 import { getThoughts, longDate, titleOf, type Thought } from "@/lib/thoughts";
@@ -129,9 +130,12 @@ ${TIMELINE.map((t) => `- ${t.when}: ${t.role}, ${t.where}. ${t.what}`).join("\n"
 
 ${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}
 
-## Things he made
+## Personal and team projects
 
-- [${WHACK.title}: ${WHACK.subtitle}](${gameUrl}) (${WHACK.released}): ${WHACK.description}`;
+${PROJECTS.map(({ title, note, href }) => {
+  const link = href ? `[${title}](${new URL(href, SITE_URL).href})` : title;
+  return `- ${link} · ${note}`;
+}).join("\n")}`;
 }
 
 const thoughtList = (posts: Thought[]) =>

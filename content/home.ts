@@ -15,14 +15,6 @@ export const STEPS = [
   { n: "4", t: "Ship production-ready", s: "Tested, monitored, documented. Software people rely on, not a prototype." },
 ];
 
-// Your work. Add images to /public/work and set `img`.
-export const WORK = [
-  { kind: "game", title: "Whack Your AI Agent", note: "a tiny browser game: whack it to ship, reach $100K", href: "/play/whack-your-ai-agent", tilt: -3, tape: "yellow" },
-  { kind: "reels", title: "Notebook Reels", note: "AI, code & marketing, one page at a time", href: "https://instagram.com/ab_whb", tilt: 2.5, tape: "blue" },
-  { kind: "bigosoft", title: "Bigosoft", note: "my company: 20+ engineers building for clients worldwide", href: "https://bigosoft.us", tilt: -1.5, tape: "pink" },
-  { kind: "agents", title: "AI agent skills", note: "ad management & more, write-up coming", href: "", tilt: 3, tape: "green" },
-] as const;
-
 // Where I've been (from LinkedIn). Newest first.
 export const TIMELINE = [
   { when: "2021 → now", role: "Co-founder & CTO", where: "Big O Soft", what: "Leading 20+ engineers building ecommerce, CRM, ERP and custom systems for clients around the world." },

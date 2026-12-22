@@ -17,9 +17,9 @@ export function Hl({ children, delay = 0.15, color = "var(--yel)" }: { children:
     <motion.span
       ref={ref} className="hl"
       style={{ backgroundImage: `linear-gradient(${color}, ${color})` }}
-      initial={still ? false : { backgroundSize: "0% 62%" }}
+      initial={{ backgroundSize: "0% 62%" }}
       animate={{ backgroundSize: on ? "100% 62%" : "0% 62%" }}
-      transition={{ duration: 0.6, delay, ease: [0.6, 0, 0.2, 1] }}
+      transition={still ? { duration: 0 } : { duration: 0.6, delay, ease: [0.6, 0, 0.2, 1] }}
     >
       {children}
     </motion.span>
@@ -47,16 +47,16 @@ export function Mark({ children, kind = "circle", color = "var(--red)", delay = 
         <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden fill="none">
           <motion.path
             d={D[kind]} stroke={color} strokeWidth={width} vectorEffect="non-scaling-stroke" strokeLinecap="round"
-            initial={still ? false : { pathLength: 0 }} animate={{ pathLength: on ? 1 : 0 }}
-            transition={{ duration: 0.75, delay, ease: [0.5, 0, 0.3, 1] }}
+            initial={{ pathLength: 0 }} animate={{ pathLength: on ? 1 : 0 }}
+            transition={still ? { duration: 0 } : { duration: 0.75, delay, ease: [0.5, 0, 0.3, 1] }}
           />
         </svg>
       ) : (
         // straight-ish marks: reveal with a sweep (dash-drawing glitches with non-scaling strokes)
         <motion.svg
           viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden fill="none"
-          initial={still ? false : { clipPath: "inset(0% 100% 0% 0%)" }} animate={{ clipPath: on ? "inset(0% 0% 0% 0%)" : "inset(0% 100% 0% 0%)" }}
-          transition={{ duration: kind === "scribble" ? 0.6 : 0.5, delay, ease: [0.5, 0, 0.3, 1] }}
+          initial={{ clipPath: "inset(0% 100% 0% 0%)" }} animate={{ clipPath: on ? "inset(0% 0% 0% 0%)" : "inset(0% 100% 0% 0%)" }}
+          transition={still ? { duration: 0 } : { duration: kind === "scribble" ? 0.6 : 0.5, delay, ease: [0.5, 0, 0.3, 1] }}
         >
           <path d={D[kind]} stroke={color} strokeWidth={width} vectorEffect="non-scaling-stroke" strokeLinecap="round" />
         </motion.svg>
@@ -78,9 +78,9 @@ export function Write({ children, delay = 0, dur = 0.9, as: Tag = "span", classN
     <span ref={ref} className="write-wrap">
       <M
         className={`write ${className ?? ""}`}
-        initial={still ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
+        initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
         animate={{ clipPath: on || still ? "inset(0% 0% 0% 0%)" : "inset(0% 100% 0% 0%)" }}
-        transition={{ duration: dur, delay, ease: [0.3, 0, 0.4, 1] }}
+        transition={still ? { duration: 0 } : { duration: dur, delay, ease: [0.3, 0, 0.4, 1] }}
       >
         {children}
       </M>

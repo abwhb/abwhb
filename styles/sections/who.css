@@ -7,7 +7,13 @@
 .aside-row { display: flex; align-items: flex-start; gap: 6px; margin-top: -6px; }
 .m-arrow { width: 70px; flex: none; }
 @media (max-width: 900px) {
-  .two-col { grid-template-columns: 1fr; gap: 0; }
+  .two-col { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .margin-note { display: flex; align-items: center; gap: 10px; }
   .bulb { width: 130px; }
+}
+@media (max-width: 420px) {
+  .margin-note { flex-wrap: wrap; }
+  .bulb { width: 35%; }
+  .m-arrow { width: 35px; }
+  .aside-row .hand { font-size: 16px; line-height: 1.4; }
 }

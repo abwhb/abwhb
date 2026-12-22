@@ -90,7 +90,8 @@ export function arrow(x1: number, y1: number, x2: number, y2: number, bend = 30,
   const ang = Math.atan2(y2 - c[1], x2 - c[0]);
   const h1: Pt = [x2 - head * Math.cos(ang - 0.5), y2 - head * Math.sin(ang - 0.5)];
   const h2: Pt = [x2 - head * Math.cos(ang + 0.5), y2 - head * Math.sin(ang + 0.5)];
-  return `${shaft} ${line(h1[0], h1[1], x2, y2, 0.5)} ${line(x2, y2, h2[0], h2[1], 0.5)}`;
+  // Round before seeding the wobble. Trig can differ in the last digit across engines.
+  return `${shaft} ${line(r2(h1[0]), r2(h1[1]), x2, y2, 0.5)} ${line(x2, y2, r2(h2[0]), r2(h2[1]), 0.5)}`;
 }
 
 /** Zig-zag scribble underline. */
