@@ -16,6 +16,7 @@ Short notes, posted most days, on what I'm building, learning and noticing. Each
    ```
 
    - `title`: leave it out for a quick untitled note; it shows by date.
+   - An optional `searchTitle` gives a long or cryptic headline a clearer browser title while keeping the original on the page and share card.
    - `tags`: a few lowercase words.
    - `description: …`: optional, about 150 characters for Google results and link previews. Worth writing for longer posts; without it, the first lines are used.
    - `highlight: the distraction`: optional, which words of the title get the yellow highlighter on the share image. Without it, the last word or two.

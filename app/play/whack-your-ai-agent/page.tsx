@@ -53,7 +53,7 @@ export default function WhackPage() {
         {story && <p className="hand">More about it in the daily log: <a href={`/thoughts/${story.slug}`}>{titleOf(story)}</a>.</p>}
         <p className="hand muted">
           Made by {ME.name}. Beat $100K? Tell me your time on <a href={ME.x}>X ({ME.xHandle})</a> or <a href={ME.instagram}>Instagram ({ME.handle})</a>.
-          {" "}<a href="#top">Back to the game ↑</a>
+          {" "}<a href="/work#games">More games</a> · <a href="#top">Back to the game ↑</a>
         </p>
       </section>
     </main>

@@ -166,3 +166,7 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 @media (max-width: 520px) {
   .wins .sticky { width: 100%; }
 }
+
+@media (scripting: none) {
+  .portfolio { display: none; }
+}

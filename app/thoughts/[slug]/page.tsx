@@ -25,9 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = titleOf(post);
   const url = `/thoughts/${post.slug}`;
   // Google shows about 60 characters: long titles drop the " · Abdul's notebook" ending
-  const full = `${title} · ${SEO.siteName}`;
+  const searchTitle = post.searchTitle ?? title;
+  const full = `${searchTitle} · ${SEO.siteName}`;
   return {
-    title: full.length > 60 ? { absolute: title } : title,
+    title: full.length > 60 ? { absolute: searchTitle } : searchTitle,
     description: post.description,
     keywords: post.tags,
     alternates: { canonical: url, types: { "application/rss+xml": "/thoughts/feed.xml", "text/markdown": markdownUrl(post) } },

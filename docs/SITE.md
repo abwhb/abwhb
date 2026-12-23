@@ -20,6 +20,7 @@ Everything you'd normally edit is in [`content/`](../content):
 |---|---|
 | `content/profile.ts` | Name, handle, email, links, tagline, intro line, the sticky-note facts |
 | `content/home.ts` | "What I help with", the four steps, timeline, wins |
+| `content/work.ts` | Project notes, related projects and image descriptions |
 | `content/projects.ts` | Project order, categories, descriptions, search terms and public links |
 | `content/sections.ts` | The sections in order, their note labels and tab colours |
 | `content/games.ts` | The game page's words: description, how to play, tools, credits |
@@ -57,7 +58,8 @@ node og/render.mjs && python3 og/icons.py
 
 ## SEO
 
-- Title, description and share text: `lib/site.ts`.
+- Edit the home page title, description and share text in `lib/site.ts`.
+- Every entry in `content/projects.ts` appears on `/work` and in its Markdown copy. Keep the project ID stable so saved links still work. To add a project page at `/work/<id>`, add a note under that ID in `content/work.ts`. Include one concrete design decision, descriptive image text and a related note ID. The gallery, index, sitemap and search endpoint pick it up on the next build.
 - `robots.txt`, `sitemap.xml`, the RSS feed and the manifest are generated on build.
 - Each thought gets its own share image (`/thoughts/<slug>/cover.png`), a tall image to post (`/thoughts/<slug>/card.png`), both drawn in `components/og/ThoughtCover.tsx`, and a Markdown copy (`/thoughts/<slug>/post.md`).
 - For AI assistants: `/llms.txt` (who you are and a list of every thought) and `/llms-full.txt` (everything in one file), built from `lib/llms.ts`. `robots.txt` welcomes the AI crawlers by name.

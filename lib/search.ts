@@ -1,6 +1,7 @@
 // Keyword search over the thoughts (and the site's other pages), for agents: /.well-known/search
 // and the MCP server's search_thoughts.
 
+import { findNote, workIndex, workPath } from "@/content/work";
 import { WHACK } from "@/content/games";
 import { gameMarkdownUrl } from "@/lib/llms";
 import { SITE_URL } from "@/lib/site";
@@ -55,21 +56,36 @@ export function searchThoughts(query: string, limit = 10): SearchHit[] {
 
 export type PageHit = { title: string; url: string; markdownUrl: string; snippet: string };
 
-/** Pages that aren't thoughts (for now, the game), as searchable text. */
+/** The game, project notes and individual index entries as searchable text. */
 const PAGES = () => [{
   title: `${WHACK.title}: ${WHACK.subtitle}`,
   url: `${SITE_URL}${WHACK.path}`,
   markdownUrl: `${SITE_URL}${gameMarkdownUrl}`,
   head: `${WHACK.title} ${WHACK.subtitle} game ${WHACK.keywords.join(" ")}`.toLowerCase(),
   text: [WHACK.description, WHACK.intro, "How to play:", ...WHACK.howTo, "The tools:", ...WHACK.tools.map((t) => `${t.name}, ${t.unlock}.`), WHACK.credits].join(" "),
-}];
+}, ...workIndex.filter((project) => project.href !== WHACK.path).map((project) => {
+  const entry = findNote(project.id);
+  return {
+    title: project.title,
+    url: SITE_URL + workPath(project),
+    markdownUrl: SITE_URL + (entry ? entry.path + "/note.md" : "/work.md"),
+    head: [project.title, project.category, project.keywords, entry?.subject].join(" ").toLowerCase(),
+    text: [project.note, entry?.intro, entry?.paragraph].filter(Boolean).join(" "),
+  };
+})];
 
-/** Other pages that match every word of the query, with a snippet. */
+const compact = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+/** Match all significant words or a compact name such as GrapheneX or H&H. */
 export function searchPages(query: string): PageHit[] {
   const words = terms(query);
-  if (!words.length) return [];
+  const name = compact(query);
   return PAGES().filter((p) => {
+    if (name.length >= 2 && (compact(p.title) === name || p.head.split(/\s+/).some((part) => compact(part) === name))) return true;
     const text = `${p.head} ${p.text.toLowerCase()}`;
-    return words.every((w) => text.includes(w));
-  }).map(({ title, url, markdownUrl, text }) => ({ title, url, markdownUrl, snippet: snippetOf(text, words) }));
+    return words.length > 0 && words.every((w) => text.includes(w));
+  }).map(({ title, url, markdownUrl, text }) => ({
+    title, url, markdownUrl,
+    snippet: words.some((word) => text.toLowerCase().includes(word)) ? snippetOf(text, words) : text.split(". ")[0],
+  }));
 }

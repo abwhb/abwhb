@@ -50,3 +50,9 @@
   .arcade-link { font-size: 15px; }
   .arcade-mute { min-height: 34px; padding: 2px 10px 2px 6px; font-size: 13px; }
 }
+
+@media (scripting: none) {
+  .arcade-screen { min-height: 0; height: auto; }
+  .arcade-screen noscript .arcade-link { white-space: normal; }
+  .arcade-mute, .whack { display: none; }
+}

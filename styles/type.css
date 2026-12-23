@@ -19,3 +19,10 @@
   .hand { font-size: 19px; }
 }
 .write-wrap { display: inline; }
+
+/* Motion starts with the pen at the left edge. Readers without scripts get the finished page. */
+@media (scripting: none) {
+  .write, .mark svg { clip-path: none !important; }
+  .mark path { stroke-dasharray: none !important; }
+  .hl { background-size: 100% 62% !important; }
+}

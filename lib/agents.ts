@@ -27,9 +27,10 @@ ${ME.name} is a software engineer, marketer and the co-founder & CTO of Big O So
 ## Read
 
 - \`${SITE_URL}/llms.txt\`: who he is, plus an index of every thought with a one-line summary. Start here.
+- \`${SITE_URL}/work.md\`: project index and links to individual project notes.
 - \`${SITE_URL}/llms-full.txt\`: his full profile and the full text of every thought in one file.
 - Any page as Markdown: request it with the header \`Accept: text/markdown\`, or add \`/post.md\` to a thought's address (\`${SITE_URL}/thoughts/<slug>/post.md\`).
-- Search: \`${SITE_URL}/.well-known/search?q=<words>\` returns the best-matching thoughts in Markdown.
+- Search: \`${SITE_URL}/.well-known/search?q=<words>\` returns matching thoughts and projects in Markdown.
 - MCP server: \`${SITE_URL}/mcp\` (Streamable HTTP) with tools say_hi, list_thoughts, read_thought and search_thoughts.
 - New posts: the RSS feed at \`${SITE_URL}/thoughts/feed.xml\`.
 - His browser game, ${WHACK.title}: play it at \`${SITE_URL}${WHACK.path}\`; how to play, as Markdown, at \`${SITE_URL}${WHACK.path}.md\`.
@@ -107,6 +108,15 @@ export function aiCatalog() {
         ],
       },
       {
+        identifier: urn("work", "doc"),
+        displayName: "Abdul’s project index",
+        type: "text/markdown",
+        url: `${SITE_URL}/work.md`,
+        description: "Websites, apps and games with links to project notes and the products.",
+        tags: ["portfolio", "software", "ecommerce", "games"],
+        representativeQueries: ["Which Shopify projects has Abdul worked on?", "What Mac apps has Abdul built?"],
+      },
+      {
         identifier: urn("thoughts", "feed"),
         displayName: "Thoughts: the daily log (RSS)",
         type: "application/rss+xml",
@@ -124,7 +134,7 @@ export function aiCatalog() {
 
 /** The site's search endpoint for agents (Search for Agents), advertised in <head> and in Markdown front matter. */
 export const AGENT_SEARCH = {
-  instructions: `Use this search API to find ${ME.name}'s thoughts with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.`,
+  instructions: `Use this search API to find ${ME.name}'s thoughts and portfolio projects with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.`,
   endpoint: `${SITE_URL}/.well-known/search?q={query}`,
   method: "GET",
   documentation: `${SITE_URL}/llms.txt`,

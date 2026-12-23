@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/", has: WANTS_MARKDOWN, destination: "/index.md" },
+        { source: "/work", has: WANTS_MARKDOWN, destination: "/work.md" },
+        { source: "/work/:slug([a-z0-9-]+)", has: WANTS_MARKDOWN, destination: "/work/:slug/note.md" },
         { source: "/thoughts", has: WANTS_MARKDOWN, destination: "/thoughts.md" },
         { source: "/thoughts/:slug", has: WANTS_MARKDOWN, destination: "/thoughts/:slug/post.md" },
         { source: "/play/whack-your-ai-agent", has: WANTS_MARKDOWN, destination: "/play/whack-your-ai-agent.md" },
@@ -47,12 +49,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/", headers: [{ key: "Link", value: AGENT_LINKS }, VARY] },
+      { source: "/work", headers: [VARY] },
+      { source: "/work/:slug([a-z0-9-]+)", headers: [VARY] },
+      { source: "/work/:slug/note.md", headers: [NOINDEX] },
       { source: "/thoughts", headers: [VARY] },
       { source: "/thoughts/:slug", headers: [VARY] },
       { source: "/thoughts/:slug/post.md", headers: [NOINDEX] },
       { source: "/play/whack-your-ai-agent", headers: [VARY] },
       { source: "/play/whack-your-ai-agent.md", headers: [NOINDEX] },
-      { source: "/:file(index|thoughts).md", headers: [NOINDEX] },
+      { source: "/:file(index|thoughts|work).md", headers: [NOINDEX] },
       { source: "/.well-known/:path*", headers: [CORS] },
       { source: "/:file(llms|llms-full).txt", headers: [CORS] },
     ];

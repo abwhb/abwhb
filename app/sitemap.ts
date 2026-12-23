@@ -2,15 +2,20 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getThoughts } from "@/lib/thoughts";
 import { WHACK } from "@/content/games";
+import { projectNotes, workImages, workIndex } from "@/content/work";
 
 export const dynamic = "force-static";
+
+const images = (paths: string[]) => paths.map((path) => SITE_URL + path);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getThoughts();
   return [
-    { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1, images: [`${SITE_URL}/me.jpg`] },
-    { url: `${SITE_URL}/thoughts`, lastModified: posts[0] ? new Date(posts[0].date) : new Date(), changeFrequency: "daily", priority: 0.8 },
-    { url: `${SITE_URL}${WHACK.path}`, lastModified: new Date(WHACK.released), changeFrequency: "monthly", priority: 0.7, images: [`${SITE_URL}${WHACK.art.src}`] },
-    ...posts.map((t) => ({ url: `${SITE_URL}/thoughts/${t.slug}`, lastModified: new Date(t.date), changeFrequency: "yearly" as const, priority: 0.6 })),
+    { url: `${SITE_URL}/`, images: images(["/me.jpg"]) },
+    { url: `${SITE_URL}/work`, images: images(workIndex.flatMap((p) => workImages(p).slice(0, 1))) },
+    ...projectNotes.map((entry) => ({ url: SITE_URL + entry.path, images: images(workImages(entry)) })),
+    { url: `${SITE_URL}/thoughts`, lastModified: posts[0]?.date },
+    { url: SITE_URL + WHACK.path, images: images([WHACK.art.src]) },
+    ...posts.map((post) => ({ url: `${SITE_URL}/thoughts/${post.slug}`, lastModified: post.date, images: images([`/thoughts/${post.slug}/cover.png`]) })),
   ];
 }

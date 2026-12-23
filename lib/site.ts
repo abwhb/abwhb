@@ -16,10 +16,10 @@ export const GTM_ID = "GTM-MPZ87NRL";
 export const SEO = {
   siteName: "Abdul's notebook",
   // ~60 characters: what shows as the blue link in Google and the browser tab.
-  title: `${ME.name} (${ME.handle}) · Engineer, Marketer & CTO of Big O Soft`,
+  title: `${ME.githubName} (${ME.handle}) · Software Engineer & Big O Soft CTO`,
   // ~155 characters: the grey snippet under the link in Google.
   description:
-    "Software engineer, marketer and co-founder & CTO of Big O Soft in Istanbul. I turn messy problems into production software, internal tools and AI agent skills.",
+    "Abdul is a software engineer, marketer and co-founder of Big O Soft in Istanbul. Explore his Shopify stores, apps, games and notes on building with AI.",
   // Shorter copy for link previews (WhatsApp, LinkedIn, X, Slack).
   shareTitle: `Hi, I'm ${ME.name}. Engineer. Marketer. Curious about everything.`,
   shareDescription:

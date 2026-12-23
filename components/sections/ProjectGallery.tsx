@@ -31,7 +31,7 @@ function ProjectLink({ project }: { project: Project }) {
 }
 
 /** Browse the work as a numbered index or a sheet of prints. */
-export function ProjectGallery() {
+export function ProjectGallery({ notes }: { notes: Record<string, string> }) {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const [query, setQuery] = useState("");
   const [grid, setGrid] = useState(false);
@@ -153,6 +153,8 @@ export function ProjectGallery() {
                   {detail ? "← back to cover" : `see ${project.detail} →`}
                 </button>}
                 <ProjectLink project={project} />
+                {notes[project.id] && <a className="project-link" href={notes[project.id]}
+                  aria-label={`Read the ${project.title} project note`}>read note →</a>}
               </div>
               <div className="project-pages">
                 <button type="button" disabled={result.length < 2} onClick={() => step(-1)} aria-label="Previous project">← prev</button>

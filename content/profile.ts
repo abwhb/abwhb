@@ -2,6 +2,8 @@
 
 export const ME = {
   name: "Abdul",
+  githubName: "Abdulwahab",
+  github: "https://github.com/abwhb",
   handle: "@ab_whb",
   email: "init@abwhb.com",
   instagram: "https://instagram.com/ab_whb",

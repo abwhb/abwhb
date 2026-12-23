@@ -3,6 +3,8 @@
 
 import { ME } from "@/content/profile";
 import { HELP, STEPS, TIMELINE, WINS } from "@/content/home";
+import { sections, workPath, type ProjectNote } from "@/content/work";
+import { WORK_DESCRIPTION, WORK_TITLE } from "@/lib/work";
 import { PROJECTS } from "@/content/projects";
 import { WHACK } from "@/content/games";
 import { SEO, SITE_URL } from "@/lib/site";
@@ -13,11 +15,12 @@ const postUrl = (t: Thought) => `${SITE_URL}/thoughts/${t.slug}`;
 /** Where the Markdown copy of a thought lives. */
 export const markdownUrl = (t: Thought) => `/thoughts/${t.slug}/post.md`;
 
-const SUMMARY = `${ME.name} (${ME.xHandle} on X, ${ME.handle} on Instagram, abwhb elsewhere) is a software engineer, marketer and the co-founder & CTO of Big O Soft, based in Istanbul. He turns messy problems into production software, internal tools and skills for AI agents. This is his personal site, "${SEO.siteName}", and his daily log of thoughts.`;
+const SUMMARY = `${ME.githubName}, also known as ${ME.name} (${ME.xHandle} on X, ${ME.handle} on Instagram, abwhb elsewhere) is a software engineer, marketer and the co-founder & CTO of Big O Soft, based in Istanbul. He turns messy problems into production software, internal tools and skills for AI agents. This is his personal site, "${SEO.siteName}", and his daily log of thoughts.`;
 
 const LINKS = [
   `- Website: ${SITE_URL}`,
   `- Email: ${ME.email}`,
+  `- GitHub: ${ME.github}`,
   `- LinkedIn: ${ME.linkedin}`,
   `- X: ${ME.x} (${ME.xHandle})`,
   `- Instagram: ${ME.instagram}`,
@@ -89,6 +92,7 @@ ${LINKS}
 
 ## Things he made
 
+- [Project index](${SITE_URL}/work.md) · ${PROJECTS.length} websites, apps, games and other projects with links to individual notes.
 - [${WHACK.title}: ${WHACK.subtitle}](${SITE_URL}${gameMarkdownUrl}): a free browser game. ${WHACK.intro} Play it at ${gameUrl}
 
 ## Thoughts
@@ -132,6 +136,8 @@ ${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}
 
 ## Personal and team projects
 
+[Browse the project index](${SITE_URL}/work)
+
 ${PROJECTS.map(({ title, note, href }) => {
   const link = href ? `[${title}](${new URL(href, SITE_URL).href})` : title;
   return `- ${link} · ${note}`;
@@ -170,4 +176,42 @@ export function llmsFull() {
 ## Thoughts
 
 ${getThoughts().map((t) => thoughtMarkdown(t).replace(/^# /, "### ")).join("\n---\n\n")}`;
+}
+
+/** /work.md keeps the same categories and destinations as the visible directory. */
+export function workMarkdown() {
+  return `# ${WORK_TITLE} · ${ME.name}
+
+${WORK_DESCRIPTION}
+
+Source: ${SITE_URL}/work
+
+${sections.map(({ category, entries }) => `## ${category}
+
+${entries.map((p) => {
+  const project = `[${p.title}](${SITE_URL}${workPath(p)})`;
+  const visit = p.href ? ` [Visit ${p.title}](${new URL(p.href, SITE_URL).href})` : "";
+  return `- ${project} · ${p.note}${visit}`;
+}).join("\n")}`).join("\n\n")}
+`;
+}
+
+/** The same project and screenshots as the corresponding HTML note. */
+export function projectMarkdown(entry: ProjectNote) {
+  return `# ${entry.title} · ${entry.subject}
+
+By ${ME.name} · [Project note](${SITE_URL}${entry.path}) · [All projects](${SITE_URL}/work)
+
+## ${entry.question}
+
+${entry.intro}
+
+![${entry.cover}](${SITE_URL}/work/${entry.id}.webp)
+
+## ${entry.heading}
+
+${entry.paragraph}
+${entry.second ? `\n![${entry.second}](${SITE_URL}/work/${entry.id}-detail.webp)\n` : ""}
+[Visit ${entry.title}](${entry.href})
+`;
 }

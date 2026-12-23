@@ -3,10 +3,10 @@ import { SITE_URL } from "@/lib/site";
 import { titleOf } from "@/lib/thoughts";
 import { searchPages, searchThoughts } from "@/lib/search";
 
-// /.well-known/search?q=…: search the thoughts, results in Markdown (Search for Agents).
+// /.well-known/search?q=…: search thoughts and projects, results in Markdown (Search for Agents).
 export const dynamic = "force-dynamic";
 
-const HEADERS = { "Content-Type": "text/markdown; charset=utf-8", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" };
+const HEADERS = { "X-Robots-Tag": "noindex", "Content-Type": "text/markdown; charset=utf-8", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" };
 
 export function GET(req: Request) {
   const q = (new URL(req.url).searchParams.get("q") ?? "").trim().slice(0, 200);
@@ -27,6 +27,6 @@ ${h.post.date} · ${h.post.tags.map((t) => `#${t}`).join(" ")}
 ${h.snippet}
 
 Full text: ${SITE_URL}/thoughts/${h.post.slug}/post.md`), ...pages].join("\n\n---\n\n")
-    : `No thoughts matched. All of them: ${SITE_URL}/thoughts.md`;
+    : `No matches. Browse [projects](${SITE_URL}/work) or [thoughts](${SITE_URL}/thoughts).`;
   return new Response(`# Search results for: ${JSON.stringify(q)}\n\n${body}\n`, { headers: HEADERS });
 }

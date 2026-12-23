@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   creator: ME.name,
   publisher: ME.name,
   category: "technology",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
   robots: {
     index: true,
     follow: true,

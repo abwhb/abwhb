@@ -1,4 +1,7 @@
 import { TIMELINE, WINS } from "@/content/home";
+import { PROJECTS } from "@/content/projects";
+import { projectNotes } from "@/content/work";
+import { WHACK } from "@/content/games";
 import { note } from "@/content/sections";
 import { NoteHead } from "@/components/notebook";
 import { Hl } from "@/components/pen/Marks";
@@ -14,7 +17,16 @@ export function Work() {
         <p className="hand">Some on my own. Some with the teams I’ve worked with.</p>
         <img src="/work/companion.svg#work" width="152" height="119" alt="" loading="lazy" />
       </div>
-      <ProjectGallery />
+      <ProjectGallery notes={Object.fromEntries(projectNotes.map((entry) => [entry.id, entry.path]))} />
+      <noscript>
+        <ul className="hand">
+          {projectNotes.map((entry) => <li key={entry.id}><a href={entry.path}>{entry.title}</a> · {entry.subject}</li>)}
+        </ul>
+      </noscript>
+      <nav className="work-shortcuts" aria-label="More ways to explore my work">
+        <a href="/work">see all {PROJECTS.length} projects →</a>
+        <a href={WHACK.path}>play {WHACK.title} ↗</a>
+      </nav>
 
       <div className="wins">
         {WINS.map((w) => (

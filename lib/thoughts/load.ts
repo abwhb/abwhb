@@ -9,6 +9,7 @@ export type Thought = {
   date: string; // YYYY-MM-DD
   time: string | null; // HH:MM, Istanbul time; orders posts written on the same day
   title: string | null;
+  searchTitle?: string;
   highlight: string | null; // words of the title to highlight on the share image
   tags: string[];
   markdown: string; // the post as written, without front matter
@@ -43,6 +44,7 @@ function parse(file: string): Thought | null {
     date: data.date || m[1],
     time: data.time || null,
     title: data.title || null,
+    searchTitle: data.searchtitle || undefined,
     highlight: data.highlight || null,
     tags: (data.tags || "").replace(/^\[|\]$/g, "").split(",").map((t) => t.trim().replace(/^#/, "")).filter(Boolean),
     markdown: body.trim(),

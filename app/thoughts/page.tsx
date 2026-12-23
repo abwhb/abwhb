@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ME } from "@/content/profile";
 import { note } from "@/content/sections";
 import { Book, NoteHead } from "@/components/notebook";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { blogGraph } from "@/lib/structured-data";
 import { Entry } from "@/components/thoughts";
 import { Hl, Mark } from "@/components/pen/Marks";
 import { Squiggle } from "@/components/doodles";
@@ -12,9 +14,9 @@ import { SHARE_IMAGE, X_CARD } from "@/lib/site";
 const DESCRIPTION = `Daily notes from ${ME.name}: what I'm building, learning and noticing in code, marketing and AI. Written fast, posted daily-ish.`;
 
 export const metadata: Metadata = {
-  title: "Thoughts: the daily log",
+  title: "Notes on code, marketing and AI",
   description: DESCRIPTION,
-  alternates: { canonical: "/thoughts", types: { "application/rss+xml": "/thoughts/feed.xml" } },
+  alternates: { canonical: "/thoughts", types: { "application/rss+xml": "/thoughts/feed.xml", "text/markdown": "/thoughts.md" } },
   openGraph: { type: "website", url: "/thoughts", title: `Thoughts · ${ME.name}'s notebook`, description: DESCRIPTION, images: [SHARE_IMAGE] },
   twitter: { ...X_CARD, card: "summary_large_image", title: `Thoughts · ${ME.name}'s notebook`, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
@@ -30,6 +32,7 @@ export default function ThoughtsPage() {
   }
   return (
     <Book active="thoughts">
+      <JsonLd data={blogGraph(posts, DESCRIPTION)} />
       <section className="note log-head">
         <Link href="/" className="back hand">← back to the notebook</Link>
         <NoteHead {...note("thoughts")} />

@@ -1,5 +1,6 @@
 ---
 title: Be more afraid of wasting your time than embarrassing yourself
+searchTitle: Why wasting time scares me more than embarrassment
 description: Embarrassment lasts ten seconds. The video you never posted and the business you never launched follow you for years. So post it anyway.
 tags: [starting, content]
 highlight: wasting your time
