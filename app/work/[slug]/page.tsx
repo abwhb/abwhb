@@ -50,6 +50,10 @@ export default async function ProjectPage({ params }: Props) {
           <a href={second}><img src={second} alt={entry.second} width={1120} height={700} loading="lazy" /></a>
           <figcaption>{entry.detail}</figcaption>
         </figure>}
+        <section className="story-example">
+          <h2 className="marker-sm">{entry.example.title}</h2>
+          {entry.example.copy.map((paragraph) => <p className="hand" key={paragraph}>{paragraph}</p>)}
+        </section>
         <nav className="story-links" aria-label="More projects">
           <a href="/work">← project index</a>
           {related && <a href={related.path}>next up · {related.title} →</a>}

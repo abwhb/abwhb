@@ -45,7 +45,8 @@
 .work-story figure { margin: 0; rotate: 2deg; }
 .work-story .polaroid img { aspect-ratio: auto; height: auto; }
 .work-story .story-detail { rotate: -1deg; max-width: 680px; margin: 46px auto; }
-.story-links { margin-top: var(--lh); }
+.story-example, .story-links { margin-top: var(--lh); }
+.story-example p + p { margin-top: 16px; }
 @media (max-width: 740px) {
   .story-intro { grid-template-columns: 1fr; }
   .work-group li { grid-template-columns: 100px minmax(0, 1fr); gap: 14px; }

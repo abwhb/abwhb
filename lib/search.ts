@@ -70,7 +70,7 @@ const PAGES = () => [{
     url: SITE_URL + workPath(project),
     markdownUrl: SITE_URL + (entry ? entry.path + "/note.md" : "/work.md"),
     head: [project.title, project.category, project.keywords, entry?.subject].join(" ").toLowerCase(),
-    text: [project.note, entry?.intro, entry?.paragraph].filter(Boolean).join(" "),
+    text: [project.note, entry?.intro, entry?.paragraph, entry?.example.title, ...(entry?.example.copy ?? [])].filter(Boolean).join(" "),
   };
 })];
 

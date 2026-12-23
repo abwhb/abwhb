@@ -3,7 +3,7 @@
 
 import { ME } from "@/content/profile";
 import { HELP, STEPS, TIMELINE, WINS } from "@/content/home";
-import { sections, workPath, type ProjectNote } from "@/content/work";
+import { projectNotes, sections, workPath, type ProjectNote } from "@/content/work";
 import { WORK_DESCRIPTION, WORK_TITLE } from "@/lib/work";
 import { PROJECTS } from "@/content/projects";
 import { WHACK } from "@/content/games";
@@ -169,9 +169,13 @@ ${thoughtList(getThoughts())}
 `;
 }
 
-/** /llms-full.txt: the profile and the full text of every thought. */
+/** /llms-full.txt: the profile, project notes and daily log. */
 export function llmsFull() {
   return `${profileMarkdown()}
+
+## Project notes
+
+${projectNotes.map(projectMarkdown).join("\n---\n\n")}
 
 ## Thoughts
 
@@ -212,6 +216,10 @@ ${entry.intro}
 
 ${entry.paragraph}
 ${entry.second ? `\n![${entry.second}](${SITE_URL}/work/${entry.id}-detail.webp)\n` : ""}
+## ${entry.example.title}
+
+${entry.example.copy.join("\n\n")}
+
 [Visit ${entry.title}](${entry.href})
 `;
 }
