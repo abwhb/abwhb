@@ -219,10 +219,11 @@ export const projectNotes = PROJECTS.flatMap((project) => {
 
 export type ProjectNote = (typeof projectNotes)[number];
 export const findNote = (id: string) => projectNotes.find((entry) => entry.id === id);
-export const workPath = (project: Project) => findNote(project.id)?.path ?? `/work#${project.id}`;
+export const workPath = (project: Project) => findNote(project.id)?.path ?? (project.href?.startsWith("/case-studies/") ? project.href : `/work#${project.id}`);
 
 /** The frames on the Work page. The agent illustration is an inline drawing. */
 export function workImages(project: Project) {
+  if (project.previewSrc) return [project.previewSrc];
   switch (project.id) {
     case "agents": return [];
     case "whack": return ["/games/whack/intro.webp"];

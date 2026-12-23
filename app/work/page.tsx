@@ -1,3 +1,4 @@
+import { casePath, studyFor } from "@/content/studies";
 import { Book, NoteHead } from "@/components/notebook";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { findNote, sections, workImages, workIndex } from "@/content/work";
@@ -19,6 +20,7 @@ export default function WorkIndex() {
           <NoteHead {...note("work")} />
           <h1 className="title">THE <span className="ink-highlight">PROJECT INDEX</span></h1>
           <p className="hand">I’m Abdul, co-founder of Big O Soft. Here are {workIndex.length} things I’ve worked on, from online shops we built as a team to the Mac apps I use to make videos.</p>
+          <a className="study-invite" href="/case-studies">case studies · ERP, point of sale and automation →</a>
           <img src="/work/companion.svg#work" width="152" height="119" alt="" />
         </header>
         <nav className="work-jump" aria-label="Jump to a category">
@@ -35,6 +37,7 @@ export default function WorkIndex() {
             <ol start={row + 1}>
               {entries.map((project) => {
                 const entry = findNote(project.id);
+                const study = studyFor(project.id);
                 const image = workImages(project)[0];
                 const link = entry?.path ?? project.href;
                 const number = String(++row).padStart(2, "0");
@@ -46,6 +49,7 @@ export default function WorkIndex() {
                     <div>
                       <h3>{link ? <a href={link}>{project.title}<span aria-hidden="true">{link.startsWith("/") ? "\u00a0→" : "\u00a0↗"}</span></a> : project.title}</h3>
                       <p>{project.note}</p>
+                      {study && <a className="work-note-link" href={casePath(study)}>{study.headline}&nbsp;→</a>}
                       {entry && <a className="work-note-link" href={entry.path}>{entry.subject}&nbsp;→</a>}
                     </div>
                   </li>

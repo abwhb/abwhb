@@ -25,6 +25,12 @@ I write code for a living, but I've never stayed in my lane. I love marketing, I
 
 I'm the co-founder and CTO of **Big O Soft**, where I lead a team of 20+ engineers. Over the years I've worked with 300+ engineers, marketers and brands, and learned how every part fits: the UI, the backend, the ads, the content, and the messy handoffs in between. That bird's-eye view is my unfair advantage, especially now, with AI.
 
+### Inside six builds
+
+[Editing a Strikebot order in Telegram](https://www.abwhb.com/case-studies/strikebot?utm_source=github&utm_medium=referral&utm_campaign=case_studies&utm_content=strikebot_profile) · [Setting up a fuel station ERP](https://www.abwhb.com/case-studies/erp-setup?utm_source=github&utm_medium=referral&utm_campaign=case_studies&utm_content=erp_profile) · [When a checkout changes stock](https://www.abwhb.com/case-studies/retail-pos?utm_source=github&utm_medium=referral&utm_campaign=case_studies&utm_content=pos_profile)
+
+I also wrote about [three automations](https://www.abwhb.com/case-studies?utm_source=github&utm_medium=referral&utm_campaign=case_studies&utm_content=automation_profile) for quote requests, Instagram replies and auction reminders. Each one has a worked example you can try. [Follow the series by RSS](https://www.abwhb.com/case-studies/feed.xml).
+
 ### 🛠️ What I help with
 
 - **Messy problem → production software.** Ecommerce platforms, CRMs, ERPs and custom systems that stay stable under real traffic.

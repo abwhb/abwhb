@@ -56,6 +56,7 @@ export default async function ProjectPage({ params }: Props) {
         </section>
         <nav className="story-links" aria-label="More projects">
           <a href="/work">← project index</a>
+          <a href="/case-studies">case studies →</a>
           {related && <a href={related.path}>next up · {related.title} →</a>}
         </nav>
       </article>

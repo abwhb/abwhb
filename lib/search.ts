@@ -1,3 +1,5 @@
+import { studyText } from "@/lib/studies";
+import { studies, casePath, caseMarkdownPath } from "@/content/studies";
 // Keyword search over the thoughts (and the site's other pages), for agents: /.well-known/search
 // and the MCP server's search_thoughts.
 
@@ -63,7 +65,13 @@ const PAGES = () => [{
   markdownUrl: `${SITE_URL}${gameMarkdownUrl}`,
   head: `${WHACK.title} ${WHACK.subtitle} game ${WHACK.keywords.join(" ")}`.toLowerCase(),
   text: [WHACK.description, WHACK.intro, "How to play:", ...WHACK.howTo, "The tools:", ...WHACK.tools.map((t) => `${t.name}, ${t.unlock}.`), WHACK.credits].join(" "),
-}, ...workIndex.filter((project) => project.href !== WHACK.path).map((project) => {
+}, ...studies.map(s => ({
+  title: s.title,
+  url: SITE_URL + casePath(s),
+  markdownUrl: SITE_URL + caseMarkdownPath(s),
+  head: [s.topic, s.title, s.project, s.slug, "case study case studies", s.headline].join(" ").toLowerCase(),
+  text: studyText(s).split("\n\n").slice(2).join(" ").replace(/[#*]/g, ""),
+})), ...workIndex.filter((project) => project.href !== WHACK.path && !project.href?.startsWith("/case-studies/")).map((project) => {
   const entry = findNote(project.id);
   return {
     title: project.title,

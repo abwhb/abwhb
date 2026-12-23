@@ -27,6 +27,7 @@ ${ME.name} is a software engineer, marketer and the co-founder & CTO of Big O So
 ## Read
 
 - \`${SITE_URL}/llms.txt\`: who he is, plus an index of every thought with a one-line summary. Start here.
+- \`${SITE_URL}/case-studies.md\`: illustrated software case studies and worked examples.
 - \`${SITE_URL}/work.md\`: project index and links to individual project notes.
 - \`${SITE_URL}/llms-full.txt\`: his full profile and the full text of every thought in one file.
 - Any page as Markdown: request it with the header \`Accept: text/markdown\`, or add \`/post.md\` to a thought's address (\`${SITE_URL}/thoughts/<slug>/post.md\`).
@@ -108,6 +109,15 @@ export function aiCatalog() {
         ],
       },
       {
+        identifier: urn("case-studies", "doc"),
+        displayName: "Abdul’s case studies",
+        type: "text/markdown",
+        url: `${SITE_URL}/case-studies.md`,
+        description: "Six software builds with worked examples and design decisions.",
+        tags: ["case studies", "ERP", "point of sale", "automation", "Strikebot"],
+        representativeQueries: ["How did Abdul automate lead capture?", "How does the fuel station ERP handle stock?"],
+      },
+      {
         identifier: urn("work", "doc"),
         displayName: "Abdul’s project index",
         type: "text/markdown",
@@ -134,7 +144,7 @@ export function aiCatalog() {
 
 /** The site's search endpoint for agents (Search for Agents), advertised in <head> and in Markdown front matter. */
 export const AGENT_SEARCH = {
-  instructions: `Use this search API to find ${ME.name}'s thoughts and portfolio projects with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.`,
+  instructions: `Use this search API to find ${ME.name}'s thoughts, case studies and portfolio projects with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.`,
   endpoint: `${SITE_URL}/.well-known/search?q={query}`,
   method: "GET",
   documentation: `${SITE_URL}/llms.txt`,

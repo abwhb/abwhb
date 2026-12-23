@@ -11,6 +11,7 @@ const AGENT_LINKS = [
   '</llms.txt>; rel="describedby"; type="text/plain"',
   '</index.md>; rel="alternate"; type="text/markdown"',
   '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+  '</case-studies/feed.xml>; rel="alternate"; type="application/rss+xml"',
   '</thoughts/feed.xml>; rel="alternate"; type="application/rss+xml"',
   '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"',
   '</.well-known/ard.json>; rel="ard"; type="application/json"',
@@ -36,6 +37,8 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/", has: WANTS_MARKDOWN, destination: "/index.md" },
+        { source: "/case-studies", has: WANTS_MARKDOWN, destination: "/case-studies.md" },
+        { source: "/case-studies/:slug([a-z0-9-]+)", has: WANTS_MARKDOWN, destination: "/case-studies/:slug/note.md" },
         { source: "/work", has: WANTS_MARKDOWN, destination: "/work.md" },
         { source: "/work/:slug([a-z0-9-]+)", has: WANTS_MARKDOWN, destination: "/work/:slug/note.md" },
         { source: "/thoughts", has: WANTS_MARKDOWN, destination: "/thoughts.md" },
@@ -49,6 +52,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/", headers: [{ key: "Link", value: AGENT_LINKS }, VARY] },
+      { source: "/case-studies", headers: [VARY] },
+      { source: "/case-studies/:slug([a-z0-9-]+)", headers: [VARY] },
+      { source: "/case-studies/:slug/note.md", headers: [NOINDEX] },
       { source: "/work", headers: [VARY] },
       { source: "/work/:slug([a-z0-9-]+)", headers: [VARY] },
       { source: "/work/:slug/note.md", headers: [NOINDEX] },
@@ -57,7 +63,7 @@ const nextConfig: NextConfig = {
       { source: "/thoughts/:slug/post.md", headers: [NOINDEX] },
       { source: "/play/whack-your-ai-agent", headers: [VARY] },
       { source: "/play/whack-your-ai-agent.md", headers: [NOINDEX] },
-      { source: "/:file(index|thoughts|work).md", headers: [NOINDEX] },
+      { source: "/:file(index|thoughts|work|case-studies).md", headers: [NOINDEX] },
       { source: "/.well-known/:path*", headers: [CORS] },
       { source: "/:file(llms|llms-full).txt", headers: [CORS] },
     ];

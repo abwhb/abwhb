@@ -1,3 +1,5 @@
+import { studies, casePath } from "@/content/studies";
+import { caseCard } from "@/lib/studies";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getThoughts } from "@/lib/thoughts";
@@ -12,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getThoughts();
   return [
     { url: `${SITE_URL}/`, images: images(["/me.jpg"]) },
+    { url: SITE_URL + casePath(), images: images([caseCard()]) },
+    ...studies.map(s => ({ url: SITE_URL + casePath(s), images: images([caseCard(s), casePath(s) + "/card.png"]) })),
     { url: `${SITE_URL}/work`, images: images(workIndex.flatMap((p) => workImages(p).slice(0, 1))) },
     ...projectNotes.map((entry) => ({ url: SITE_URL + entry.path, images: images(workImages(entry)) })),
     { url: `${SITE_URL}/thoughts`, lastModified: posts[0]?.date },

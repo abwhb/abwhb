@@ -1,3 +1,5 @@
+import { studyText } from "@/lib/studies";
+import { casePath, studies } from "@/content/studies";
 // Plain-text versions of the site for AI assistants and crawlers: /llms.txt, /llms-full.txt
 // and a Markdown copy of each thought. Format: https://llmstxt.org
 
@@ -90,6 +92,8 @@ ${LINKS}
 - [Home](${SITE_URL}/): who ${ME.name} is, what he helps with, how he works and what he has built
 - [Full profile and every thought in one file](${SITE_URL}/llms-full.txt)
 
+${studyText().replace(/^# /, "## ")}
+
 ## Things he made
 
 - [Project index](${SITE_URL}/work.md) · ${PROJECTS.length} websites, apps, games and other projects with links to individual notes.
@@ -134,6 +138,10 @@ ${TIMELINE.map((t) => `- ${t.when}: ${t.role}, ${t.where}. ${t.what}`).join("\n"
 
 ${WINS.map((w) => `- ${w.big} ${w.small}`).join("\n")}
 
+## Case studies
+
+[How the systems work](${SITE_URL}/case-studies) · ${studies.map(s => `[${s.topic}](${SITE_URL}${casePath(s)})`).join(" · ")}
+
 ## Personal and team projects
 
 [Browse the project index](${SITE_URL}/work)
@@ -173,6 +181,10 @@ ${thoughtList(getThoughts())}
 export function llmsFull() {
   return `${profileMarkdown()}
 
+## Software case studies
+
+${studies.map(studyText).join("\n---\n\n")}
+
 ## Project notes
 
 ${projectNotes.map(projectMarkdown).join("\n---\n\n")}
@@ -189,6 +201,8 @@ export function workMarkdown() {
 ${WORK_DESCRIPTION}
 
 Source: ${SITE_URL}/work
+
+[Case studies](${SITE_URL}/case-studies.md)
 
 ${sections.map(({ category, entries }) => `## ${category}
 

@@ -22,6 +22,7 @@ export function Hero() {
           </Mark>
         </p>
         <p className="hand intro">{ME.intro}</p>
+        <a className="study-invite" href="/case-studies">read the case studies →</a>
         <div className="sticky yellow" style={{ rotate: "-3deg" }}>
           {ME.since.map((s) => <span key={s}>✓ {s}</span>)}
         </div>

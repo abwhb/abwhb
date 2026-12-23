@@ -72,3 +72,22 @@ Google Tag Manager is loaded in `app/layout.tsx`. The container ID (`GTM_ID`) is
 ## Deploy
 
 Import the repo at vercel.com/new and click Deploy (Next.js is detected automatically). Every push to `main` then goes live.
+
+## Case studies and distribution
+
+Edit `content/studies.ts`. Keep the slug, project ID and number stable. Use a public example or illustrative inputs and make the difference clear. Put a matching drawing in `public/studies/<slug>.svg`. A new entry gets HTML, a Markdown copy, both share images, a search result, a sitemap entry and a feed item automatically. Update the count and links in the introduction, README and AI catalog when the series changes.
+
+Each page has a 1200 × 630 link preview at `/case-studies/<slug>/cover.png` and a 1080 × 1350 portrait image at `/case-studies/<slug>/card.png`. Follow the dedicated feed at `/case-studies/feed.xml`. The feed uses the canonical URL as a stable identifier. Add new entries to the front. The reader controls all social sharing.
+
+Use `utm_campaign=case_studies` on links from other sites. Use a lowercase source such as github, linkedin, instagram, x or rss. Keep internal links clean. Compare visits by landing path, traffic source and campaign content over the same number of days since sharing. Keep the page path as the primary way to identify articles.
+
+| Browser event | What it records |
+| --- | --- |
+| study_example_open | First expansion per example per page load |
+| study_end_view | The marker after the conclusion first enters the viewport |
+| study_share_click | Opening a social composer or successfully copying the link |
+| study_card_click | Clicking the portrait download |
+| study_contact_click | Clicking the email link |
+| study_follow_click | Clicking the RSS link |
+
+These use the existing site tag. Parameters are `study_slug` and a fixed `method` where applicable. Never send the visitor’s email, message or other form values. Views and clicks measure intent. Check the inbox, publishing account or feed service separately to confirm a message, post or subscription.

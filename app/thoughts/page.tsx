@@ -43,7 +43,7 @@ export default function ThoughtsPage() {
         </p>
         <p className="hand muted">
           {posts.length} {posts.length === 1 ? "entry" : "entries"} so far ·{" "}
-          <a href="/thoughts/feed.xml" className="rss">follow by RSS</a>
+          <a href="/thoughts/feed.xml" className="rss">follow by RSS</a> · <a href="/case-studies" className="rss">case studies →</a>
         </p>
       </section>
 

@@ -1,3 +1,4 @@
+import { casePath, studies } from "@/content/studies";
 import { TIMELINE, WINS } from "@/content/home";
 import { PROJECTS } from "@/content/projects";
 import { projectNotes } from "@/content/work";
@@ -17,7 +18,10 @@ export function Work() {
         <p className="hand">Some on my own. Some with the teams I’ve worked with.</p>
         <img src="/work/companion.svg#work" width="152" height="119" alt="" loading="lazy" />
       </div>
-      <ProjectGallery notes={Object.fromEntries(projectNotes.map((entry) => [entry.id, entry.path]))} />
+      <ProjectGallery notes={Object.fromEntries([
+        ...projectNotes.map(entry => [entry.id, entry.path]),
+        ...studies.filter(s => s.slug !== s.project).map(s => [s.project, casePath(s)]),
+      ])} />
       <noscript>
         <ul className="hand">
           {projectNotes.map((entry) => <li key={entry.id}><a href={entry.path}>{entry.title}</a> · {entry.subject}</li>)}
@@ -25,6 +29,7 @@ export function Work() {
       </noscript>
       <nav className="work-shortcuts" aria-label="More ways to explore my work">
         <a href="/work">see all {PROJECTS.length} projects →</a>
+        <a href="/case-studies">read the case studies →</a>
         <a href={WHACK.path}>play {WHACK.title} ↗</a>
       </nav>
 

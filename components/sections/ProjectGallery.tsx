@@ -18,7 +18,7 @@ function Artwork({ project, detail = false }: { project: Project; detail?: boole
     </span>;
   }
   if (id === "agents") return <Icon name="agent" className="agent-big" />;
-  const src = id === "whack" ? "/games/whack/intro.webp" : `/work/${id}${detail ? "-detail" : ""}.webp`;
+  const src = project.previewSrc ?? (id === "whack" ? "/games/whack/intro.webp" : `/work/${id}${detail ? "-detail" : ""}.webp`);
   return <img key={src} src={src} alt={`${title} ${detail ? project.detail : "preview"}`} loading="lazy" decoding="async" />;
 }
 
@@ -154,7 +154,7 @@ export function ProjectGallery({ notes }: { notes: Record<string, string> }) {
                 </button>}
                 <ProjectLink project={project} />
                 {notes[project.id] && <a className="project-link" href={notes[project.id]}
-                  aria-label={`Read the ${project.title} project note`}>read note →</a>}
+                  aria-label={`Read more about ${project.title}`}>{notes[project.id].startsWith("/case-studies/") ? "case study" : "read note"} →</a>}
               </div>
               <div className="project-pages">
                 <button type="button" disabled={result.length < 2} onClick={() => step(-1)} aria-label="Previous project">← prev</button>

@@ -1,0 +1,65 @@
+/* Case files in the same ruled notebook. */
+.case-page { padding-block: var(--lh); }
+.case-nav, .case-pass { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+.case-nav, .case-actions, .study-invite { font-size: 20px; font-weight: 700; }
+.case-page a, .case-pass button, .study-invite { text-underline-offset: 4px; color: var(--blue); }
+.case-page a:hover, .case-pass button:hover, .study-invite:hover { color: var(--red); }
+.study-invite { display: inline-block; margin-top: 8px; }
+.case-page header { margin-block: var(--lh); }
+.case-page .title { margin: 0 0 14px; max-width: none; text-transform: uppercase; }
+.case-kicker { font-size: 19px; line-height: 1.55; color: var(--muted); display: flex; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; }
+.case-kicker b { color: var(--paper); background: var(--ink); padding: 1px 9px; font: 16px/1.4 var(--font-marker); transform: rotate(-2deg); }
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); list-style: none; gap: var(--lh) 5%; padding: 0; margin: var(--lh) 0 calc(var(--lh) * 1.5); }
+.case-grid li { border-top: 2px dashed var(--grey); padding-top: 18px; }
+.case-grid li > a { display: block; text-decoration: none; color: var(--ink); }
+.case-grid img { width: 78%; max-width: 257px; margin: 8px auto 14px; transition: transform .2s; }
+.case-grid a:is(:hover,:focus-visible) img { transform: rotate(-3deg) translateY(-3px); }
+.case-grid h2 { margin: 0; font-size: 25px; line-height: 1.23; text-wrap: balance; }
+.case-grid .hand { margin-top: 10px; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.case-footer { border-top: 2px dashed var(--grey); margin-bottom: 24px; }
+.case-footer .hand + .hand { margin-top: 12px; }
+.case-grid h2 span { color: var(--blue); }
+.case-lead { display: grid; grid-template-columns: minmax(0, 1fr) 33%; gap: 20px; align-items: center; }
+.case-lead .case-kicker { margin-bottom: 16px; }
+.case-lead .title { font-size: clamp(32px,4vw,49px); text-wrap: balance; }
+.case-copy { max-width: 754px; }
+.case-copy .hand { font-size: 22px; margin: 0 0 17px; }
+.case-copy .case-intro { font-size: 24px; }
+.case-copy h2 { font-size: 27px; margin: var(--lh) 0 12px; line-height: 1.3; }
+.case-try {
+  position: relative; background: #fff6c3; padding: 30px 32px 20px; box-shadow: 2px 5px 10px #2222;
+  margin: 48px 0; border-radius: 1px 2px 8px 2px;
+}
+.case-try .tape { top: -13px; left: 62%; }
+.case-sample { color: var(--muted); font-size: 17px; }
+.case-try h2 { margin: 6px 0 18px; font-size: 23px; }
+.case-try details { border-top: 1px dashed var(--grey); }
+.case-try summary {
+  list-style: none; display: flex; justify-content: space-between; gap: 10px; cursor: pointer; color: var(--blue);
+  padding: 10px 0; font-size: 21px; line-height: 1.4; font-weight: 700;
+}
+.case-try summary::-webkit-details-marker { display: none; }
+.case-try summary::after { content: "+"; font-family: var(--font-marker); }
+.case-try details[open] summary::after { content: "−"; }
+.case-try .hand { font-size: 20px; line-height: 1.55; }
+.case-pass { justify-content: flex-start; border-top: 2px dashed var(--grey); margin-top: 34px; padding-top: 18px; }
+.case-pass button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-decoration: underline; }
+.case-status { display: block; font-weight: 400; }
+.case-end { margin-top: 28px; }
+@media (max-width: 680px) {
+  .case-page { padding-top: 0; }
+  .case-grid, .case-lead { grid-template-columns: minmax(0,1fr); }
+  .case-page header { margin-block: 22px; }
+  .case-nav, .case-actions, .study-invite { font-size: 17px; gap: 10px; }
+  .case-kicker { font-size: 17px; }
+  .case-grid img { max-width: 195px; }
+  .case-lead img { width: 182px; margin-inline: auto; }
+  .case-lead { gap: 6px; }
+  .case-lead .title { font-size: clamp(26px, 7.8vw, 35px); }
+  .case-copy .hand { font-size: 19px; line-height: 1.65; }
+  .case-copy h2, .case-grid h2 { font-size: 22px; }
+  .case-try { margin: 40px -6px 34px; padding: 26px 14px 12px; }
+  .case-try summary { font-size: 18px; }
+  .case-try .hand { font-size: 17px; }
+  .case-sample { font-size: 15px; }
+}

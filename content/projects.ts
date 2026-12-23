@@ -8,6 +8,7 @@ export type Project = {
   href?: string;
   action?: string;
   keywords?: string;
+  previewSrc?: string;
   detail?: string; // Caption for the optional second image, {id}-detail.webp.
 };
 
@@ -28,6 +29,12 @@ export const PROJECTS: readonly Project[] = [
     note: "A rug catalogue you can browse by colour, material or room.", href: "https://theinspirehome.com.au/", keywords: "TIH Shopify", detail: "rug page" },
   { id: "walnur", category: "Websites", title: "Walnur",
     note: "An Australian furniture shop. Try different fabrics and colours on the same sofa.", href: "https://www.walnur.com.au/", keywords: "Volner Shopify", detail: "sofa options" },
+  { id: "strikebot", category: "Apps", title: "Strikebot",
+    note: "A Telegram trading bot. How do you edit one of two very similar orders in a chat?", href: "/case-studies/strikebot", previewSrc: "/case-studies/strikebot/cover.png", action: "case study", keywords: "Telegram bot chat" },
+  { id: "erp-setup", category: "Apps", title: "Fuel station ERP",
+    note: "Keeping sales, fuel deliveries, expenses and the monthly stock report in sync.", href: "/case-studies/erp-setup", previewSrc: "/case-studies/erp-setup/cover.png", action: "case study", keywords: "ERP setup inventory stock" },
+  { id: "retail-pos", category: "Apps", title: "Retail point of sale",
+    note: "A desktop checkout that connects a paid transaction to a change in stock.", href: "/case-studies/retail-pos", previewSrc: "/case-studies/retail-pos/cover.png", action: "case study", keywords: "POS retail till inventory" },
   { id: "paper-prompter", category: "Apps", title: "Paper Prompter",
     note: "My Mac teleprompter. Record two openings and see which one sounds like you.", href: "https://abwhb.github.io/paper-prompter/#prompter", keywords: "macOS video", detail: "script editor" },
   { id: "sticky-notes", category: "Apps", title: "Sticky Notes",
@@ -37,11 +44,11 @@ export const PROJECTS: readonly Project[] = [
   { id: "jobcoin", category: "Games", title: "Jobcoin",
     note: "Clock in for your performance review. Your new manager is an AI. It has notes.", href: "https://www.playjobcoin.com/", action: "play", keywords: "clock in Unity" },
   { id: "noticd", category: "Apps", title: "Noticd",
-    note: "Go from a rough idea to a script, a shot list and a scheduled post.", href: "https://noticd.ai/", keywords: "Notice creator social", detail: "idea board" },
+    note: "Go from a rough idea to a script, a shot list and a scheduled post.", href: "https://noticd.ai/", keywords: "Notice creator social comment DM automation", detail: "idea board" },
   { id: "merry-movie", category: "Apps", title: "Merry Movie",
     note: "Turn a family story into an animated Christmas movie.", href: "https://www.merrymovie.com/", keywords: "Once Upon Us", detail: "story picker" },
   { id: "auction14", category: "Apps", title: "Auction14",
-    note: "A place to find New York properties, check auction dates and bid online.", href: "https://www.auction14.com/", keywords: "110auction real estate" },
+    note: "A place to find New York properties, check auction dates and bid online.", href: "https://www.auction14.com/", keywords: "110auction real estate auction reminders email automation" },
   { id: "aicon", category: "Apps", title: "AICON",
     note: "A fitness app that brings a coach’s training programme to your phone.", href: "https://aicon.fit/", keywords: "training" },
   { id: "cube-pop-pals", category: "Games", title: "Cube Pop Pals",
@@ -65,7 +72,7 @@ export const PROJECTS: readonly Project[] = [
   { id: "klip-ag", category: "Apps", title: "Klip.ag",
     note: "Compare token swaps across different networks in one place.", href: "https://ag.klipai.com/", keywords: "Klip AI crypto" },
   { id: "floor-in-one", category: "Websites", title: "FloorinOne",
-    note: "A London flooring site where you can book a home visit and see samples in your own light.", href: "https://floorinone.co.uk/", keywords: "flooring" },
+    note: "A London flooring site where you can book a home visit and see samples in your own light.", href: "https://floorinone.co.uk/", keywords: "flooring CRM lead automation quotes" },
   { id: "soles-with-goals", category: "Websites", title: "Soles with Goals",
     note: "A running community for girls in Karachi, in English and Urdu.", href: "https://sog-websites.vercel.app/", keywords: "sport" },
   { id: "dizzy-gals", category: "Websites", title: "Dizzy Gals",
