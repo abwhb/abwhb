@@ -8,7 +8,7 @@ import { HELP, STEPS, TIMELINE, WINS } from "@/content/home";
 import { projectNotes, sections, workPath, type ProjectNote } from "@/content/work";
 import { WORK_DESCRIPTION, WORK_TITLE } from "@/lib/work";
 import { PROJECTS } from "@/content/projects";
-import { WHACK } from "@/content/games";
+import { CHIP, WHACK } from "@/content/games";
 import { SEO, SITE_URL } from "@/lib/site";
 import { getThoughts, longDate, titleOf, type Thought } from "@/lib/thoughts";
 
@@ -38,6 +38,21 @@ By ${ME.name} (${ME.handle}) · ${longDate(t.date)}${t.tags.length ? ` · ${t.ta
 Source: ${postUrl(t)}
 
 ${absolute(t.markdown)}
+`;
+}
+
+export function chipMarkdown() {
+  return `# ${CHIP.title}
+
+${CHIP.intro}
+
+Play it at ${SITE_URL}${CHIP.path}
+
+## How to play
+
+${CHIP.howTo.map((s, i) => `${i + 1}. ${s}`).join("\n")}
+
+${CHIP.credits}
 `;
 }
 
@@ -97,6 +112,7 @@ ${studyText().replace(/^# /, "## ")}
 ## Things he made
 
 - [Project index](${SITE_URL}/work.md) · ${PROJECTS.length} websites, apps, games and other projects with links to individual notes.
+- [${CHIP.title}](${SITE_URL}${CHIP.path}.md) · ${CHIP.description} Play at ${SITE_URL}${CHIP.path}
 - [${WHACK.title}: ${WHACK.subtitle}](${SITE_URL}${gameMarkdownUrl}): a free browser game. ${WHACK.intro} Play it at ${gameUrl}
 
 ## Thoughts

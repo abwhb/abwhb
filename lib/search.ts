@@ -4,7 +4,7 @@ import { studies, casePath, caseMarkdownPath } from "@/content/studies";
 // and the MCP server's search_thoughts.
 
 import { findNote, workIndex, workPath } from "@/content/work";
-import { WHACK } from "@/content/games";
+import { CHIP, WHACK } from "@/content/games";
 import { gameMarkdownUrl } from "@/lib/llms";
 import { SITE_URL } from "@/lib/site";
 import { getThoughts, titleOf, toPlainText, type Thought } from "@/lib/thoughts";
@@ -60,6 +60,12 @@ export type PageHit = { title: string; url: string; markdownUrl: string; snippet
 
 /** The game, project notes and individual index entries as searchable text. */
 const PAGES = () => [{
+  title: CHIP.title,
+  url: SITE_URL + CHIP.path,
+  markdownUrl: SITE_URL + CHIP.path + ".md",
+  head: [CHIP.title, CHIP.subtitle, ...CHIP.keywords].join(" ").toLowerCase(),
+  text: [CHIP.description, CHIP.intro, ...CHIP.howTo, CHIP.credits].join(" "),
+}, {
   title: `${WHACK.title}: ${WHACK.subtitle}`,
   url: `${SITE_URL}${WHACK.path}`,
   markdownUrl: `${SITE_URL}${gameMarkdownUrl}`,
@@ -71,7 +77,7 @@ const PAGES = () => [{
   markdownUrl: SITE_URL + caseMarkdownPath(s),
   head: [s.topic, s.title, s.project, s.slug, "case study case studies", s.headline].join(" ").toLowerCase(),
   text: studyText(s).split("\n\n").slice(2).join(" ").replace(/[#*]/g, ""),
-})), ...workIndex.filter((project) => project.href !== WHACK.path && !project.href?.startsWith("/case-studies/")).map((project) => {
+})), ...workIndex.filter((project) => project.href !== CHIP.path && project.href !== WHACK.path && !project.href?.startsWith("/case-studies/")).map((project) => {
   const entry = findNote(project.id);
   return {
     title: project.title,

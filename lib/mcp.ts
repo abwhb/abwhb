@@ -6,7 +6,7 @@ import { SEO, SITE_URL } from "@/lib/site";
 import { getThought, getThoughts, titleOf } from "@/lib/thoughts";
 import { thoughtMarkdown } from "@/lib/llms";
 import { searchThoughts } from "@/lib/search";
-import { WHACK } from "@/content/games";
+import { CHIP, WHACK } from "@/content/games";
 import { MCP_PROTOCOL_VERSIONS } from "@/lib/agents";
 
 type Json = Record<string, unknown>;
@@ -34,7 +34,7 @@ Say hi properly:
 
 My daily thoughts are at ${SITE_URL}/thoughts. Try list_thoughts or search_thoughts.
 
-Got a minute? Play my browser game, ${WHACK.title}: ${SITE_URL}${WHACK.path}`),
+Play ${CHIP.title} at ${SITE_URL}${CHIP.path} or ${WHACK.title} at ${SITE_URL}${WHACK.path}.`),
   },
   {
     name: "list_thoughts",

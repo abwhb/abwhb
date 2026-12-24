@@ -2,7 +2,7 @@ import { casePath, studies } from "@/content/studies";
 import { TIMELINE, WINS } from "@/content/home";
 import { PROJECTS } from "@/content/projects";
 import { projectNotes } from "@/content/work";
-import { WHACK } from "@/content/games";
+import { CHIP, WHACK } from "@/content/games";
 import { note } from "@/content/sections";
 import { NoteHead } from "@/components/notebook";
 import { Hl } from "@/components/pen/Marks";
@@ -30,6 +30,7 @@ export function Work() {
       <nav className="work-shortcuts" aria-label="More ways to explore my work">
         <a href="/work">see all {PROJECTS.length} projects →</a>
         <a href="/case-studies">read the case studies →</a>
+        <a href={CHIP.path}>play {CHIP.title} ↗</a>
         <a href={WHACK.path}>play {WHACK.title} ↗</a>
       </nav>
 

@@ -1,3 +1,5 @@
+import { CHIP } from "./games";
+
 /** In display order. Screenshots live in public/work, named after each id. */
 export const CATEGORIES = ["Websites", "Apps", "Games", "Extras"] as const;
 export type Project = {
@@ -13,6 +15,8 @@ export type Project = {
 };
 
 export const PROJECTS: readonly Project[] = [
+  { id: CHIP.slug, category: "Games", title: CHIP.title,
+    note: "Fly my drone across a miniature AI city. Five rooftops, 45 seconds. Can you get every chip there in time?", href: CHIP.path, action: "play", previewSrc: CHIP.art.src, keywords: CHIP.keywords.join(" ") },
   { id: "haus-and-harbour", category: "Websites", title: "Haus & Harbour",
     note: "An Australian rug shop. Start with a room, then pick a weave and a size.", href: "https://hausandharbour.com/", keywords: "H&H HH Shopify", detail: "rug page" },
   { id: "moma-bikes", category: "Websites", title: "Moma Bikes",

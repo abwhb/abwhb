@@ -4,7 +4,7 @@ import { ME } from "@/content/profile";
 import { HELP } from "@/content/home";
 import { workIndex, workImages, workPath, type ProjectNote } from "@/content/work";
 import { WORK_DESCRIPTION, WORK_TITLE } from "@/lib/work";
-import { WHACK } from "@/content/games";
+import { CHIP, WHACK } from "@/content/games";
 import { SEO, SITE_URL } from "@/lib/site";
 import { type Thought, coverOf, publishedAt, titleOf, toPlainText } from "@/lib/thoughts";
 
@@ -91,24 +91,24 @@ export function blogPosting(post: Thought) {
   };
 }
 
-/** Whack Your AI Agent: a free browser game, playable on its page. */
-export function videoGame() {
-  const url = `${SITE_URL}${WHACK.path}`;
+/** Browser games share the same application and author data. */
+export function videoGame(game: typeof WHACK | typeof CHIP = WHACK) {
+  const url = `${SITE_URL}${game.path}`;
   return {
     "@context": "https://schema.org",
     "@type": ["VideoGame", "WebApplication"],
     "@id": `${url}#game`,
-    name: `${WHACK.title}: ${WHACK.subtitle}`,
-    alternateName: WHACK.title,
-    description: WHACK.description,
+    name: `${game.title}: ${game.subtitle}`,
+    alternateName: game.title,
+    description: game.description,
     url,
     mainEntityOfPage: url,
-    image: `${SITE_URL}${WHACK.path}/cover.png`,
-    screenshot: `${SITE_URL}${WHACK.art.src}`,
-    datePublished: WHACK.released,
+    image: "post" in game ? `${SITE_URL}${game.path}/cover.png` : SITE_URL + game.art.src,
+    screenshot: `${SITE_URL}${game.art.src}`,
+    datePublished: game.released,
     inLanguage: "en",
-    keywords: WHACK.keywords.join(", "),
-    genre: ["Clicker", "Casual", "Comedy"],
+    keywords: game.keywords.join(", "),
+    genre: "post" in game ? ["Clicker", "Casual", "Comedy"] : ["Arcade", "Flight"],
     gamePlatform: "Web browser",
     applicationCategory: "GameApplication",
     operatingSystem: "Any (web browser)",
@@ -118,7 +118,7 @@ export function videoGame() {
     offers: { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock" },
     author: { "@id": PERSON_ID, "@type": "Person", name: ME.name, url: SITE_URL, sameAs: SAME_AS },
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    subjectOf: { "@type": "BlogPosting", url: `${SITE_URL}/thoughts/${WHACK.post}` },
+    ...("post" in game ? { subjectOf: { "@type": "BlogPosting", url: `${SITE_URL}/thoughts/${game.post}` } } : {}),
   };
 }
 
