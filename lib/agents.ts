@@ -1,3 +1,4 @@
+import { VALLEY } from "@/content/valley";
 // What AI agents can discover about the site: an Agent Skill for reading the notebook
 // (agentskills.io, Agent Skills Discovery RFC 0.2.0) and a catalog of the site's resources
 // for agents (AI Catalog / ARD). Served from /.well-known/ by the routes in app/.well-known/.
@@ -34,6 +35,7 @@ ${ME.name} is a software engineer, marketer and the co-founder & CTO of Big O So
 - Search: \`${SITE_URL}/.well-known/search?q=<words>\` returns matching thoughts and projects in Markdown.
 - MCP server: \`${SITE_URL}/mcp\` (Streamable HTTP) with tools say_hi, list_thoughts, read_thought and search_thoughts.
 - New posts: the RSS feed at \`${SITE_URL}/thoughts/feed.xml\`.
+- ${VALLEY.title} at ${SITE_URL}${VALLEY.path} for an untimed tour of 30 landmarks.
 - Fly a drone in ${CHIP.title} at \`${SITE_URL}${CHIP.path}\`. Read the instructions at \`${SITE_URL}${CHIP.path}.md\`.
 - His browser game, ${WHACK.title}: play it at \`${SITE_URL}${WHACK.path}\`; how to play, as Markdown, at \`${SITE_URL}${WHACK.path}.md\`.
 

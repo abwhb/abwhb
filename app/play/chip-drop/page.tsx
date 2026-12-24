@@ -23,7 +23,7 @@ export default function ChipPage() {
       <JsonLd data={videoGame(CHIP)} />
       <section className="arcade-screen" id="top">
         <header className="arcade-bar">
-          <a href="/#work" className="arcade-link hand">← notebook</a>
+          <a href="/play/silicon-valley" className="arcade-link hand">← explore</a>
           <h1 className="arcade-title">CHIP <Hl>DROP</Hl></h1>
           <a href="#how-to-play" className="arcade-link hand">how to play ↓</a>
         </header>
@@ -36,6 +36,7 @@ export default function ChipPage() {
         <ol className="hand">{CHIP.howTo.map(s => <li key={s}>{s}</li>)}</ol>
         <h2 className="marker-sm">BEHIND THE CITY</h2>
         <p className="hand">{CHIP.credits}</p>
+        <p className="hand">Take your time and <a href="/play/silicon-valley">explore Silicon Valley</a> with Pip.</p>
         <p className="hand"><a href="/work#games">More games</a> · <a href="#top">Back to the game ↑</a></p>
       </section>
     </main>

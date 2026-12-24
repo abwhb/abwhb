@@ -1,3 +1,4 @@
+import { VALLEY, places } from "@/content/valley";
 import { studyText } from "@/lib/studies";
 import { studies, casePath, caseMarkdownPath } from "@/content/studies";
 // Keyword search over the thoughts (and the site's other pages), for agents: /.well-known/search
@@ -60,6 +61,12 @@ export type PageHit = { title: string; url: string; markdownUrl: string; snippet
 
 /** The game, project notes and individual index entries as searchable text. */
 const PAGES = () => [{
+  title: VALLEY.title,
+  url: SITE_URL + VALLEY.path,
+  markdownUrl: SITE_URL + VALLEY.path + ".md",
+  head: [VALLEY.title, "3D city AI drone Pip tour", ...places.map(p => p.name)].join(" ").toLowerCase(),
+  text: [VALLEY.description, VALLEY.intro, ...VALLEY.howTo, ...places.map(p => p.name + " " + p.topic)].join(" "),
+}, {
   title: CHIP.title,
   url: SITE_URL + CHIP.path,
   markdownUrl: SITE_URL + CHIP.path + ".md",
@@ -77,7 +84,7 @@ const PAGES = () => [{
   markdownUrl: SITE_URL + caseMarkdownPath(s),
   head: [s.topic, s.title, s.project, s.slug, "case study case studies", s.headline].join(" ").toLowerCase(),
   text: studyText(s).split("\n\n").slice(2).join(" ").replace(/[#*]/g, ""),
-})), ...workIndex.filter((project) => project.href !== CHIP.path && project.href !== WHACK.path && !project.href?.startsWith("/case-studies/")).map((project) => {
+})), ...workIndex.filter((project) => project.href !== VALLEY.path && project.href !== CHIP.path && project.href !== WHACK.path && !project.href?.startsWith("/case-studies/")).map((project) => {
   const entry = findNote(project.id);
   return {
     title: project.title,

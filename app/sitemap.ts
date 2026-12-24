@@ -1,3 +1,4 @@
+import { VALLEY } from "@/content/valley";
 import { studies, casePath } from "@/content/studies";
 import { caseCard } from "@/lib/studies";
 import type { MetadataRoute } from "next";
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/work`, images: images(workIndex.flatMap((p) => workImages(p).slice(0, 1))) },
     ...projectNotes.map((entry) => ({ url: SITE_URL + entry.path, images: images(workImages(entry)) })),
     { url: `${SITE_URL}/thoughts`, lastModified: posts[0]?.date },
+    { url: SITE_URL + VALLEY.path, images: images([VALLEY.art.src]) },
     { url: SITE_URL + CHIP.path, images: images([CHIP.art.src]) },
     { url: SITE_URL + WHACK.path, images: images([WHACK.art.src]) },
     ...posts.map((post) => ({ url: `${SITE_URL}/thoughts/${post.slug}`, lastModified: post.date, images: images([`/thoughts/${post.slug}/cover.png`]) })),

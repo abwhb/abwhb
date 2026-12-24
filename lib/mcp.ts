@@ -1,3 +1,4 @@
+import { VALLEY } from "@/content/valley";
 // A small MCP server (Streamable HTTP, stateless, JSON responses) for the notebook: say hi, and list,
 // read and search the thoughts. Served by app/mcp/route.ts. Spec: modelcontextprotocol.io
 
@@ -34,7 +35,7 @@ Say hi properly:
 
 My daily thoughts are at ${SITE_URL}/thoughts. Try list_thoughts or search_thoughts.
 
-Play ${CHIP.title} at ${SITE_URL}${CHIP.path} or ${WHACK.title} at ${SITE_URL}${WHACK.path}.`),
+${VALLEY.title} at ${SITE_URL}${VALLEY.path} with Pip, my AI drone. Play ${CHIP.title} at ${SITE_URL}${CHIP.path} or ${WHACK.title} at ${SITE_URL}${WHACK.path}.`),
   },
   {
     name: "list_thoughts",

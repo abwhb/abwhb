@@ -1,3 +1,4 @@
+import { VALLEY } from "@/content/valley";
 import { CHIP } from "./games";
 
 /** In display order. Screenshots live in public/work, named after each id. */
@@ -15,8 +16,8 @@ export type Project = {
 };
 
 export const PROJECTS: readonly Project[] = [
-  { id: CHIP.slug, category: "Games", title: CHIP.title,
-    note: "Fly my drone across a miniature AI city. Five rooftops, 45 seconds. Can you get every chip there in time?", href: CHIP.path, action: "play", previewSrc: CHIP.art.src, keywords: CHIP.keywords.join(" ") },
+  { id: VALLEY.slug, category: "Games", title: VALLEY.title,
+    note: "I built a little Silicon Valley. Fly my AI drone to any of 30 tech landmarks or let it take you on a tour.", href: VALLEY.path, action: "explore", previewSrc: VALLEY.art.src, keywords: "3D AI buildings drone browser game Pip OpenAI Anthropic Apple Google SpaceX" },
   { id: "haus-and-harbour", category: "Websites", title: "Haus & Harbour",
     note: "An Australian rug shop. Start with a room, then pick a weave and a size.", href: "https://hausandharbour.com/", keywords: "H&H HH Shopify", detail: "rug page" },
   { id: "moma-bikes", category: "Websites", title: "Moma Bikes",
@@ -43,6 +44,8 @@ export const PROJECTS: readonly Project[] = [
     note: "My Mac teleprompter. Record two openings and see which one sounds like you.", href: "https://abwhb.github.io/paper-prompter/#prompter", keywords: "macOS video", detail: "script editor" },
   { id: "sticky-notes", category: "Apps", title: "Sticky Notes",
     note: "A floating Mac note where my AI agent and I can edit the same Markdown draft.", href: "https://abwhb.github.io/paper-prompter/#notes", keywords: "macOS" },
+  { id: CHIP.slug, category: "Games", title: CHIP.title,
+    note: "Fly my drone across a miniature AI city. Five rooftops, 45 seconds. Can you get every chip there in time?", href: CHIP.path, action: "play", previewSrc: CHIP.art.src, keywords: CHIP.keywords.join(" ") },
   { id: "whack", category: "Games", title: "Whack Your AI Agent",
     note: "Your AI agent keeps getting distracted. Grab the mallet and ship your way to $100K.", href: "/play/whack-your-ai-agent", action: "play", keywords: "browser" },
   { id: "jobcoin", category: "Games", title: "Jobcoin",

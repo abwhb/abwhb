@@ -1,3 +1,4 @@
+import { VALLEY, places } from "@/content/valley";
 import { studyText } from "@/lib/studies";
 import { casePath, studies } from "@/content/studies";
 // Plain-text versions of the site for AI assistants and crawlers: /llms.txt, /llms-full.txt
@@ -39,6 +40,14 @@ Source: ${postUrl(t)}
 
 ${absolute(t.markdown)}
 `;
+}
+
+export function valleyMarkdown() {
+  return [
+    "# " + VALLEY.title, VALLEY.intro, "Fly at " + SITE_URL + VALLEY.path,
+    "## How to fly", ...VALLEY.howTo, "## Stops",
+    places.map(p => "- [" + p.name + "](" + SITE_URL + VALLEY.path + "#" + p.id + ") · " + p.topic).join("\n"),
+  ].join("\n\n");
 }
 
 export function chipMarkdown() {
@@ -112,6 +121,7 @@ ${studyText().replace(/^# /, "## ")}
 ## Things he made
 
 - [Project index](${SITE_URL}/work.md) · ${PROJECTS.length} websites, apps, games and other projects with links to individual notes.
+- [${VALLEY.title}](${SITE_URL}${VALLEY.path}.md) · ${VALLEY.description} Fly at ${SITE_URL}${VALLEY.path}
 - [${CHIP.title}](${SITE_URL}${CHIP.path}.md) · ${CHIP.description} Play at ${SITE_URL}${CHIP.path}
 - [${WHACK.title}: ${WHACK.subtitle}](${SITE_URL}${gameMarkdownUrl}): a free browser game. ${WHACK.intro} Play it at ${gameUrl}
 
